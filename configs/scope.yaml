@@ -1,0 +1,4 @@
+scope_top_n: 400
+include_otc: true
+one_label_per_ingredient_set: true
+ingredients_file: scope_ingredients.csv

@@ -1,0 +1,7 @@
+cpu_cores_physical: 4
+cpu_cores_logical: 8
+ram_gb: 7.8
+gpu: NVIDIA GeForce MX230
+vram_gb: 2.0
+free_disk_gb: 147.7
+model_tier: deterministic
