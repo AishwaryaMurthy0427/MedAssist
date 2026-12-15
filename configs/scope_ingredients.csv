@@ -1,0 +1,1985 @@
+ingredient,report_count,reason
+aspirin,1575139,top_n
+acetaminophen,925503,top_n
+adalimumab,707205,top_n
+ibuprofen,676016,top_n
+metformin er,606772,top_n
+etanercept,597169,top_n
+dexamethasone,594485,top_n
+dupilumab,518489,top_n
+prednisone,508030,top_n
+methotrexate sodium,487628,top_n
+omeprazole magnesium,449831,top_n
+lenalidomide,425920,top_n
+methotrexate,422391,top_n
+furosemide,403546,top_n
+ibuprofen tablet,402272,top_n
+ergocalciferol,390506,top_n
+gabapentin,367918,top_n
+metformin,360954,top_n
+omeprazole,347927,top_n
+atorvastatin calcium,320396,top_n
+lisinopril,307294,top_n
+levothyroxine sodium,304483,top_n
+albuterol sulfate,302880,top_n
+apixaban,280966,top_n
+metoprolol tartrate,275111,top_n
+pregabalin,274150,top_n
+film coated,272866,top_n
+amlodipine,272634,top_n
+pain reliever,260491,top_n
+acetaminophen tablet extended release,260392,top_n
+pantoprazole,256979,top_n
+metoprolol,256056,top_n
+folic acid,250985,top_n
+simvastatin,250247,top_n
+insulin glargine,250042,top_n
+esomeprazole magnesium,234519,top_n
+infliximab,219749,top_n
+oxycodone hydrochloride,217265,top_n
+rituximab,214109,top_n
+potassium chloride,208958,top_n
+rivaroxaban,208599,top_n
+rosuvastatin,207898,top_n
+alprazolam,207042,top_n
+hydrocortisone cream,205017,top_n
+denosumab,204011,top_n
+levonorgestrel,201713,top_n
+ibuprofen capsules,201245,top_n
+ibuprofen oral,201198,top_n
+ibuprofen tablets usp,201140,top_n
+200mg,201140,top_n
+ibupfrofen,201138,top_n
+ibuprofen capsule,201136,top_n
+film-coated,201136,top_n
+clopidogrel,199052,top_n
+ranitidine,197838,top_n
+quetiapine,194378,top_n
+interferon beta-1a,192305,top_n
+guaifenesin,191274,top_n
+metoprolol tartrate injection,190774,top_n
+oxycodone,188395,top_n
+diclofenac sodium,187847,top_n
+tofacitinib,184023,top_n
+prednisolone oral solution,182682,top_n
+prednisolone oral,182664,top_n
+prednisolone,182663,top_n
+natalizumab,181252,top_n
+adapalene,181223,top_n
+tirzepatide,181068,top_n
+lorazepam,180766,top_n
+cyclophosphamide,179390,top_n
+cyclophosphamide for injection,179389,top_n
+cyclophosphamide injection,179388,top_n
+solution,179388,top_n
+lansoprazole,179012,top_n
+losartan,177626,top_n
+cetirizine hydrochloride,168211,top_n
+diphenhydramine hydrochloride,167839,top_n
+evolocumab,165049,top_n
+lidocaine,164649,top_n
+secukinumab,161904,top_n
+clonazepam,161084,top_n
+and phenylephrine hydrochloride,160939,top_n
+tacrolimus,159806,top_n
+hydrocortisone,158205,top_n
+allopurinol,157745,top_n
+pantoprazole sodium,150068,top_n
+calcium,149688,top_n
+amlodipine besylate,147850,top_n
+apremilast,146435,top_n
+hydrochlorothiazide,146339,top_n
+naproxen sodium,143525,top_n
+spironolactone,142736,top_n
+escitalopram,142010,top_n
+methylprednisolone,140178,top_n
+abatacept,139985,top_n
+mycophenolate mofetil hydrochloride,138799,top_n
+insulin lispro,138668,top_n
+mycophenolate mofetil,138558,top_n
+bisoprolol fumarate,137653,top_n
+citalopram,137351,top_n
+tiotropium bromide,136777,top_n
+carvedilol,136140,top_n
+estradiol,135604,top_n
+zolpidem tartrate,135596,top_n
+levetiracetam,135092,top_n
+risperidone,133629,top_n
+venlafaxine hydrochloride,133444,top_n
+atenolol,133239,top_n
+lamotrigine,133029,top_n
+celecoxib,132403,top_n
+fluticasone propionate,131845,top_n
+carboplatin,130074,top_n
+fluoxetine hydrochloride,128600,top_n
+sildenafil citrate,127807,top_n
+treprostinil,127763,top_n
+tacrolimus extended-release capsules,127612,top_n
+tacrolimus ointment,127278,top_n
+warfarin,126984,top_n
+clozapine,126478,top_n
+bevacizumab,125238,top_n
+ondansetron hydrochloride,125106,top_n
+ramipril,125002,top_n
+ambrisentan,124904,top_n
+montelukast sodium,123347,top_n
+aripiprazole,123304,top_n
+diazepam,122791,top_n
+dimethyl fumarate,122568,top_n
+albuterol,122364,top_n
+morphine sulfate,121424,top_n
+famotidine,120125,top_n
+sertraline hydrochloride,119288,top_n
+certolizumab pegol,119209,top_n
+sertraline,118919,top_n
+sacubitril and valsartan,116184,top_n
+acyclovir,115340,top_n
+tocilizumab,115297,top_n
+cyclosporine,112831,top_n
+teriparatide,112520,top_n
+sodium chloride,112450,top_n
+ondansetron,111213,top_n
+olanzapine,108827,top_n
+loratadine,108705,top_n
+pembrolizumab,108520,top_n
+citalopram hydrobromide,107746,top_n
+valsartan,105691,top_n
+leflunomide,105021,top_n
+pomalidomide,103640,top_n
+clopidogrel bisulfate,103420,top_n
+ustekinumab,103163,top_n
+alendronate sodium,101744,top_n
+levothyroxine sodium anhydrous,101624,top_n
+paclitaxel,101250,top_n
+bupropion hydrochloride,99460,top_n
+fentanyl,99058,top_n
+pegfilgrastim,98765,top_n
+oxycodone hydrochloride and acetaminophen,98635,top_n
+nivolumab,97932,top_n
+budesonide and formoterol fumarate dihydrate,97871,top_n
+ciprofloxacin hydrochloride,97703,top_n
+polyethylene glycol 3350,96565,top_n
+palbociclib,95562,top_n
+topiramate,93984,top_n
+potassium chloride extended-release,93856,top_n
+potassium chloride oral,93813,top_n
+dextrose monohydrate,93812,top_n
+vitamin c,93337,top_n
+mirtazapine,93071,top_n
+buprenorphine,92990,top_n
+ciprofloxacin,92112,top_n
+hydromorphone hydrochloride,91829,top_n
+hydroxychloroquine sulfate,91642,top_n
+capecitabine,91425,top_n
+paroxetine hydrochloride,91219,top_n
+fish oil,91003,top_n
+doxorubicin,90409,top_n
+diazepam oral,90057,top_n
+diazepam oral solution (concentrate),90055,top_n
+bortezomib,89988,top_n
+dulaglutide,89369,top_n
+azathioprine,88899,top_n
+metoprolol succinate,88256,top_n
+diclofenac,87260,top_n
+omalizumab,87093,top_n
+vedolizumab,86821,top_n
+baclofen,86620,top_n
+golimumab,86570,top_n
+risankizumab-rzaa,86264,top_n
+fingolimod hcl,86195,top_n
+montelukast,86058,top_n
+upadacitinib,85284,top_n
+sulfamethoxazole and trimethoprim,85161,top_n
+paclitaxel (aibumin-bound),84330,top_n
+magnesium,83880,top_n
+ibrutinib,80997,top_n
+losartan potassium,80157,top_n
+varenicline tartrate,79746,top_n
+cetirizine,79381,top_n
+naproxen,79142,top_n
+cisplatin,79025,top_n
+fluorouracil,78712,top_n
+levetiracetam injection,78652,top_n
+levetiracetam oral,78637,top_n
+levetiracetam in sodium chloride,78636,top_n
+sulfasalazine,78454,top_n
+leuprolide acetate,78181,top_n
+oral semaglutide,78023,top_n
+onabotulinumtoxina,77971,top_n
+metoclopramide hydrochloride,77714,top_n
+fluorouracil cream,77612,top_n
+0.5%,77612,top_n
+dextroamphetamine sulfate,77572,top_n
+dextroamphetamine saccharate,77572,top_n
+dabigatran etexilate,77445,top_n
+amoxicillin,76913,top_n
+ezetimibe,76885,top_n
+oxaliplatin,75959,top_n
+sodium chloride tablets,75832,top_n
+sodium chloride tablet,75828,top_n
+somatropin,75647,top_n
+hydroxychloroquine,75370,top_n
+morphine,75139,top_n
+etoposide,74496,top_n
+escitalopram oxalate,74217,top_n
+hydrocortisone acetate,73916,top_n
+ruxolitinib,73257,top_n
+propranolol hydrochloride,72999,top_n
+lamotrigine chewable dispersible,72841,top_n
+lamotrigine extended-release,72840,top_n
+lamotirigine,72839,top_n
+venlafaxine,72837,top_n
+sitagliptin,72448,top_n
+dabigatran etexilate mesylate,72337,top_n
+ciprofloxacin tablets,71996,top_n
+ciprofolxacin,71983,top_n
+diphenhydramine,71969,top_n
+digoxin,71862,top_n
+dalfampridine,71579,top_n
+valacyclovir hydrochloride,71566,top_n
+duloxetine hydrochloride,71545,top_n
+duloxetine,71536,top_n
+fluconazole,70763,top_n
+macitentan,69798,top_n
+empagliflozin,69480,top_n
+trastuzumab,69446,top_n
+doxycycline,69429,top_n
+doxycycline hyclate,68696,top_n
+anti itch,68208,top_n
+hydrocortisone lotion,68208,top_n
+anti-itch cream,68204,top_n
+anti-itch,68199,top_n
+anti-pruritic,68199,top_n
+antipruritic (anti-itch),68199,top_n
+cool relief gel with aloe,68199,top_n
+drs. hydrocortisone,68199,top_n
+hydrocortisone continuous spray,68199,top_n
+hydrocortisone spray,68199,top_n
+docetaxel,68096,top_n
+docetaxel anhydrous,68096,top_n
+calcium carbonate,67906,top_n
+iron,67646,top_n
+carbamazepine,67455,top_n
+fluoxetine,67247,top_n
+epinephrine,66806,top_n
+insulin aspart,66746,top_n
+metoroprolol tartrate,66556,top_n
+vancomycin hydrochloride,66542,top_n
+sodium oxybate,65821,top_n
+metronidazole,64320,top_n
+metoprolol succinate er tablets,63979,top_n
+ribavirin,63955,top_n
+pantoprazole sodium injection,63386,top_n
+pantoprazole sodium in,63381,top_n
+esomeprazole,62994,top_n
+venetoclax,62878,top_n
+ocrelizumab,62729,top_n
+letrozole,62443,top_n
+lidocaine hydrochloride,61328,top_n
+finasteride,61196,top_n
+glipizide,61003,top_n
+levofloxacin,60955,top_n
+levofloxacin in,60955,top_n
+cytarabine,60760,top_n
+metformin hydrochloride,60614,top_n
+dapagliflozin,60512,top_n
+fluticasone propionate and salmeterol xinafoate,60261,top_n
+azithromycin dihydrate,59749,top_n
+budesonide,59704,top_n
+glatiramer acetate,59609,top_n
+estrogens,59172,top_n
+conjugated,59172,top_n
+escitslopram,59045,top_n
+enzalutamide,58866,top_n
+metformin hydrochloride tablet,58851,top_n
+metformin hydrochloride extended-release tablets,58841,top_n
+metformin hydrochloride tablets,58835,top_n
+sildenafil,58693,top_n
+meloxicam,58670,top_n
+methylphenidate hydrochloride,58505,top_n
+vancomycin,58341,top_n
+conjugated estrogens,58097,top_n
+enoxaparin sodium,58056,top_n
+docusate sodium,57686,top_n
+etonogestrel,57571,top_n
+pimavanserin tartrate,57532,top_n
+tadalafil,57346,top_n
+human immunoglobulin g,56774,top_n
+mesalamine,56734,top_n
+hydrocodone bitartrate and acetaminophen,56186,top_n
+enalapril,55714,top_n
+erenumab-aooe,55567,top_n
+melatonin,55489,top_n
+insulin,55409,top_n
+metoclopramide,55318,top_n
+valsartan oral,55102,top_n
+adalimumab-adaz,55074,top_n
+metformin hcl,55012,top_n
+eculizumab,54400,top_n
+ranitidine hydrochloride,54186,top_n
+lidocaine hydrochloride and epinephrine bitartrate,54103,top_n
+darbepoetin alfa,54074,top_n
+gemcitabine hydrochloride,54065,top_n
+loratadine tablet,54048,top_n
+nitroglycerin,54036,top_n
+nirmatrelvir and ritonavir,53956,top_n
+peginterferon alfa-2a,53804,top_n
+naproxen sodium tablet,52992,top_n
+salicylic acid,52671,top_n
+exenatide,52321,top_n
+clonidine,51841,top_n
+everolimus,51050,top_n
+ferrous sulfate,50989,top_n
+oxygen,50901,top_n
+0xygen,50898,top_n
+latanoprost,50811,top_n
+medroxyprogesterone acetate,50794,top_n
+cyclobenzaprine,50565,top_n
+mepolizumab,50431,top_n
+bosentan,50359,top_n
+chlorpheniramine maleate,50302,top_n
+phenylephrine hcl,50302,top_n
+menthol,50299,top_n
+isotretinoin,50011,top_n
+loratadine oral,49833,top_n
+multivitamin,49757,top_n
+lidocaine hydrochloride and epinephrine,49712,top_n
+liraglutide,49687,top_n
+burn relief,49639,top_n
+lidicaine,49638,top_n
+adalimumab-aaty,49626,top_n
+letrozole tablets,48907,top_n
+hydroxyzine,48817,top_n
+cabozantinib,48250,top_n
+metronidazole topical,48098,top_n
+antacid,48015,top_n
+carbidopa and levodopa,47863,top_n
+nifedipine,47621,top_n
+methylprednisolone sodium succinate,46930,top_n
+estradiol transdermal,46862,top_n
+estradiol gel,46842,top_n
+divalproex sodium,46735,top_n
+cinacalcet hydrochloride,46373,top_n
+warfarin sodium,46367,top_n
+adalimumab-fkjp,45915,top_n
+emtricitabine and tenofovir disoproxil fumarate,45437,top_n
+minoxidil,45341,top_n
+bupropion,45273,top_n
+loperamide hydrochloride,45183,top_n
+teriflunomide,45107,top_n
+irbesartan,45100,top_n
+drospirenone and ethinyl estradiol,44021,top_n
+ipilimumab,43846,top_n
+hydrocodone bitartrate,43312,top_n
+cetiirizine,43264,top_n
+pioglitazone,43200,top_n
+copper,43159,top_n
+fluticasone furoate,43081,top_n
+umeclidinium bromide and vilanterol trifenatate,43081,top_n
+methadone,43045,top_n
+ibuprofen sodium,43003,top_n
+azithromycin monohydrate,42739,top_n
+valacyclovir,42737,top_n
+mometasone furoate,42729,top_n
+ibuprofen tablets,42674,top_n
+coated,42674,top_n
+testosterone,42509,top_n
+magnesium oxide,42439,top_n
+adrenalinum,42335,top_n
+aripiprazole oral,42262,top_n
+aripiprazole orally disintegrating,42262,top_n
+amphetamine sulfate and amphetamine aspartate,41906,top_n
+fluticasone propionate and salmeterol,41741,top_n
+dexlansoprazole,41739,top_n
+abiraterone acetate,41374,top_n
+azithromycin,41325,top_n
+daratumumab,40859,top_n
+pirfenidone,40844,top_n
+olanzapine pamoate,40827,top_n
+zoledronic acid,40714,top_n
+nicotine,40660,top_n
+gemcitabine,40139,top_n
+abacavir,0,ddinter_partner
+abametapir (topical),0,ddinter_partner
+abarelix,0,ddinter_partner
+abciximab,0,ddinter_partner
+abemaciclib,0,ddinter_partner
+abiraterone,0,ddinter_partner
+acalabrutinib,0,ddinter_partner
+acamprosate,0,ddinter_partner
+acarbose,0,ddinter_partner
+acebutolol,0,ddinter_partner
+acenocoumarol,0,ddinter_partner
+acetazolamide,0,ddinter_partner
+acetohexamide,0,ddinter_partner
+acetohydroxamic acid,0,ddinter_partner
+acetylcholine,0,ddinter_partner
+acetylcysteine,0,ddinter_partner
+acetylsalicylic acid,0,ddinter_partner
+acitretin,0,ddinter_partner
+aclidinium,0,ddinter_partner
+acrivastine,0,ddinter_partner
+activated charcoal,0,ddinter_partner
+adapalene (topical),0,ddinter_partner
+adefovir dipivoxil,0,ddinter_partner
+adenosine,0,ddinter_partner
+afatinib,0,ddinter_partner
+aflibercept,31426,ddinter_partner
+albendazole,0,ddinter_partner
+albiglutide,0,ddinter_partner
+alclometasone (topical),0,ddinter_partner
+aldesleukin,0,ddinter_partner
+alectinib,0,ddinter_partner
+alefacept,0,ddinter_partner
+alemtuzumab,0,ddinter_partner
+alendronic acid,0,ddinter_partner
+alfentanil,0,ddinter_partner
+alfuzosin,0,ddinter_partner
+alimemazine,0,ddinter_partner
+aliskiren,0,ddinter_partner
+almotriptan,0,ddinter_partner
+aloe vera leaf,0,ddinter_partner
+alogliptin,0,ddinter_partner
+alosetron,0,ddinter_partner
+alpelisib,0,ddinter_partner
+alprostadil,0,ddinter_partner
+alteplase,0,ddinter_partner
+altretamine,0,ddinter_partner
+aluminum hydroxide,0,ddinter_partner
+alvimopan,0,ddinter_partner
+amantadine,0,ddinter_partner
+ambenonium,0,ddinter_partner
+amcinonide,0,ddinter_partner
+amifampridine,0,ddinter_partner
+amifostine,0,ddinter_partner
+amikacin,0,ddinter_partner
+amikacin (liposome),0,ddinter_partner
+amiloride,0,ddinter_partner
+aminobenzoic acid,0,ddinter_partner
+aminocaproic acid,0,ddinter_partner
+aminoglutethimide,0,ddinter_partner
+aminolevulinic acid,0,ddinter_partner
+aminolevulinic acid (topical),0,ddinter_partner
+aminophylline,0,ddinter_partner
+aminosalicylic acid,0,ddinter_partner
+amiodarone,0,ddinter_partner
+amisulpride,0,ddinter_partner
+amitriptyline,0,ddinter_partner
+ammonium chloride,0,ddinter_partner
+amobarbital,0,ddinter_partner
+amoxapine,0,ddinter_partner
+amphetamine,0,ddinter_partner
+amphotericin b,0,ddinter_partner
+amphotericin b (cholesteryl sulfate),0,ddinter_partner
+amphotericin b (lipid complex),0,ddinter_partner
+amphotericin b (liposomal),0,ddinter_partner
+ampicillin,0,ddinter_partner
+amprenavir,0,ddinter_partner
+amyl nitrite,0,ddinter_partner
+anagrelide,0,ddinter_partner
+anakinra,0,ddinter_partner
+anastrozole,37156,ddinter_partner
+anidulafungin,0,ddinter_partner
+anisindione,0,ddinter_partner
+anistreplase,0,ddinter_partner
+anthrax vaccine,0,ddinter_partner
+antilymphocyte immunoglobulin (horse),0,ddinter_partner
+antithrombin alfa,0,ddinter_partner
+antithrombin iii human,0,ddinter_partner
+antithymocyte immunoglobulin (rabbit),0,ddinter_partner
+apalutamide,0,ddinter_partner
+apomorphine,0,ddinter_partner
+apraclonidine,0,ddinter_partner
+aprepitant,0,ddinter_partner
+arbutamine,0,ddinter_partner
+ardeparin,0,ddinter_partner
+arformoterol,0,ddinter_partner
+argatroban,0,ddinter_partner
+armodafinil,0,ddinter_partner
+arsenic trioxide,0,ddinter_partner
+artemether,0,ddinter_partner
+artesunate,0,ddinter_partner
+ascorbic acid,0,ddinter_partner
+asenapine,0,ddinter_partner
+asparaginase erwinia chrysanthemi,0,ddinter_partner
+asparaginase escherichia coli,0,ddinter_partner
+astemizole,0,ddinter_partner
+atazanavir,0,ddinter_partner
+atezolizumab,39719,ddinter_partner
+atomoxetine,0,ddinter_partner
+atorvastatin,0,ddinter_partner
+atovaquone,0,ddinter_partner
+atracurium,0,ddinter_partner
+atropine,0,ddinter_partner
+attapulgite,0,ddinter_partner
+auranofin,0,ddinter_partner
+aurothioglucose,0,ddinter_partner
+avanafil,0,ddinter_partner
+avapritinib,0,ddinter_partner
+avatrombopag,0,ddinter_partner
+avelumab,0,ddinter_partner
+axicabtagene ciloleucel,0,ddinter_partner
+axitinib,0,ddinter_partner
+azacitidine,30140,ddinter_partner
+azatadine,0,ddinter_partner
+azelaic acid (topical),0,ddinter_partner
+azelastine,0,ddinter_partner
+azelastine (nasal),0,ddinter_partner
+azilsartan medoxomil,0,ddinter_partner
+aztreonam,0,ddinter_partner
+bacampicillin,0,ddinter_partner
+bacillus calmette-guerin substrain tice live antigen,0,ddinter_partner
+bacitracin,0,ddinter_partner
+baloxavir marboxil,0,ddinter_partner
+balsalazide,0,ddinter_partner
+baricitinib,0,ddinter_partner
+basiliximab,0,ddinter_partner
+bazedoxifene,0,ddinter_partner
+beclomethasone dipropionate,0,ddinter_partner
+bedaquiline,0,ddinter_partner
+belantamab mafodotin,0,ddinter_partner
+belatacept,0,ddinter_partner
+belimumab,32030,ddinter_partner
+belinostat,0,ddinter_partner
+belladonna,0,ddinter_partner
+bempedoic acid,0,ddinter_partner
+benazepril,0,ddinter_partner
+bendamustine,0,ddinter_partner
+bendroflumethiazide,0,ddinter_partner
+benzatropine,0,ddinter_partner
+benzhydrocodone,0,ddinter_partner
+benznidazole,0,ddinter_partner
+benzocaine (topical),0,ddinter_partner
+benzoyl peroxide (topical),0,ddinter_partner
+benzphetamine,0,ddinter_partner
+benzthiazide,0,ddinter_partner
+benzylpenicillin,0,ddinter_partner
+benzylpenicillin (potassium),0,ddinter_partner
+benzylpenicillin (sodium),0,ddinter_partner
+bepridil,0,ddinter_partner
+berotralstat,0,ddinter_partner
+betamethasone,0,ddinter_partner
+betamethasone (topical),0,ddinter_partner
+betaxolol,0,ddinter_partner
+betaxolol (ophthalmic),0,ddinter_partner
+bethanechol,0,ddinter_partner
+betrixaban,0,ddinter_partner
+bexarotene,0,ddinter_partner
+bicalutamide,0,ddinter_partner
+bictegravir,0,ddinter_partner
+bifidobacterium longum infantis,0,ddinter_partner
+bimatoprost,28888,ddinter_partner
+binimetinib,0,ddinter_partner
+biperiden,0,ddinter_partner
+bisacodyl,0,ddinter_partner
+bismuth subcitrate potassium,0,ddinter_partner
+bismuth subgallate,0,ddinter_partner
+bismuth subsalicylate,0,ddinter_partner
+bisoprolol,0,ddinter_partner
+bivalirudin,0,ddinter_partner
+bleomycin,0,ddinter_partner
+blinatumomab,0,ddinter_partner
+boceprevir,0,ddinter_partner
+bosutinib,0,ddinter_partner
+botulinum toxin type a,0,ddinter_partner
+botulinum toxin type b,0,ddinter_partner
+brentuximab vedotin,0,ddinter_partner
+bretylium,0,ddinter_partner
+brexanolone,0,ddinter_partner
+brexpiprazole,0,ddinter_partner
+brexucabtagene autoleucel,0,ddinter_partner
+brigatinib,0,ddinter_partner
+brimonidine,0,ddinter_partner
+brimonidine (ophthalmic),0,ddinter_partner
+brimonidine (topical),0,ddinter_partner
+brinzolamide,0,ddinter_partner
+brivaracetam,0,ddinter_partner
+brodalumab,0,ddinter_partner
+bromfenac,0,ddinter_partner
+bromfenac (ophthalmic),0,ddinter_partner
+bromocriptine,0,ddinter_partner
+bromotheophylline,0,ddinter_partner
+brompheniramine,0,ddinter_partner
+budesonide (nasal),0,ddinter_partner
+bumetanide,0,ddinter_partner
+bupivacaine,0,ddinter_partner
+bupivacaine (liposome),0,ddinter_partner
+buspirone,0,ddinter_partner
+busulfan,0,ddinter_partner
+butabarbital,0,ddinter_partner
+butalbital,0,ddinter_partner
+butorphanol,0,ddinter_partner
+cabazitaxel,0,ddinter_partner
+cabergoline,0,ddinter_partner
+cabotegravir,0,ddinter_partner
+caffeine,0,ddinter_partner
+calaspargase pegol,0,ddinter_partner
+calcifediol,0,ddinter_partner
+calcipotriol,0,ddinter_partner
+calcipotriol (topical),0,ddinter_partner
+calcitriol,0,ddinter_partner
+calcitriol (topical),0,ddinter_partner
+calcium acetate,0,ddinter_partner
+calcium chloride,31087,ddinter_partner
+calcium citrate,0,ddinter_partner
+calcium glubionate anhydrous,0,ddinter_partner
+calcium glucoheptonate,0,ddinter_partner
+calcium gluconate,0,ddinter_partner
+calcium glycerophosphate,0,ddinter_partner
+calcium lactate,0,ddinter_partner
+calcium phosphate,0,ddinter_partner
+canagliflozin,29868,ddinter_partner
+canakinumab,0,ddinter_partner
+candida albicans,0,ddinter_partner
+cangrelor,0,ddinter_partner
+cannabidiol,0,ddinter_partner
+caplacizumab,0,ddinter_partner
+capmatinib,0,ddinter_partner
+capreomycin,0,ddinter_partner
+capromab pendetide,0,ddinter_partner
+capsicum,0,ddinter_partner
+captopril,0,ddinter_partner
+carbamoylcholine (ophthalmic),0,ddinter_partner
+carbenicillin,0,ddinter_partner
+carbinoxamine,0,ddinter_partner
+carfilzomib,28379,ddinter_partner
+cariprazine,0,ddinter_partner
+carisoprodol,0,ddinter_partner
+carmustine,0,ddinter_partner
+carteolol,0,ddinter_partner
+carteolol (ophthalmic),0,ddinter_partner
+caspofungin,0,ddinter_partner
+castor oil,0,ddinter_partner
+cedazuridine,0,ddinter_partner
+cefaclor,0,ddinter_partner
+cefadroxil,0,ddinter_partner
+cefalotin,0,ddinter_partner
+cefamandole,0,ddinter_partner
+cefapirin,0,ddinter_partner
+cefazolin,0,ddinter_partner
+cefdinir,0,ddinter_partner
+cefditoren,0,ddinter_partner
+cefepime,0,ddinter_partner
+cefiderocol,0,ddinter_partner
+cefixime,0,ddinter_partner
+cefmetazole,0,ddinter_partner
+cefonicid,0,ddinter_partner
+cefoperazone,0,ddinter_partner
+cefotaxime,0,ddinter_partner
+cefotetan,0,ddinter_partner
+cefoxitin,0,ddinter_partner
+cefpodoxime,0,ddinter_partner
+cefprozil,0,ddinter_partner
+cefradine,0,ddinter_partner
+ceftaroline fosamil,0,ddinter_partner
+ceftazidime,0,ddinter_partner
+ceftibuten,0,ddinter_partner
+ceftizoxime,0,ddinter_partner
+ceftolozane,0,ddinter_partner
+ceftriaxone,33350,ddinter_partner
+cefuroxime,0,ddinter_partner
+cemiplimab,0,ddinter_partner
+cenobamate,0,ddinter_partner
+cephalexin,0,ddinter_partner
+ceritinib,0,ddinter_partner
+cerivastatin,0,ddinter_partner
+cetuximab,31704,ddinter_partner
+cevimeline,0,ddinter_partner
+chamomile,0,ddinter_partner
+chenodeoxycholic acid,0,ddinter_partner
+chloral hydrate,0,ddinter_partner
+chlorambucil,0,ddinter_partner
+chloramphenicol,0,ddinter_partner
+chloramphenicol (ophthalmic),0,ddinter_partner
+chlorcyclizine,0,ddinter_partner
+chlordiazepoxide,0,ddinter_partner
+chlorhexidine,0,ddinter_partner
+chlormezanone,0,ddinter_partner
+chloroprocaine,0,ddinter_partner
+chloroquine,0,ddinter_partner
+chlorothiazide,0,ddinter_partner
+chlorphenesin,0,ddinter_partner
+chlorpheniramine,0,ddinter_partner
+chlorpromazine,0,ddinter_partner
+chlorpropamide,0,ddinter_partner
+chlorthalidone,0,ddinter_partner
+chlorzoxazone,0,ddinter_partner
+cholecalciferol,0,ddinter_partner
+cholestyramine,0,ddinter_partner
+cholic acid,0,ddinter_partner
+choline salicylate,0,ddinter_partner
+chondroitin sulfate,0,ddinter_partner
+chromic chloride,0,ddinter_partner
+chromium picolinate,0,ddinter_partner
+ciclesonide,0,ddinter_partner
+ciclopirox,0,ddinter_partner
+cidofovir,0,ddinter_partner
+cilostazol,0,ddinter_partner
+cimetidine,0,ddinter_partner
+cinacalcet,0,ddinter_partner
+cinchocaine (topical),0,ddinter_partner
+cinoxacin,0,ddinter_partner
+cisapride,0,ddinter_partner
+cisatracurium,0,ddinter_partner
+citric acid,0,ddinter_partner
+citrus bioflavonoids,0,ddinter_partner
+cladribine,0,ddinter_partner
+clarithromycin,34497,ddinter_partner
+clavulanic acid,0,ddinter_partner
+clemastine,0,ddinter_partner
+clevidipine,0,ddinter_partner
+clidinium,0,ddinter_partner
+clindamycin,0,ddinter_partner
+clobazam,0,ddinter_partner
+clobetasol,0,ddinter_partner
+clobetasol (topical),0,ddinter_partner
+clocortolone (topical),0,ddinter_partner
+clofarabine,0,ddinter_partner
+clofazimine,0,ddinter_partner
+clofedanol,0,ddinter_partner
+clofibrate,0,ddinter_partner
+clomipramine,0,ddinter_partner
+clorazepic acid,0,ddinter_partner
+clostridium tetani toxoid antigen (formaldehyde inactivated),0,ddinter_partner
+clotrimazole,0,ddinter_partner
+clove,0,ddinter_partner
+cloxacillin,0,ddinter_partner
+coagulation factor x human,0,ddinter_partner
+cobicistat,0,ddinter_partner
+cobimetinib,0,ddinter_partner
+cocaine (nasal),0,ddinter_partner
+cocaine (topical),0,ddinter_partner
+coccidioides immitis spherule,0,ddinter_partner
+codeine,0,ddinter_partner
+coenzyme m,0,ddinter_partner
+colchicine,0,ddinter_partner
+colesevelam,0,ddinter_partner
+colestipol,0,ddinter_partner
+colistimethate,0,ddinter_partner
+collagenase clostridium histolyticum,0,ddinter_partner
+conestat alfa,0,ddinter_partner
+conivaptan,0,ddinter_partner
+conjugated estrogens (topical),0,ddinter_partner
+copanlisib,0,ddinter_partner
+copper gluconate,0,ddinter_partner
+corticotropin,0,ddinter_partner
+cranberry,0,ddinter_partner
+crizotinib,0,ddinter_partner
+cromoglicic acid,0,ddinter_partner
+cyanocobalamin,33403,ddinter_partner
+cyclandelate,0,ddinter_partner
+cyclizine,0,ddinter_partner
+cycloserine,0,ddinter_partner
+cyproheptadine,0,ddinter_partner
+cytarabine (liposomal),0,ddinter_partner
+dabrafenib,0,ddinter_partner
+dacarbazine,0,ddinter_partner
+daclatasvir,0,ddinter_partner
+dacomitinib,0,ddinter_partner
+dactinomycin,0,ddinter_partner
+dalfopristin,0,ddinter_partner
+dalteparin,0,ddinter_partner
+danaparoid,0,ddinter_partner
+danazol,0,ddinter_partner
+dantrolene,0,ddinter_partner
+dapsone,0,ddinter_partner
+dapsone (topical),0,ddinter_partner
+daptomycin,0,ddinter_partner
+darifenacin,0,ddinter_partner
+darolutamide,0,ddinter_partner
+darunavir,0,ddinter_partner
+dasatinib,37262,ddinter_partner
+daunorubicin,0,ddinter_partner
+daunorubicin (liposomal),0,ddinter_partner
+decitabine,0,ddinter_partner
+deferasirox,0,ddinter_partner
+deferiprone,0,ddinter_partner
+deferoxamine,0,ddinter_partner
+defibrotide,0,ddinter_partner
+deflazacort,0,ddinter_partner
+degarelix,0,ddinter_partner
+dehydrocholic acid,0,ddinter_partner
+delafloxacin,0,ddinter_partner
+delavirdine,0,ddinter_partner
+demecarium (ophthalmic),0,ddinter_partner
+demeclocycline,0,ddinter_partner
+denileukin diftitox,0,ddinter_partner
+deoxycholic acid,0,ddinter_partner
+deserpidine,0,ddinter_partner
+desflurane,0,ddinter_partner
+desipramine,0,ddinter_partner
+desirudin,0,ddinter_partner
+desloratadine,0,ddinter_partner
+desmopressin,0,ddinter_partner
+desogestrel,0,ddinter_partner
+desonide (topical),0,ddinter_partner
+desoximetasone (topical),0,ddinter_partner
+desvenlafaxine,0,ddinter_partner
+deutetrabenazine,0,ddinter_partner
+dexamethasone (ophthalmic),0,ddinter_partner
+dexamethasone (topical),0,ddinter_partner
+dexbrompheniramine,0,ddinter_partner
+dexfenfluramine,0,ddinter_partner
+dexmedetomidine,0,ddinter_partner
+dexmethylphenidate,0,ddinter_partner
+dexrazoxane,0,ddinter_partner
+dextran (-1),0,ddinter_partner
+dextran (high molecular weight),0,ddinter_partner
+dextran (low molecular weight),0,ddinter_partner
+dextroamphetamine,0,ddinter_partner
+dextromethorphan,0,ddinter_partner
+dextropropoxyphene,0,ddinter_partner
+dextrothyroxine,0,ddinter_partner
+dezocine,0,ddinter_partner
+diamorphine,0,ddinter_partner
+diatrizoate,0,ddinter_partner
+diazoxide,0,ddinter_partner
+dichloralphenazone,0,ddinter_partner
+diclofenac (ophthalmic),0,ddinter_partner
+diclofenac (topical),0,ddinter_partner
+diclofenamide,0,ddinter_partner
+dicloxacillin,0,ddinter_partner
+dicoumarol,0,ddinter_partner
+dicyclomine,0,ddinter_partner
+didanosine,0,ddinter_partner
+dienestrol (topical),0,ddinter_partner
+dienogest,0,ddinter_partner
+diethylpropion,0,ddinter_partner
+diethylstilbestrol,0,ddinter_partner
+difenoxin,0,ddinter_partner
+diflorasone (topical),0,ddinter_partner
+diflunisal,0,ddinter_partner
+digitoxin,0,ddinter_partner
+digoxin immune fab (ovine),0,ddinter_partner
+dihydrocodeine,0,ddinter_partner
+dihydroergotamine,0,ddinter_partner
+dihydrotachysterol,0,ddinter_partner
+diiodohydroxyquinoline,0,ddinter_partner
+diltiazem,0,ddinter_partner
+dimenhydrinate,0,ddinter_partner
+dimercaprol,0,ddinter_partner
+dinutuximab,0,ddinter_partner
+diphenhydramine (topical),0,ddinter_partner
+diphenoxylate,0,ddinter_partner
+dipyridamole,0,ddinter_partner
+diroximel fumarate,0,ddinter_partner
+disopyramide,0,ddinter_partner
+disulfiram,0,ddinter_partner
+dobutamine,0,ddinter_partner
+dofetilide,0,ddinter_partner
+dolasetron,0,ddinter_partner
+dolutegravir,0,ddinter_partner
+donepezil,0,ddinter_partner
+dopamine,0,ddinter_partner
+doravirine,0,ddinter_partner
+doxacurium,0,ddinter_partner
+doxapram,0,ddinter_partner
+doxazosin,0,ddinter_partner
+doxepin,0,ddinter_partner
+doxepin (topical),0,ddinter_partner
+doxercalciferol,0,ddinter_partner
+doxorubicin (liposomal),0,ddinter_partner
+doxylamine,0,ddinter_partner
+dronabinol,0,ddinter_partner
+dronedarone,0,ddinter_partner
+droperidol,0,ddinter_partner
+drospirenone,0,ddinter_partner
+drotrecogin alfa,0,ddinter_partner
+droxidopa,0,ddinter_partner
+durvalumab,0,ddinter_partner
+dutasteride,0,ddinter_partner
+duvelisib,0,ddinter_partner
+dyphylline,0,ddinter_partner
+echinacea,0,ddinter_partner
+echothiophate (ophthalmic),0,ddinter_partner
+econazole,0,ddinter_partner
+econazole (topical),0,ddinter_partner
+edoxaban,0,ddinter_partner
+edrophonium,0,ddinter_partner
+efalizumab,0,ddinter_partner
+efavirenz,0,ddinter_partner
+elagolix,0,ddinter_partner
+elbasvir,0,ddinter_partner
+eletriptan,0,ddinter_partner
+elexacaftor,0,ddinter_partner
+eliglustat,0,ddinter_partner
+elotuzumab,0,ddinter_partner
+eltrombopag,0,ddinter_partner
+eluxadoline,0,ddinter_partner
+elvitegravir,0,ddinter_partner
+emapalumab,0,ddinter_partner
+emtricitabine,0,ddinter_partner
+enasidenib,0,ddinter_partner
+encorafenib,0,ddinter_partner
+enflurane,0,ddinter_partner
+enfortumab vedotin,0,ddinter_partner
+enoxacin,0,ddinter_partner
+enoxaparin,0,ddinter_partner
+entacapone,0,ddinter_partner
+entecavir,0,ddinter_partner
+entrectinib,0,ddinter_partner
+ephedrine,0,ddinter_partner
+ephedrine (nasal),0,ddinter_partner
+epinephrine (ophthalmic),0,ddinter_partner
+epinephrine (topical),0,ddinter_partner
+epirubicin,0,ddinter_partner
+eplerenone,0,ddinter_partner
+epoprostenol,0,ddinter_partner
+eprosartan,0,ddinter_partner
+eptifibatide,0,ddinter_partner
+eravacycline,0,ddinter_partner
+erdafitinib,0,ddinter_partner
+ergometrine,0,ddinter_partner
+ergotamine,0,ddinter_partner
+eribulin,0,ddinter_partner
+erlotinib,0,ddinter_partner
+ertapenem,0,ddinter_partner
+ertugliflozin,0,ddinter_partner
+erythromycin,0,ddinter_partner
+erythropoietin,0,ddinter_partner
+esketamine,0,ddinter_partner
+eslicarbazepine,0,ddinter_partner
+esmolol,0,ddinter_partner
+estazolam,0,ddinter_partner
+esterified estrogens,0,ddinter_partner
+estradiol (topical),0,ddinter_partner
+estramustine,0,ddinter_partner
+estrone,0,ddinter_partner
+estrone sulfate,0,ddinter_partner
+estrone sulfate (topical),0,ddinter_partner
+eszopiclone,0,ddinter_partner
+etacrynic acid,0,ddinter_partner
+etelcalcetide,0,ddinter_partner
+ethambutol,0,ddinter_partner
+ethanol,0,ddinter_partner
+ethchlorvynol,0,ddinter_partner
+ethinylestradiol,0,ddinter_partner
+ethionamide,0,ddinter_partner
+ethosuximide,0,ddinter_partner
+ethotoin,0,ddinter_partner
+etidronic acid,0,ddinter_partner
+etodolac,0,ddinter_partner
+etomidate,0,ddinter_partner
+etravirine,0,ddinter_partner
+exemestane,0,ddinter_partner
+ezogabine,0,ddinter_partner
+famciclovir,0,ddinter_partner
+febuxostat,0,ddinter_partner
+fedratinib,0,ddinter_partner
+felbamate,0,ddinter_partner
+felodipine,0,ddinter_partner
+fenfluramine,0,ddinter_partner
+fenofibrate,35984,ddinter_partner
+fenofibric acid,0,ddinter_partner
+fenoldopam,0,ddinter_partner
+fenoprofen,0,ddinter_partner
+ferric carboxymaltose,0,ddinter_partner
+ferric derisomaltose,0,ddinter_partner
+ferrous fumarate,0,ddinter_partner
+ferrous gluconate,0,ddinter_partner
+ferrous sulfate anhydrous,0,ddinter_partner
+ferumoxytol,0,ddinter_partner
+fesoterodine,0,ddinter_partner
+fexofenadine,0,ddinter_partner
+fidaxomicin,0,ddinter_partner
+filgrastim,37862,ddinter_partner
+fingolimod,0,ddinter_partner
+flavoxate,0,ddinter_partner
+flax seed,0,ddinter_partner
+flecainide,0,ddinter_partner
+flibanserin,0,ddinter_partner
+floxuridine,0,ddinter_partner
+flucytosine,0,ddinter_partner
+fludarabine,0,ddinter_partner
+fludeoxyglucose (18f),0,ddinter_partner
+fludrocortisone,0,ddinter_partner
+flumazenil,0,ddinter_partner
+flunisolide,0,ddinter_partner
+fluocinolone acetonide,0,ddinter_partner
+fluocinonide,0,ddinter_partner
+fluocinonide (topical),0,ddinter_partner
+fluorometholone,0,ddinter_partner
+fluoxymesterone,0,ddinter_partner
+fluphenazine,0,ddinter_partner
+flurandrenolide (topical),0,ddinter_partner
+flurazepam,0,ddinter_partner
+flurbiprofen,0,ddinter_partner
+flurbiprofen (ophthalmic),0,ddinter_partner
+flutamide,0,ddinter_partner
+fluticasone,0,ddinter_partner
+fluticasone (nasal),0,ddinter_partner
+fluticasone (topical),0,ddinter_partner
+fluvastatin,0,ddinter_partner
+fluvoxamine,0,ddinter_partner
+fondaparinux,0,ddinter_partner
+formoterol,0,ddinter_partner
+fosamprenavir,0,ddinter_partner
+fosaprepitant,0,ddinter_partner
+foscarnet,0,ddinter_partner
+fosfomycin,0,ddinter_partner
+fosinopril,0,ddinter_partner
+fosnetupitant,0,ddinter_partner
+fosphenytoin,0,ddinter_partner
+fospropofol,0,ddinter_partner
+fostamatinib,0,ddinter_partner
+fostemsavir,0,ddinter_partner
+frangula purshiana bark,0,ddinter_partner
+frovatriptan,0,ddinter_partner
+fulvestrant,33513,ddinter_partner
+gadobenic acid,0,ddinter_partner
+gadobutrol,0,ddinter_partner
+gadodiamide,0,ddinter_partner
+gadofosveset trisodium,0,ddinter_partner
+gadopentetic acid,0,ddinter_partner
+gadoteric acid,0,ddinter_partner
+gadoteridol,0,ddinter_partner
+gadoversetamide,0,ddinter_partner
+gadoxetic acid,0,ddinter_partner
+galactose,0,ddinter_partner
+galantamine,0,ddinter_partner
+gallium chloride ga-67,0,ddinter_partner
+gallium nitrate,0,ddinter_partner
+gamma-aminobutyric acid,0,ddinter_partner
+ganciclovir,0,ddinter_partner
+garlic,0,ddinter_partner
+gatifloxacin,0,ddinter_partner
+gefitinib,0,ddinter_partner
+gemfibrozil,0,ddinter_partner
+gemifloxacin,0,ddinter_partner
+gemtuzumab ozogamicin,0,ddinter_partner
+gentamicin,0,ddinter_partner
+gilteritinib,0,ddinter_partner
+ginger,0,ddinter_partner
+ginkgo biloba,0,ddinter_partner
+ginseng,0,ddinter_partner
+givosiran,0,ddinter_partner
+glasdegib,0,ddinter_partner
+glatiramer,0,ddinter_partner
+glecaprevir,0,ddinter_partner
+glimepiride,39070,ddinter_partner
+glucagon,0,ddinter_partner
+glucosamine,0,ddinter_partner
+glyburide,0,ddinter_partner
+glycerin,0,ddinter_partner
+glycerol phenylbutyrate,0,ddinter_partner
+glycopyrronium,0,ddinter_partner
+glycopyrronium (topical),0,ddinter_partner
+goldenseal,0,ddinter_partner
+goserelin,0,ddinter_partner
+granisetron,0,ddinter_partner
+grazoprevir,0,ddinter_partner
+grepafloxacin,0,ddinter_partner
+griseofulvin,0,ddinter_partner
+guanabenz,0,ddinter_partner
+guanadrel,0,ddinter_partner
+guanethidine,0,ddinter_partner
+guanfacine,0,ddinter_partner
+guanidine,0,ddinter_partner
+guselkumab,38224,ddinter_partner
+halazepam,0,ddinter_partner
+halcinonide (topical),0,ddinter_partner
+halofantrine,0,ddinter_partner
+haloperidol,0,ddinter_partner
+halothane,0,ddinter_partner
+hemin,0,ddinter_partner
+heparin,0,ddinter_partner
+hepatitis a vaccine,0,ddinter_partner
+hepatitis b vaccine (recombinant),0,ddinter_partner
+histamine,0,ddinter_partner
+histrelin,0,ddinter_partner
+homatropine,0,ddinter_partner
+human adenovirus e serotype 4 strain cl-68578 antigen,0,ddinter_partner
+human botulinum neurotoxin a/b immune globulin,0,ddinter_partner
+human c1-esterase inhibitor,0,ddinter_partner
+human cytomegalovirus immune globulin,0,ddinter_partner
+human immunoglobulin g (intramuscular),0,ddinter_partner
+human immunoglobulin g (intravenous and subcutaneous),0,ddinter_partner
+human immunoglobulin g (intravenous),0,ddinter_partner
+human immunoglobulin g (subcutaneous),0,ddinter_partner
+human papillomavirus type 11 l1 capsid protein antigen,0,ddinter_partner
+human rho(d) immune globulin,0,ddinter_partner
+hyaluronidase,0,ddinter_partner
+hydralazine,0,ddinter_partner
+hydrocodone,0,ddinter_partner
+hydrocortisone (topical),0,ddinter_partner
+hydrocortisone butyrate,0,ddinter_partner
+hydroflumethiazide,0,ddinter_partner
+hydromorphone,0,ddinter_partner
+hydroxocobalamin,0,ddinter_partner
+hydroxyamphetamine (ophthalmic),0,ddinter_partner
+hydroxyurea,0,ddinter_partner
+hyoscyamine,0,ddinter_partner
+ibandronate,0,ddinter_partner
+ibritumomab tiuxetan,0,ddinter_partner
+ibutilide,0,ddinter_partner
+icatibant,0,ddinter_partner
+icosapent,0,ddinter_partner
+idarubicin,0,ddinter_partner
+idelalisib,0,ddinter_partner
+ifosfamide,0,ddinter_partner
+iloperidone,0,ddinter_partner
+iloprost,0,ddinter_partner
+imatinib,0,ddinter_partner
+imipenem,0,ddinter_partner
+imipramine,0,ddinter_partner
+imiquimod,0,ddinter_partner
+indacaterol,0,ddinter_partner
+indapamide,0,ddinter_partner
+indinavir,0,ddinter_partner
+indium in-111 oxyquinoline,0,ddinter_partner
+indomethacin,0,ddinter_partner
+inebilizumab,0,ddinter_partner
+influenza a virus a/california/7/2009 (h1n1)-like antigen (propiolactone inactivated),0,ddinter_partner
+influenza a virus a/vietnam/1194/2004 (h5n1) antigen (formaldehyde inactivated),0,ddinter_partner
+inotersen,0,ddinter_partner
+inotuzumab ozogamicin,0,ddinter_partner
+insulin aspart (aspart protamine),0,ddinter_partner
+insulin aspart (aspart),0,ddinter_partner
+insulin degludec,0,ddinter_partner
+insulin detemir,0,ddinter_partner
+insulin glulisine,0,ddinter_partner
+insulin human,39827,ddinter_partner
+"insulin human (inhalation, rapid acting)",0,ddinter_partner
+insulin human (isophane),0,ddinter_partner
+insulin human (regular),0,ddinter_partner
+insulin human (zinc extended),0,ddinter_partner
+insulin human (zinc),0,ddinter_partner
+insulin lispro (protamine),0,ddinter_partner
+"interferon alfa-2a, recombinant",0,ddinter_partner
+interferon alfa-2b,0,ddinter_partner
+interferon alfa-n1,0,ddinter_partner
+interferon alfa-n3,0,ddinter_partner
+interferon alfacon-1,0,ddinter_partner
+interferon beta-1b,0,ddinter_partner
+interferon gamma-1b,0,ddinter_partner
+iobenguane (i-123),0,ddinter_partner
+iobenguane (i-131),0,ddinter_partner
+iodide i-123,0,ddinter_partner
+iodide i-131,0,ddinter_partner
+iodipamide,0,ddinter_partner
+iodixanol,0,ddinter_partner
+ioflupane i-123,0,ddinter_partner
+iohexol,0,ddinter_partner
+iopamidol,0,ddinter_partner
+iopanoic acid,0,ddinter_partner
+iopodic acid,0,ddinter_partner
+iopromide,0,ddinter_partner
+iothalamic acid,0,ddinter_partner
+ioversol,0,ddinter_partner
+ioxilan,0,ddinter_partner
+ipratropium,0,ddinter_partner
+ipratropium (nasal),0,ddinter_partner
+irinotecan,0,ddinter_partner
+irinotecan (liposomal),0,ddinter_partner
+iron dextran,0,ddinter_partner
+iron protein succinylate,0,ddinter_partner
+iron sucrose,0,ddinter_partner
+isatuximab,0,ddinter_partner
+isavuconazonium,0,ddinter_partner
+isocarboxazid,0,ddinter_partner
+isoetharine,0,ddinter_partner
+isoflurane,0,ddinter_partner
+isoflurophate (ophthalmic),0,ddinter_partner
+isometheptene,0,ddinter_partner
+isoniazid,0,ddinter_partner
+isoprenaline,0,ddinter_partner
+isosorbide,0,ddinter_partner
+isosorbide dinitrate,0,ddinter_partner
+isosorbide mononitrate,0,ddinter_partner
+isoxsuprine,0,ddinter_partner
+isradipine,0,ddinter_partner
+istradefylline,0,ddinter_partner
+itraconazole,0,ddinter_partner
+ivabradine,0,ddinter_partner
+ivacaftor,0,ddinter_partner
+ivermectin,0,ddinter_partner
+ivosidenib,0,ddinter_partner
+ixabepilone,0,ddinter_partner
+ixazomib,28726,ddinter_partner
+ixekizumab,37285,ddinter_partner
+kanamycin,0,ddinter_partner
+kaolin,0,ddinter_partner
+kava,0,ddinter_partner
+ketamine,0,ddinter_partner
+ketoconazole,0,ddinter_partner
+ketoprofen,0,ddinter_partner
+ketorolac,0,ddinter_partner
+ketorolac (ophthalmic),0,ddinter_partner
+ketotifen,0,ddinter_partner
+labetalol,0,ddinter_partner
+lacosamide,37921,ddinter_partner
+lactic acid,0,ddinter_partner
+lactitol,0,ddinter_partner
+lactobacillus acidophilus,0,ddinter_partner
+lactulose,38645,ddinter_partner
+lamivudine,30840,ddinter_partner
+lanreotide,0,ddinter_partner
+lanthanum carbonate,0,ddinter_partner
+lapatinib,0,ddinter_partner
+larotrectinib,0,ddinter_partner
+lasmiditan,0,ddinter_partner
+ledipasvir,0,ddinter_partner
+lefamulin,0,ddinter_partner
+lemborexant,0,ddinter_partner
+lenvatinib,33515,ddinter_partner
+lepirudin,0,ddinter_partner
+lesinurad,0,ddinter_partner
+letermovir,0,ddinter_partner
+leucovorin,0,ddinter_partner
+leuprolide,0,ddinter_partner
+levacetylmethadol,0,ddinter_partner
+levamisole,0,ddinter_partner
+levamlodipine,0,ddinter_partner
+levobetaxolol (ophthalmic),0,ddinter_partner
+levobunolol,0,ddinter_partner
+levobunolol (ophthalmic),0,ddinter_partner
+levobupivacaine,0,ddinter_partner
+levocarnitine,0,ddinter_partner
+levocetirizine,0,ddinter_partner
+levodopa,0,ddinter_partner
+levoleucovorin,0,ddinter_partner
+levomefolic acid,0,ddinter_partner
+levomefolic acid (calcium),0,ddinter_partner
+levomilnacipran,0,ddinter_partner
+levorphanol,0,ddinter_partner
+levosalbutamol,0,ddinter_partner
+levothyroxine,0,ddinter_partner
+licorice,0,ddinter_partner
+lidocaine (ophthalmic),0,ddinter_partner
+lidocaine (topical),0,ddinter_partner
+linaclotide,0,ddinter_partner
+linagliptin,0,ddinter_partner
+lincomycin,0,ddinter_partner
+lindane,0,ddinter_partner
+linezolid,30254,ddinter_partner
+liothyronine,0,ddinter_partner
+liotrix,0,ddinter_partner
+lipoic acid,0,ddinter_partner
+lisdexamfetamine,0,ddinter_partner
+lisocabtagene maraleucel,0,ddinter_partner
+lithium carbonate,0,ddinter_partner
+lixisenatide,0,ddinter_partner
+lofexidine,0,ddinter_partner
+lomefloxacin,0,ddinter_partner
+lomitapide,0,ddinter_partner
+lomustine,0,ddinter_partner
+lonafarnib,0,ddinter_partner
+loperamide,0,ddinter_partner
+lopinavir,0,ddinter_partner
+loracarbef,0,ddinter_partner
+lorcaserin,0,ddinter_partner
+lorlatinib,0,ddinter_partner
+loteprednol etabonate,0,ddinter_partner
+lovastatin,0,ddinter_partner
+loxapine,0,ddinter_partner
+lumacaftor,0,ddinter_partner
+lumateperone,0,ddinter_partner
+lumefantrine,0,ddinter_partner
+lurasidone,0,ddinter_partner
+lurbinectedin,0,ddinter_partner
+lusutrombopag,0,ddinter_partner
+lutetium lu 177 dotatate,0,ddinter_partner
+lyme disease vaccine (recombinant ospa),0,ddinter_partner
+macimorelin,0,ddinter_partner
+magaldrate,0,ddinter_partner
+magnesium carbonate,0,ddinter_partner
+magnesium chloride,31087,ddinter_partner
+magnesium citrate,0,ddinter_partner
+magnesium gluconate,0,ddinter_partner
+magnesium glycinate,0,ddinter_partner
+magnesium hydroxide,0,ddinter_partner
+magnesium sulfate,0,ddinter_partner
+mannitol,0,ddinter_partner
+maprotiline,0,ddinter_partner
+maraviroc,0,ddinter_partner
+mazindol,0,ddinter_partner
+measles virus vaccine live attenuated,0,ddinter_partner
+mebendazole,0,ddinter_partner
+mebrofenin,0,ddinter_partner
+mecamylamine,0,ddinter_partner
+mecasermin,0,ddinter_partner
+mecasermin rinfabate,0,ddinter_partner
+mechlorethamine,0,ddinter_partner
+meclizine,0,ddinter_partner
+meclofenamic acid,0,ddinter_partner
+mecobalamin,0,ddinter_partner
+mefenamic acid,0,ddinter_partner
+mefloquine,0,ddinter_partner
+megestrol acetate,0,ddinter_partner
+melphalan,0,ddinter_partner
+melphalan flufenamide,0,ddinter_partner
+memantine,0,ddinter_partner
+meningococcal polysaccharide vaccine group c,0,ddinter_partner
+mepenzolate,0,ddinter_partner
+meperidine,0,ddinter_partner
+mephentermine,0,ddinter_partner
+mephenytoin,0,ddinter_partner
+meprobamate,0,ddinter_partner
+mepyramine,0,ddinter_partner
+mercaptopurine,0,ddinter_partner
+meropenem,32712,ddinter_partner
+mesalazine,0,ddinter_partner
+mesoridazine,0,ddinter_partner
+mestranol,0,ddinter_partner
+metamfetamine,0,ddinter_partner
+metaraminol,0,ddinter_partner
+metaxalone,0,ddinter_partner
+methacholine,0,ddinter_partner
+methazolamide,0,ddinter_partner
+methdilazine,0,ddinter_partner
+methenamine,0,ddinter_partner
+methimazole,0,ddinter_partner
+methocarbamol,0,ddinter_partner
+methohexital,0,ddinter_partner
+methotrimeprazine,0,ddinter_partner
+methoxamine,0,ddinter_partner
+methoxsalen,0,ddinter_partner
+methoxyflurane,0,ddinter_partner
+methscopolamine,0,ddinter_partner
+methsuximide,0,ddinter_partner
+methyl aminolevulinate (topical),0,ddinter_partner
+methyl salicylate (topical),0,ddinter_partner
+methylcellulose,0,ddinter_partner
+methyldopa,0,ddinter_partner
+methylene blue,0,ddinter_partner
+methylergometrine,0,ddinter_partner
+methylphenidate,29164,ddinter_partner
+methylphenobarbital,0,ddinter_partner
+methylprednisolone (topical),0,ddinter_partner
+methyltestosterone,0,ddinter_partner
+methysergide,0,ddinter_partner
+meticillin,0,ddinter_partner
+metipranolol (ophthalmic),0,ddinter_partner
+metocurine,0,ddinter_partner
+metolazone,0,ddinter_partner
+metreleptin,0,ddinter_partner
+metronidazole (topical),0,ddinter_partner
+metyrapone,0,ddinter_partner
+metyrosine,0,ddinter_partner
+mexiletine,0,ddinter_partner
+mezlocillin,0,ddinter_partner
+micafungin,0,ddinter_partner
+miconazole,0,ddinter_partner
+miconazole (topical),0,ddinter_partner
+midazolam,0,ddinter_partner
+midodrine,0,ddinter_partner
+midostaurin,0,ddinter_partner
+mifepristone,0,ddinter_partner
+miglitol,0,ddinter_partner
+milnacipran,0,ddinter_partner
+miltefosine,0,ddinter_partner
+mineral oil,0,ddinter_partner
+minocycline,0,ddinter_partner
+minoxidil (topical),0,ddinter_partner
+mipomersen,0,ddinter_partner
+mirabegron,39172,ddinter_partner
+misoprostol,0,ddinter_partner
+mitomycin,0,ddinter_partner
+mitotane,0,ddinter_partner
+mitoxantrone,0,ddinter_partner
+mivacurium,0,ddinter_partner
+modafinil,32346,ddinter_partner
+moexipril,0,ddinter_partner
+mogamulizumab,0,ddinter_partner
+molindone,0,ddinter_partner
+monomethyl fumarate,0,ddinter_partner
+monopotassium phosphate,0,ddinter_partner
+moricizine,0,ddinter_partner
+morphine (liposomal),0,ddinter_partner
+moxetumomab pasudotox,0,ddinter_partner
+moxifloxacin,0,ddinter_partner
+mumps virus strain b level jeryl lynn live antigen,0,ddinter_partner
+mupirocin,0,ddinter_partner
+muromonab,0,ddinter_partner
+mycophenolic acid,32732,ddinter_partner
+nabilone,0,ddinter_partner
+nabumetone,0,ddinter_partner
+nadolol,0,ddinter_partner
+nafcillin,0,ddinter_partner
+nalbuphine,0,ddinter_partner
+naldemedine,0,ddinter_partner
+nalidixic acid,0,ddinter_partner
+naloxegol,0,ddinter_partner
+naloxone,0,ddinter_partner
+naltrexone,31043,ddinter_partner
+naphazoline (nasal),0,ddinter_partner
+naphazoline (ophthalmic),0,ddinter_partner
+naratriptan,0,ddinter_partner
+nateglinide,0,ddinter_partner
+naxitamab,0,ddinter_partner
+nebivolol,0,ddinter_partner
+necitumumab,0,ddinter_partner
+nefazodone,0,ddinter_partner
+nelarabine,0,ddinter_partner
+nelfinavir,0,ddinter_partner
+neomycin,0,ddinter_partner
+neostigmine,0,ddinter_partner
+nepafenac (ophthalmic),0,ddinter_partner
+neratinib,0,ddinter_partner
+nesiritide,0,ddinter_partner
+netilmicin,0,ddinter_partner
+netupitant,0,ddinter_partner
+nevirapine,0,ddinter_partner
+niacin,0,ddinter_partner
+nicardipine,0,ddinter_partner
+niclosamide,0,ddinter_partner
+nicotinamide,0,ddinter_partner
+nilotinib,0,ddinter_partner
+nilutamide,0,ddinter_partner
+nimodipine,0,ddinter_partner
+nintedanib,32515,ddinter_partner
+niraparib,0,ddinter_partner
+nisoldipine,0,ddinter_partner
+nitazoxanide,0,ddinter_partner
+nitisinone,0,ddinter_partner
+nitrazepam,0,ddinter_partner
+nitric oxide,0,ddinter_partner
+nitrofurantoin,0,ddinter_partner
+nitroprusside,0,ddinter_partner
+nitrous acid,0,ddinter_partner
+nitrous oxide,0,ddinter_partner
+nizatidine,0,ddinter_partner
+norepinephrine,0,ddinter_partner
+norethisterone,0,ddinter_partner
+norfloxacin,0,ddinter_partner
+norgestimate,0,ddinter_partner
+norgestrel,0,ddinter_partner
+nortriptyline,0,ddinter_partner
+nystatin,0,ddinter_partner
+obeticholic acid,0,ddinter_partner
+obinutuzumab,0,ddinter_partner
+octasulfur (topical),0,ddinter_partner
+octreotide,0,ddinter_partner
+ofatumumab,33640,ddinter_partner
+ofloxacin,0,ddinter_partner
+olaparib,0,ddinter_partner
+olaratumab,0,ddinter_partner
+oliceridine,0,ddinter_partner
+olmesartan,0,ddinter_partner
+olodaterol,0,ddinter_partner
+olopatadine,0,ddinter_partner
+olopatadine (nasal),0,ddinter_partner
+olsalazine,0,ddinter_partner
+omacetaxine mepesuccinate,0,ddinter_partner
+omadacycline,0,ddinter_partner
+omega-3 fatty acids,0,ddinter_partner
+onasemnogene abeparvovec,0,ddinter_partner
+opicapone,0,ddinter_partner
+opium,0,ddinter_partner
+orciprenaline,0,ddinter_partner
+oritavancin,0,ddinter_partner
+orlistat,0,ddinter_partner
+orphenadrine,0,ddinter_partner
+oseltamivir,0,ddinter_partner
+osilodrostat,0,ddinter_partner
+osimertinib,33148,ddinter_partner
+ospemifene,0,ddinter_partner
+oxacillin,0,ddinter_partner
+oxamniquine,0,ddinter_partner
+oxandrolone,0,ddinter_partner
+oxaprozin,0,ddinter_partner
+oxazepam,0,ddinter_partner
+oxcarbazepine,32721,ddinter_partner
+oxitriptan,0,ddinter_partner
+oxtriphylline,0,ddinter_partner
+oxybuprocaine (ophthalmic),0,ddinter_partner
+oxybutynin,29401,ddinter_partner
+oxymetazoline (nasal),0,ddinter_partner
+oxymetazoline (ophthalmic),0,ddinter_partner
+oxymetazoline (topical),0,ddinter_partner
+oxymetholone,0,ddinter_partner
+oxymorphone,0,ddinter_partner
+oxytetracycline,0,ddinter_partner
+oxytocin,0,ddinter_partner
+ozanimod,0,ddinter_partner
+paclitaxel (protein-bound),0,ddinter_partner
+palifermin,0,ddinter_partner
+paliperidone,0,ddinter_partner
+palonosetron,0,ddinter_partner
+pamidronic acid,0,ddinter_partner
+pancrelipase,39616,ddinter_partner
+pancuronium,0,ddinter_partner
+panitumumab,0,ddinter_partner
+panobinostat,0,ddinter_partner
+papaverine,0,ddinter_partner
+papaya,0,ddinter_partner
+paraldehyde,0,ddinter_partner
+paramethadione,0,ddinter_partner
+parathyroid hormone,0,ddinter_partner
+paricalcitol,0,ddinter_partner
+paritaprevir,0,ddinter_partner
+paromomycin,0,ddinter_partner
+paroxetine,34261,ddinter_partner
+pasireotide,0,ddinter_partner
+patiromer,0,ddinter_partner
+pazopanib,0,ddinter_partner
+pectin,0,ddinter_partner
+pegaspargase,0,ddinter_partner
+peginesatide,0,ddinter_partner
+peginterferon alfa-2b,0,ddinter_partner
+peginterferon beta-1a,0,ddinter_partner
+pegloticase,0,ddinter_partner
+pegvaliase,0,ddinter_partner
+pegvisomant,0,ddinter_partner
+pemetrexed,0,ddinter_partner
+pemigatinib,0,ddinter_partner
+pemoline,0,ddinter_partner
+penbutolol,0,ddinter_partner
+penicillamine,0,ddinter_partner
+pentamidine,0,ddinter_partner
+pentazocine,0,ddinter_partner
+pentobarbital,0,ddinter_partner
+pentosan polysulfate,0,ddinter_partner
+pentostatin,0,ddinter_partner
+pentoxifylline,0,ddinter_partner
+pentoxyverine,0,ddinter_partner
+perampanel,0,ddinter_partner
+perflutren,0,ddinter_partner
+pergolide,0,ddinter_partner
+perindopril,0,ddinter_partner
+perphenazine,0,ddinter_partner
+pexidartinib,0,ddinter_partner
+pfizer-biontech covid-19 vaccine,0,ddinter_partner
+phenacemide,0,ddinter_partner
+phenazopyridine,0,ddinter_partner
+phendimetrazine,0,ddinter_partner
+phenelzine,0,ddinter_partner
+phenindamine,0,ddinter_partner
+phenobarbital,0,ddinter_partner
+phenolphthalein,0,ddinter_partner
+phenoxybenzamine,0,ddinter_partner
+phenoxymethylpenicillin,0,ddinter_partner
+phensuximide,0,ddinter_partner
+phentermine,0,ddinter_partner
+phentolamine,0,ddinter_partner
+phenyl salicylate,0,ddinter_partner
+phenylbutazone,0,ddinter_partner
+phenylbutyric acid,0,ddinter_partner
+phenylephrine,0,ddinter_partner
+phenylephrine (nasal),0,ddinter_partner
+phenylephrine (ophthalmic),0,ddinter_partner
+phenylephrine (topical),0,ddinter_partner
+phenylpropanolamine,0,ddinter_partner
+phenyltoloxamine,0,ddinter_partner
+phenytoin,0,ddinter_partner
+phylloquinone,0,ddinter_partner
+physostigmine,0,ddinter_partner
+physostigmine (ophthalmic),0,ddinter_partner
+picosulfuric acid,0,ddinter_partner
+pilocarpine,0,ddinter_partner
+pilocarpine (ophthalmic),0,ddinter_partner
+pimavanserin,0,ddinter_partner
+pimecrolimus,0,ddinter_partner
+pimecrolimus (topical),0,ddinter_partner
+pimozide,0,ddinter_partner
+pindolol,0,ddinter_partner
+pipecuronium,0,ddinter_partner
+piperacillin,0,ddinter_partner
+piperazine,0,ddinter_partner
+pirbuterol,0,ddinter_partner
+piroxicam,0,ddinter_partner
+pitavastatin,0,ddinter_partner
+pitolisant,0,ddinter_partner
+plantago seed,0,ddinter_partner
+plazomicin,0,ddinter_partner
+plicamycin,0,ddinter_partner
+polatuzumab vedotin,0,ddinter_partner
+poliovirus type 1 antigen (formaldehyde inactivated),0,ddinter_partner
+polyethylene glycol (3350 with electrolytes),0,ddinter_partner
+polyethylene glycol (3350),0,ddinter_partner
+polymyxin b,0,ddinter_partner
+polythiazide,0,ddinter_partner
+ponatinib,0,ddinter_partner
+porfimer sodium,0,ddinter_partner
+posaconazole,0,ddinter_partner
+potassium acetate,0,ddinter_partner
+potassium bicarbonate,0,ddinter_partner
+potassium citrate,0,ddinter_partner
+potassium gluconate,0,ddinter_partner
+potassium iodide,0,ddinter_partner
+potassium perchlorate,0,ddinter_partner
+pralatrexate,0,ddinter_partner
+pralsetinib,0,ddinter_partner
+pramipexole,0,ddinter_partner
+pramlintide,0,ddinter_partner
+prasterone enantate,0,ddinter_partner
+prasugrel,0,ddinter_partner
+pravastatin,0,ddinter_partner
+praziquantel,0,ddinter_partner
+prazosin,0,ddinter_partner
+prednicarbate (topical),0,ddinter_partner
+pretomanid,0,ddinter_partner
+prilocaine,0,ddinter_partner
+prilocaine (topiclal),0,ddinter_partner
+primaquine,0,ddinter_partner
+primidone,0,ddinter_partner
+probenecid,0,ddinter_partner
+probucol,0,ddinter_partner
+procainamide,0,ddinter_partner
+procaine,0,ddinter_partner
+procarbazine,0,ddinter_partner
+prochlorperazine,0,ddinter_partner
+procyclidine,0,ddinter_partner
+progesterone,0,ddinter_partner
+progesterone (topical),0,ddinter_partner
+proguanil,0,ddinter_partner
+promazine,0,ddinter_partner
+promethazine,0,ddinter_partner
+propafenone,0,ddinter_partner
+propantheline,0,ddinter_partner
+proparacaine (ophthalmic),0,ddinter_partner
+propiomazine,0,ddinter_partner
+propofol,37023,ddinter_partner
+propranolol,0,ddinter_partner
+propylthiouracil,0,ddinter_partner
+protein c,0,ddinter_partner
+protriptyline,0,ddinter_partner
+prucalopride,0,ddinter_partner
+pseudoephedrine,0,ddinter_partner
+pyrazinamide,0,ddinter_partner
+pyridostigmine,0,ddinter_partner
+pyrimethamine,0,ddinter_partner
+quazepam,0,ddinter_partner
+quinapril,0,ddinter_partner
+quinestrol,0,ddinter_partner
+quinidine,0,ddinter_partner
+quinine,0,ddinter_partner
+rabeprazole,0,ddinter_partner
+racepinephrine,0,ddinter_partner
+radium ra 223 dichloride,0,ddinter_partner
+raloxifene,0,ddinter_partner
+raltegravir,0,ddinter_partner
+ramelteon,0,ddinter_partner
+ramucirumab,0,ddinter_partner
+ranitidine (bismuth citrate),0,ddinter_partner
+ranolazine,0,ddinter_partner
+rapacuronium,0,ddinter_partner
+rasagiline,0,ddinter_partner
+regorafenib,0,ddinter_partner
+relugolix,0,ddinter_partner
+remdesivir,0,ddinter_partner
+remifentanil,0,ddinter_partner
+remimazolam,0,ddinter_partner
+repaglinide,0,ddinter_partner
+reserpine,0,ddinter_partner
+retapamulin (topical),0,ddinter_partner
+reteplase,0,ddinter_partner
+revefenacin,0,ddinter_partner
+ribociclib,32716,ddinter_partner
+rifabutin,0,ddinter_partner
+rifampicin,0,ddinter_partner
+rifapentine,0,ddinter_partner
+rifaximin,0,ddinter_partner
+rilonacept,0,ddinter_partner
+rilpivirine,0,ddinter_partner
+riluzole,0,ddinter_partner
+rimantadine,0,ddinter_partner
+rimegepant,0,ddinter_partner
+riociguat,32879,ddinter_partner
+ripretinib,0,ddinter_partner
+risankizumab,0,ddinter_partner
+risdiplam,0,ddinter_partner
+risedronic acid,0,ddinter_partner
+ritodrine,0,ddinter_partner
+ritonavir,29122,ddinter_partner
+rivastigmine,0,ddinter_partner
+rizatriptan,0,ddinter_partner
+rocuronium,0,ddinter_partner
+rofecoxib,0,ddinter_partner
+roflumilast,0,ddinter_partner
+rolapitant,0,ddinter_partner
+romidepsin,0,ddinter_partner
+romosozumab,0,ddinter_partner
+ropinirole,0,ddinter_partner
+ropivacaine,0,ddinter_partner
+rosiglitazone,0,ddinter_partner
+rotavirus vaccine,0,ddinter_partner
+rotigotine,0,ddinter_partner
+rubella virus vaccine,0,ddinter_partner
+rucaparib,0,ddinter_partner
+rufinamide,0,ddinter_partner
+sacituzumab govitecan,0,ddinter_partner
+sacubitril,0,ddinter_partner
+safinamide,0,ddinter_partner
+salbutamol,0,ddinter_partner
+salicylic acid (sodium),0,ddinter_partner
+salicylic acid (topical),0,ddinter_partner
+salmeterol,0,ddinter_partner
+salmon calcitonin,0,ddinter_partner
+salsalate,0,ddinter_partner
+samarium (153sm) lexidronam,0,ddinter_partner
+sapropterin,0,ddinter_partner
+saquinavir,0,ddinter_partner
+sarecycline,0,ddinter_partner
+sargramostim,0,ddinter_partner
+sarilumab,0,ddinter_partner
+satralizumab,0,ddinter_partner
+saw palmetto,0,ddinter_partner
+saxagliptin,0,ddinter_partner
+scopolamine,0,ddinter_partner
+secnidazole,0,ddinter_partner
+secobarbital,0,ddinter_partner
+selegiline,0,ddinter_partner
+selenium,0,ddinter_partner
+selenium sulfide,0,ddinter_partner
+selexipag,0,ddinter_partner
+selinexor,0,ddinter_partner
+selpercatinib,0,ddinter_partner
+selumetinib,0,ddinter_partner
+semaglutide,0,ddinter_partner
+sermorelin,0,ddinter_partner
+sevelamer,0,ddinter_partner
+sevoflurane,0,ddinter_partner
+sibutramine,0,ddinter_partner
+silodosin,0,ddinter_partner
+siltuximab,0,ddinter_partner
+simeprevir,0,ddinter_partner
+siponimod,0,ddinter_partner
+sipuleucel-t,0,ddinter_partner
+sirolimus,0,ddinter_partner
+"smallpox (vaccinia) vaccine, live",0,ddinter_partner
+sodium acetate,0,ddinter_partner
+sodium aurothiomalate,0,ddinter_partner
+sodium bicarbonate,0,ddinter_partner
+sodium citrate,0,ddinter_partner
+sodium ferric gluconate complex,0,ddinter_partner
+"sodium phosphate, monobasic (p32)",0,ddinter_partner
+sodium sulfate,0,ddinter_partner
+sodium zirconium cyclosilicate,0,ddinter_partner
+sofosbuvir,0,ddinter_partner
+solifenacin,0,ddinter_partner
+solriamfetol,0,ddinter_partner
+somapacitan,0,ddinter_partner
+somatotropin,0,ddinter_partner
+somatrem,0,ddinter_partner
+sonidegib,0,ddinter_partner
+sorafenib,0,ddinter_partner
+sotalol,0,ddinter_partner
+sparfloxacin,0,ddinter_partner
+st. john's wort,0,ddinter_partner
+stanozolol,0,ddinter_partner
+stavudine,0,ddinter_partner
+stiripentol,0,ddinter_partner
+streptokinase,0,ddinter_partner
+streptomycin,0,ddinter_partner
+streptozocin,0,ddinter_partner
+strontium chloride sr-89,0,ddinter_partner
+succinylcholine,0,ddinter_partner
+sucralfate,0,ddinter_partner
+sufentanil,0,ddinter_partner
+sugammadex,0,ddinter_partner
+sulfadiazine,0,ddinter_partner
+sulfadoxine,0,ddinter_partner
+sulfamethizole,0,ddinter_partner
+sulfamethoxazole,0,ddinter_partner
+sulfinpyrazone,0,ddinter_partner
+sulfisoxazole,0,ddinter_partner
+sulindac,0,ddinter_partner
+sumatriptan,38412,ddinter_partner
+sunitinib,0,ddinter_partner
+suprofen (ophthalmic),0,ddinter_partner
+suvorexant,0,ddinter_partner
+tacrine,0,ddinter_partner
+tafamidis,0,ddinter_partner
+tafasitamab,0,ddinter_partner
+tafenoquine,0,ddinter_partner
+tagraxofusp,0,ddinter_partner
+talazoparib,0,ddinter_partner
+talimogene laherparepvec,0,ddinter_partner
+tamoxifen,0,ddinter_partner
+tamsulosin,0,ddinter_partner
+tapentadol,0,ddinter_partner
+tasimelteon,0,ddinter_partner
+tazarotene,0,ddinter_partner
+tazarotene (topical),0,ddinter_partner
+tazemetostat,0,ddinter_partner
+tedizolid,0,ddinter_partner
+teduglutide,0,ddinter_partner
+tegaserod,0,ddinter_partner
+telaprevir,0,ddinter_partner
+telavancin,0,ddinter_partner
+telbivudine,0,ddinter_partner
+telithromycin,0,ddinter_partner
+telmisartan,0,ddinter_partner
+telotristat ethyl,0,ddinter_partner
+temazepam,37909,ddinter_partner
+temozolomide,0,ddinter_partner
+temsirolimus,0,ddinter_partner
+tenecteplase,0,ddinter_partner
+teniposide,0,ddinter_partner
+teprotumumab,0,ddinter_partner
+terazosin,0,ddinter_partner
+terbinafine,0,ddinter_partner
+terbutaline,0,ddinter_partner
+terfenadine,0,ddinter_partner
+tesamorelin,0,ddinter_partner
+testolactone,0,ddinter_partner
+testosterone (topical),0,ddinter_partner
+tetrabenazine,0,ddinter_partner
+tetracaine,0,ddinter_partner
+tetracaine (ophthalmic),0,ddinter_partner
+tetracaine (topical),0,ddinter_partner
+tetracosactide,0,ddinter_partner
+tetracycline,0,ddinter_partner
+tetraferric tricitrate decahydrate,0,ddinter_partner
+tetryzoline (nasal),0,ddinter_partner
+tetryzoline (ophthalmic),0,ddinter_partner
+thalidomide,36690,ddinter_partner
+thallous chloride,0,ddinter_partner
+theophylline,0,ddinter_partner
+thiabendazole,0,ddinter_partner
+thiethylperazine,0,ddinter_partner
+thiopental,0,ddinter_partner
+thioridazine,0,ddinter_partner
+thiotepa,0,ddinter_partner
+thiothixene,0,ddinter_partner
+"thyroid, porcine",0,ddinter_partner
+thyrotropin alfa,0,ddinter_partner
+tiagabine,0,ddinter_partner
+ticagrelor,32137,ddinter_partner
+ticarcillin,0,ddinter_partner
+ticlopidine,0,ddinter_partner
+tigecycline,0,ddinter_partner
+tildrakizumab,0,ddinter_partner
+tilmanocept,0,ddinter_partner
+tiludronic acid,0,ddinter_partner
+timolol,0,ddinter_partner
+timolol (ophthalmic),0,ddinter_partner
+tinidazole,0,ddinter_partner
+tinzaparin,0,ddinter_partner
+tioconazole,0,ddinter_partner
+tioguanine,0,ddinter_partner
+tiotropium,0,ddinter_partner
+tipiracil,0,ddinter_partner
+tipranavir,0,ddinter_partner
+tirofiban,0,ddinter_partner
+tisagenlecleucel,0,ddinter_partner
+tivozanib,0,ddinter_partner
+tizanidine,0,ddinter_partner
+tobramycin,0,ddinter_partner
+tocainide,0,ddinter_partner
+tolazamide,0,ddinter_partner
+tolazoline,0,ddinter_partner
+tolbutamide,0,ddinter_partner
+tolcapone,0,ddinter_partner
+tolevamer,0,ddinter_partner
+tolmetin,0,ddinter_partner
+tolterodine,0,ddinter_partner
+tolvaptan,0,ddinter_partner
+topotecan,0,ddinter_partner
+torasemide,0,ddinter_partner
+toremifene,0,ddinter_partner
+tositumomab,0,ddinter_partner
+tositumomab (i-131),0,ddinter_partner
+trabectedin,0,ddinter_partner
+tramadol,0,ddinter_partner
+trametinib,0,ddinter_partner
+trandolapril,0,ddinter_partner
+tranexamic acid,0,ddinter_partner
+tranylcypromine,0,ddinter_partner
+trastuzumab deruxtecan,0,ddinter_partner
+trastuzumab emtansine,0,ddinter_partner
+travoprost,0,ddinter_partner
+trazodone,0,ddinter_partner
+tretinoin,0,ddinter_partner
+tretinoin (topical),0,ddinter_partner
+triamcinolone,0,ddinter_partner
+triamcinolone (ophthalmic),0,ddinter_partner
+triamcinolone (topical),0,ddinter_partner
+triamterene,0,ddinter_partner
+triazolam,0,ddinter_partner
+trichlormethiazide,0,ddinter_partner
+trichophyton mentagrophytes,0,ddinter_partner
+triclabendazole,0,ddinter_partner
+triethylenetetramine,0,ddinter_partner
+trifarotene (topical),0,ddinter_partner
+trifluoperazine,0,ddinter_partner
+triflupromazine,0,ddinter_partner
+trifluridine,0,ddinter_partner
+trihexyphenidyl,0,ddinter_partner
+trimethadione,0,ddinter_partner
+trimethaphan,0,ddinter_partner
+trimethobenzamide,0,ddinter_partner
+trimethoprim,0,ddinter_partner
+trimetrexate,0,ddinter_partner
+trimipramine,0,ddinter_partner
+tripelennamine,0,ddinter_partner
+triprolidine,0,ddinter_partner
+triptorelin,0,ddinter_partner
+troglitazone,0,ddinter_partner
+troleandomycin,0,ddinter_partner
+tromethamine,0,ddinter_partner
+tropicamide,0,ddinter_partner
+trospium,0,ddinter_partner
+trovafloxacin,0,ddinter_partner
+tryptophan,0,ddinter_partner
+tuberculin purified protein derivative,0,ddinter_partner
+tubocurarine,0,ddinter_partner
+tucatinib,0,ddinter_partner
+turmeric,0,ddinter_partner
+typhoid vaccine (inactivated),0,ddinter_partner
+typhoid vaccine (live),0,ddinter_partner
+tyropanoic acid,0,ddinter_partner
+ubrogepant,0,ddinter_partner
+ulipristal,0,ddinter_partner
+ulobetasol (topical),0,ddinter_partner
+umeclidinium,0,ddinter_partner
+uracil mustard,0,ddinter_partner
+urea,0,ddinter_partner
+urokinase,0,ddinter_partner
+ursodeoxycholic acid,0,ddinter_partner
+valaciclovir,0,ddinter_partner
+valbenazine,0,ddinter_partner
+valdecoxib,0,ddinter_partner
+valerian,0,ddinter_partner
+valganciclovir,0,ddinter_partner
+valproic acid,31796,ddinter_partner
+vandetanib,0,ddinter_partner
+vardenafil,0,ddinter_partner
+varenicline,0,ddinter_partner
+varicella zoster vaccine (recombinant),0,ddinter_partner
+vasopressin,0,ddinter_partner
+vecuronium,0,ddinter_partner
+velpatasvir,0,ddinter_partner
+vemurafenib,0,ddinter_partner
+verapamil,0,ddinter_partner
+verteporfin,0,ddinter_partner
+vibrio cholerae cvd 103-hgr strain live antigen,0,ddinter_partner
+vibrio cholerae cvd 103-hgr strain live antigen (live),0,ddinter_partner
+vigabatrin,0,ddinter_partner
+vilanterol,0,ddinter_partner
+vilazodone,0,ddinter_partner
+vinblastine,0,ddinter_partner
+vincristine,0,ddinter_partner
+vincristine (liposome),0,ddinter_partner
+vinorelbine,0,ddinter_partner
+vismodegib,0,ddinter_partner
+vitamin a,0,ddinter_partner
+vitamin d,0,ddinter_partner
+vitamin e,31766,ddinter_partner
+vorapaxar,0,ddinter_partner
+voriconazole,30718,ddinter_partner
+vorinostat,0,ddinter_partner
+vortioxetine,0,ddinter_partner
+voxelotor,0,ddinter_partner
+voxilaprevir,0,ddinter_partner
+xylometazoline (nasal),0,ddinter_partner
+yellow fever vaccine,0,ddinter_partner
+yohimbine,0,ddinter_partner
+zafirlukast,0,ddinter_partner
+zalcitabine,0,ddinter_partner
+zaleplon,0,ddinter_partner
+zanamivir,0,ddinter_partner
+zanubrutinib,0,ddinter_partner
+ziconotide,0,ddinter_partner
+zidovudine,0,ddinter_partner
+zileuton,0,ddinter_partner
+zinc acetate,0,ddinter_partner
+zinc chloride,0,ddinter_partner
+zinc gluconate,0,ddinter_partner
+zinc sulfate,0,ddinter_partner
+ziprasidone,0,ddinter_partner
+zolmitriptan,0,ddinter_partner
+zolpidem,0,ddinter_partner
+zonisamide,0,ddinter_partner
+zopiclone,0,ddinter_partner
