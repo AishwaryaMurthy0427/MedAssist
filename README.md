@@ -37,6 +37,15 @@ make lexicon
 
 It writes `data/processed/kb/word_df.parquet` from the indexed label text.
 
+Interaction engine. After `make kb`, write the ingredient-level DDInter table, then run the engine on the gold set:
+
+```
+make ddi
+uv run python scripts/run_ddi_eval.py
+```
+
+`make ddi` maps DDInter drug names to knowledge-base ingredients (exact, alias and normalised matches only) and writes `data/processed/kb/ddi_ingredient_pairs.parquet`. `eval/gold_ddi.jsonl` is written by `scripts/make_gold_ddi.py` from raw label text and is not reviewed by a pharmacist.
+
 ## What it is not
 
 - It does not diagnose, prescribe, or tell anyone to stop, start or change a medicine.

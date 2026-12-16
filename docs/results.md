@@ -131,3 +131,30 @@ The parser is rule based and uses no language model. It was run on this machine 
 | Full test suite | 419 passed |
 
 The 20-sentence false-positive sample is small and was partly used while tuning, so the rate is an indication, not an estimate for real traffic.
+
+## Phase 5: interaction engine
+
+<!-- ddi:start -->
+### Interaction engine on the gold set
+
+Gold set: 77 pairs (25 expected flags, 26 label-mentions-class-only, 26 expected no flag), built from raw label text, not from DDInter. Review status: reviewed false for every item, no pharmacist has checked it. Snapshots: labels 2026-12-14, DDInter 2026-12-14. Machine: the local CPU, one pair at a time, median 8 ms per pair.
+
+| Measure | Value |
+|---|---|
+| Recall on expected flags, any flag returned | 100% of 25 |
+| Expected flags found by the label cross-reference | 100% |
+| Expected flags with a DDInter record | 64% |
+| Expected flags found by both sources | 64% |
+| Expected flags graded SERIOUS | 84% |
+| Class-only items: any flag returned | 81% of 26 |
+| Class-only items: label class text found | 62% |
+| Class-only items with a DDInter record | 46% |
+| False flags on expected no-flag pairs | 0 of 26 (0%) |
+
+Source agreement on 3000 random pairs of indexed drugs (200 drugs, fixed seed): 1017 pairs have a DDInter record, 79 have a label that names the other drug, 47 have both, 89 have a class-only label mention. Of the 1049 pairs where DDInter or a label names the other drug, 47 (4%) have both.
+
+A missed flag is worse than an extra flag. Misses on expected flags:
+
+- none
+
+<!-- ddi:end -->
