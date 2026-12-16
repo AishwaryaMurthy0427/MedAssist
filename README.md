@@ -9,6 +9,18 @@ make setup
 make test
 ```
 
+Data steps (the downloads are about 2 GB and are not stored in the repository):
+
+```
+uv run python -m medassist.ingest.openfda_labels
+uv run python -m medassist.ingest.ddinter
+uv run python -m medassist.kb.mesh_download
+make ingest
+uv run python scripts/build_kb.py --rxnorm
+```
+
+After the first run, `make kb` rebuilds the ingredient tables from the cached RxNorm answers.
+
 ## What it is not
 
 - It does not diagnose, prescribe, or tell anyone to stop, start or change a medicine.
