@@ -1,4 +1,4 @@
-.PHONY: setup lint test ci ingest kb index ablation precommit-check clean
+.PHONY: setup lint test ci ingest kb index lexicon ablation precommit-check clean
 
 setup:
 	uv sync
@@ -24,6 +24,9 @@ kb:
 
 index:
 	uv run python scripts/build_index.py
+
+lexicon:
+	uv run python scripts/build_lexicon.py
 
 ablation:
 	uv run python scripts/run_ablation.py $(shell ls -t data/index | head -1)
