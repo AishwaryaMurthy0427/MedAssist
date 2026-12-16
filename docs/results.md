@@ -116,3 +116,18 @@ Index 5fbd684c7c: 95,553 chunks (83,750 distinct texts) from 2,836 labels, 40 se
 | Hybrid, whole corpus | 0.600 / 0.492 | 0.700 / 0.591 | 0.643 / 0.479 |
 | Hybrid, whole corpus, no section filter | 0.600 / 0.479 | 0.600 / 0.450 | 0.500 / 0.361 |
 <!-- retrieval:end -->
+
+## Phase 4: request parsing
+
+The parser is rule based and uses no language model. It was run on this machine against the real knowledge base (`scripts/measure_nlu.py`).
+
+| Check | Result |
+|---|---|
+| Phrasing cases on a small fixture index | 129 unit tests in `tests/unit/test_nlu.py` (about 120 phrasings), all passing |
+| Cases against the real knowledge base | 14 in `tests/data/test_nlu_real.py`, all passing |
+| Parse time, 200 parses of 5 real phrasings | median 0.5 ms, 95th percentile 2.2 ms (loading the parser takes about 3 seconds) |
+| Ordinary non-medical sentences | 20 sentences, 1 flagged ("clinic" reported as an unresolved drug name with a question, never resolved) |
+| Words classed as common English | 6,000 of 30,639 words, from 2,836 labels (a word is common if it is in at least 1% of labels) |
+| Full test suite | 419 passed |
+
+The 20-sentence false-positive sample is small and was partly used while tuning, so the rate is an indication, not an estimate for real traffic.

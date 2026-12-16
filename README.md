@@ -29,6 +29,14 @@ make index
 
 The first run writes the chunks and the BM25 index and prints the folder to embed. On a machine without a GPU, embedding the 83,750 distinct chunk texts takes hours, so run `scripts/embed_remote.py` on a GPU notebook, copy `medcpt_article.npy` and `bge_small.npy` into `data/index/<version>/vectors/`, and run `make index` again. It builds the FAISS files and checks the vectors against a local re-embedding. `make ablation` runs the 40 seed queries and writes the tables into `docs/results.md`.
 
+Request parsing. After `make index`, build the word-frequency table that separates drug names from ordinary English words:
+
+```
+make lexicon
+```
+
+It writes `data/processed/kb/word_df.parquet` from the indexed label text.
+
 ## What it is not
 
 - It does not diagnose, prescribe, or tell anyone to stop, start or change a medicine.
