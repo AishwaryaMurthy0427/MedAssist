@@ -9,6 +9,8 @@ Sources and licences.
 | DDInter 2.0 | drug-drug interaction pairs and severity | Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International, as stated on https://ddinter2.scbdd.com/terms/. Non-commercial use only; the data is not redistributed in this repository | site release 2024-05-14, downloaded 2026-12-14 |
 | NLM RxNorm API | ingredient RxCUIs and brand names, at build time only, cached | No licence needed for the REST API except the functions that return UMLS-restricted content, which are not used. Limit 20 requests per second per IP; the client uses 8 and caches every answer. Terms: https://lhncbc.nlm.nih.gov/RxNav/TermsofService.html | queried 2026-12-15 |
 | NLM MeSH descriptors | condition names, synonyms and tree numbers | Freely provided by NLM; the source must be acknowledged and the version identified. Terms: https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html | MeSH 2027, desc2027.xml, file dated 2026-12-01 |
+| NCBI MedCPT article encoder, query encoder and cross-encoder | dense retrieval and reranking of label chunks, run locally; the models are not in this repository | Model cards give the licence as public domain (NCBI/NLM, United States Government work), with the disclaimer that the output is not for medical decision-making | downloaded 2026-12-16 from Hugging Face (ncbi/MedCPT-Article-Encoder, -Query-Encoder, -Cross-Encoder) |
+| BAAI bge-small-en-v1.5 | general-purpose embedding model used only as the comparison in the retrieval ablation | MIT licence, as stated on the model card | downloaded 2026-12-16 from Hugging Face (BAAI/bge-small-en-v1.5) |
 
 RxNorm statement: "This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product."
 
@@ -17,5 +19,7 @@ RxNorm citation requested by NLM: Nelson SJ et al., J Am Med Inform Assoc 2011;1
 Only the RxNorm API is used. The full RxNorm download needs a UMLS licence and is not used. RxClass (SNOMED CT content) is not used.
 
 DDInter citation: the download and terms pages do not give a citation. The paper reference still has to be checked and added here before release.
+
+MedCPT citation requested on the model cards: Jin Q, Kim W, Chen Q, Comeau DC, Yeganova L, Wilbur WJ, Lu Z. MedCPT: Contrastive Pre-trained Transformers with large-scale PubMed search logs for zero-shot biomedical information retrieval. Bioinformatics 2023;39(11):btad651.
 
 Python dependencies are listed in `pyproject.toml`; all are open source.

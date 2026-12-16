@@ -1,6 +1,6 @@
 # Results
 
-All numbers come from runs on one machine: 4 physical cores, 7.8 GB RAM, NVIDIA MX230 (2 GB), Windows 11, Python 3.14. Label snapshot openfda_label 2026-12-14 (265,657 labels), DDInter downloaded 2026-12-14, MeSH 2027 (file dated 2026-12-01), RxNorm API queried 2026-12-15.
+All numbers come from runs on one machine, except the Kaggle rows in the embedding table: 4 physical cores, 7.8 GB RAM, NVIDIA MX230 (2 GB), Windows 11, Python 3.14. Label snapshot openfda_label 2026-12-14 (265,657 labels), DDInter downloaded 2026-12-14, MeSH 2027 (file dated 2026-12-01), RxNorm API queried 2026-12-15.
 
 ## Phase 2: ingredient knowledge base
 
@@ -34,3 +34,85 @@ RxNorm returns the same concept identifier for the alias and for the target ingr
 ### Tests
 
 Name-matching tests: 123 matcher cases and 49 normaliser cases on a small fixture index, plus 16 cases against the real knowledge base (skipped when the data is absent). Full suite: 243 passed.
+
+<!-- index:start -->
+## Phase 3: retrieval index
+
+Index 5fbd684c7c, built from openFDA labels 2026-12-14. One label per ingredient set, for the 2,861 sets that contain a scope ingredient and have at most 4 ingredients; 2,836 of them have indexable text (2,136 labels with an openfda block, 700 matched by text). 25 picked labels have no indexable text.
+
+95,553 chunks, 83,856 distinct texts (6.9% of chunks share their text with another label). Index folder on disk: 834 MB (chunks, BM25, two FAISS files, vectors).
+
+| section type | chunks | labels | mean characters |
+|---|---|---|---|
+| WARNINGS_PRECAUTIONS | 25,430 | 2,818 | 792 |
+| ADVERSE_REACTIONS | 14,610 | 1,668 | 984 |
+| DOSAGE | 12,374 | 2,764 | 730 |
+| OTHER | 11,518 | 1,910 | 785 |
+| PREGNANCY | 8,425 | 1,842 | 894 |
+| DRUG_INTERACTIONS | 5,895 | 1,310 | 742 |
+| INDICATIONS | 4,674 | 2,729 | 522 |
+| PEDIATRIC | 3,707 | 1,469 | 660 |
+| GERIATRIC | 2,712 | 1,300 | 651 |
+| CONTRAINDICATIONS | 1,816 | 1,446 | 505 |
+| LACTATION | 1,788 | 1,445 | 585 |
+| BOXED_WARNING | 1,339 | 629 | 914 |
+| RENAL | 660 | 621 | 478 |
+| HEPATIC | 605 | 584 | 447 |
+
+### Embedding speed
+
+| model | where | chunks per second | all 83,750 texts |
+|---|---|---|---|
+| MedCPT article encoder | this laptop, CPU, 4 threads, 256 chunks | 3.1 | about 7.5 hours (estimate) |
+| bge-small | this laptop, CPU, 4 threads, 256 chunks | 8.3 | about 2.8 hours (estimate) |
+| MedCPT article encoder | Kaggle GPU notebook, fp16 | 265 | 316 s |
+| bge-small | Kaggle GPU notebook, fp16 | 537 | 156 s |
+
+int8 dynamic quantisation of the MedCPT encoder on CPU: 2.1 times faster, cosine to the fp32 vectors 0.94 on average (lowest 0.91). Not used.
+
+The vectors from Kaggle were compared with a local fp32 re-embedding of 48 random chunks: lowest cosine 1.0000 for both models.
+<!-- index:end -->
+
+<!-- retrieval:start -->
+## Phase 3: retrieval ablation
+
+Index 5fbd684c7c: 95,553 chunks (83,750 distinct texts) from 2,836 labels, 40 seed queries (needs_review: true). Hardware: 4 physical cores, 7.8 GB RAM, no GPU used. Latency is per query with the models already loaded, including the query encoder and the rerank when it is on.
+
+### Seed queries, safety sections of the named drug unless stated
+
+| variant | hit@1 | hit@5 | hit@10 | MRR | median s | p95 s |
+|---|---|---|---|---|---|---|
+| BM25 | 0.825 | 0.825 | 0.825 | 0.825 | 0.001 | 0.002 |
+| MedCPT dense | 0.875 | 0.975 | 1.000 | 0.921 | 0.050 | 0.061 |
+| Hybrid (BM25 + MedCPT, RRF) | 0.900 | 1.000 | 1.000 | 0.946 | 0.048 | 0.058 |
+| Hybrid + rerank of the top 10 | 0.875 | 1.000 | 1.000 | 0.929 | 3.047 | 4.056 |
+| Hybrid + rerank of the top 5 | 0.875 | 1.000 | 1.000 | 0.933 | 1.477 | 1.699 |
+| BM25, no section filter | 0.675 | 0.825 | 0.825 | 0.750 | 0.001 | 0.003 |
+| MedCPT dense, no section filter | 0.650 | 0.950 | 1.000 | 0.785 | 0.052 | 0.060 |
+| Hybrid, no section filter | 0.675 | 0.975 | 1.000 | 0.802 | 0.050 | 0.063 |
+| Hybrid + rerank of the top 10, no section filter | 0.725 | 1.000 | 1.000 | 0.837 | 3.066 | 4.265 |
+| bge-small dense | 0.725 | 0.975 | 1.000 | 0.825 | 0.024 | 0.032 |
+| Hybrid (BM25 + bge-small) | 0.875 | 1.000 | 1.000 | 0.926 | 0.026 | 0.034 |
+| BM25, whole corpus | 0.400 | 0.575 | 0.650 | 0.468 | 0.013 | 0.020 |
+| Hybrid, whole corpus | 0.450 | 0.650 | 0.700 | 0.541 | 0.101 | 0.125 |
+| Hybrid, whole corpus, no section filter | 0.350 | 0.600 | 0.700 | 0.464 | 0.109 | 0.135 |
+
+### By query kind (hit@5 / MRR)
+
+| variant | literal | paraphrase | paraphrase, no shared word |
+|---|---|---|---|
+| BM25 | 1.000 / 1.000 | 0.650 / 0.650 | 0.500 / 0.500 |
+| MedCPT dense | 0.950 / 0.867 | 1.000 / 0.975 | 1.000 / 0.964 |
+| Hybrid (BM25 + MedCPT, RRF) | 1.000 / 0.942 | 1.000 / 0.950 | 1.000 / 0.929 |
+| Hybrid + rerank of the top 10 | 1.000 / 0.975 | 1.000 / 0.883 | 1.000 / 0.869 |
+| Hybrid + rerank of the top 5 | 1.000 / 0.975 | 1.000 / 0.892 | 1.000 / 0.881 |
+| BM25, no section filter | 1.000 / 0.900 | 0.650 / 0.600 | 0.500 / 0.464 |
+| MedCPT dense, no section filter | 0.900 / 0.744 | 1.000 / 0.825 | 1.000 / 0.786 |
+| Hybrid, no section filter | 1.000 / 0.829 | 0.950 / 0.775 | 0.929 / 0.715 |
+| Hybrid + rerank of the top 10, no section filter | 1.000 / 0.867 | 1.000 / 0.807 | 1.000 / 0.761 |
+| bge-small dense | 0.950 / 0.860 | 1.000 / 0.789 | 1.000 / 0.735 |
+| Hybrid (BM25 + bge-small) | 1.000 / 1.000 | 1.000 / 0.852 | 1.000 / 0.788 |
+| BM25, whole corpus | 0.500 / 0.457 | 0.650 / 0.479 | 0.571 / 0.418 |
+| Hybrid, whole corpus | 0.600 / 0.492 | 0.700 / 0.591 | 0.643 / 0.479 |
+| Hybrid, whole corpus, no section filter | 0.600 / 0.479 | 0.600 / 0.450 | 0.500 / 0.361 |
+<!-- retrieval:end -->

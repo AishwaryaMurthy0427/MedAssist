@@ -21,6 +21,14 @@ uv run python scripts/build_kb.py --rxnorm
 
 After the first run, `make kb` rebuilds the ingredient tables from the cached RxNorm answers.
 
+Retrieval index. The models are downloaded from Hugging Face into `data/models` (MedCPT article, query and cross-encoder, and bge-small-en-v1.5, about 1.4 GB). Then:
+
+```
+make index
+```
+
+The first run writes the chunks and the BM25 index and prints the folder to embed. On a machine without a GPU, embedding the 83,750 distinct chunk texts takes hours, so run `scripts/embed_remote.py` on a GPU notebook, copy `medcpt_article.npy` and `bge_small.npy` into `data/index/<version>/vectors/`, and run `make index` again. It builds the FAISS files and checks the vectors against a local re-embedding. `make ablation` runs the 40 seed queries and writes the tables into `docs/results.md`.
+
 ## What it is not
 
 - It does not diagnose, prescribe, or tell anyone to stop, start or change a medicine.
