@@ -1,4 +1,4 @@
-.PHONY: setup lint test ci ingest kb precommit-check clean
+.PHONY: setup lint test ci ingest kb index ablation precommit-check clean
 
 setup:
 	uv sync
@@ -21,6 +21,12 @@ ingest:
 
 kb:
 	uv run python scripts/build_kb.py --reuse-fallback
+
+index:
+	uv run python scripts/build_index.py
+
+ablation:
+	uv run python scripts/run_ablation.py $(shell ls -t data/index | head -1)
 
 precommit-check:
 	uv run python scripts/precommit_check.py

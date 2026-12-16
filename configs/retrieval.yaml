@@ -1,2 +1,8 @@
 top_k: 10
 rrf_constant: 60
+chunk_chars: 1200
+overlap_chars: 150
+min_chunk_chars: 40
+max_ingredients: 4
+candidates: 50
+rerank_top: 10

@@ -26,6 +26,12 @@ class RegionConfig(BaseModel):
 class RetrievalConfig(BaseModel):
     top_k: int = 10
     rrf_constant: int = 60
+    chunk_chars: int = 1200
+    overlap_chars: int = 150
+    min_chunk_chars: int = 40
+    max_ingredients: int = 4
+    candidates: int = 50
+    rerank_top: int = 10
 
 
 class Settings(BaseSettings):
