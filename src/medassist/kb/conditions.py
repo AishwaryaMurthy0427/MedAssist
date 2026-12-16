@@ -54,6 +54,7 @@ class ConditionIndex:
         for ui, row in self.c.iterrows():
             for term in [row["name"], *json.loads(row["terms"])]:
                 self.by_term.setdefault(fold(term), set()).add(ui)
+        self.abbreviations = set() if seed is None else {fold(a) for a in seed.abbreviation}
         if seed is not None:
             for r in seed.itertuples():
                 self.by_term.setdefault(fold(r.abbreviation), set()).add(
@@ -99,6 +100,14 @@ class ConditionIndex:
                 return {"status": "unresolved", "uis": [], "match": "fuzzy",
                         "candidates": sorted({self.name(u) for u in uis})}  # fmt: skip
         return {"status": "unresolved", "uis": [], "match": "unknown", "candidates": []}
+
+    def exact(self, text):
+        """Descriptor ids for an exact term (a plural is accepted); [] when there is none."""
+        q = fold(text)
+        found = self.by_term.get(q)
+        if found is None and q.endswith("s"):
+            found = self.by_term.get(q[:-1])
+        return sorted(found) if found else []
 
     def synonyms(self, ui):
         return [self.c.loc[ui, "name"], *json.loads(self.c.loc[ui, "terms"])]

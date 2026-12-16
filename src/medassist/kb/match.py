@@ -73,6 +73,22 @@ class NameIndex:
             return self._resolve_combo(query, parts)
         return self._fuzzy(query, normalize(q))
 
+    def strict_entries(self, query):
+        """Sets that an exact, alias or normalised lookup finds: {set_key: (n_labels, kind)}.
+
+        An ingredient name found directly has kind "name" and n_labels 0. Empty if nothing matches.
+        """
+        q = fold(query)
+        if q in self.names:
+            return {q: (0, "name")}
+        found = self.by_fold.get(q)
+        if found:
+            return dict(found)
+        qn = normalize(q)
+        if qn in self.names:
+            return {qn: (0, "name")}
+        return dict(self.by_norm.get(qn, {}))
+
     def _strict(self, query, q):
         """Exact, alias or normalised match; None if there is none."""
         if q in self.names:
