@@ -1,0 +1,32 @@
+abbreviation,mesh_name
+ckd,"Renal Insufficiency, Chronic"
+esrd,"Kidney Failure, Chronic"
+copd,"Pulmonary Disease, Chronic Obstructive"
+htn,Hypertension
+dm,Diabetes Mellitus
+t1dm,"Diabetes Mellitus, Type 1"
+t2dm,"Diabetes Mellitus, Type 2"
+t2d,"Diabetes Mellitus, Type 2"
+chf,Heart Failure
+cad,Coronary Artery Disease
+mi,Myocardial Infarction
+afib,Atrial Fibrillation
+gerd,Gastroesophageal Reflux
+uti,Urinary Tract Infections
+dvt,Venous Thrombosis
+tia,"Ischemic Attack, Transient"
+ibd,Inflammatory Bowel Diseases
+ibs,Irritable Bowel Syndrome
+ra,"Arthritis, Rheumatoid"
+pud,Peptic Ulcer
+bph,Prostatic Hyperplasia
+adhd,Attention Deficit Disorder with Hyperactivity
+ocd,Obsessive-Compulsive Disorder
+mdd,Major Depressive Disorder
+ptsd,"Stress Disorders, Post-Traumatic"
+pcos,Polyendocrine Metabolic Ovarian Syndrome
+sle,"Lupus Erythematosus, Systemic"
+hiv,HIV Infections
+tb,Tuberculosis
+gi bleed,Gastrointestinal Hemorrhage
+diabetes,Diabetes Mellitus
