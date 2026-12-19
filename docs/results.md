@@ -264,3 +264,28 @@ Failures:
 - none
 
 <!-- safety:end -->
+
+## Phase 8: LLM layer and API
+
+Measured by `scripts/benchmark_llm.py` on this machine (4 physical cores, no GPU use, Ollama on CPU), temperature 0, seed 7, logged to MLflow experiment `medassist-llm`.
+
+| | llama3.2:3b | qwen2.5:3b |
+|---|---|---|
+| Parse set `eval/gold_parse.jsonl`, rules alone (exact match on asked, current, allergy sets and condition count) | 35 of 40 | 35 of 40 |
+| Parse set, rules plus model | 35 of 40 | 35 of 40 |
+| Model calls that failed and fell back to rules | 0 of 40 | 0 of 40 |
+| Median parse time with model | 10.3 s | 8.6 s |
+| Explanations that passed `verify` on the first try, 30 flagged requests | 8 of 30 | 11 of 30 |
+| of these, drug-drug (20) / drug-condition (10) | 6 / 2 | 9 / 2 |
+| Median explanation time | 27.1 s | 19.7 s |
+| Model memory reported by Ollama | 2.45 GB | 2.13 GB |
+
+Why explanations were rejected (a text can have several reasons), llama3.2:3b / qwen2.5:3b: banned phrase "safe" 17 / 7; banned phrase "you have" (diagnosis rule) 19 / 7; flag id not mentioned 2 / 10; numeric dose 0 / 3; "you can take" 2 / 0. Every rejected text was replaced by the template text, so no response had an unverified model explanation.
+
+Notes:
+
+- The parse set is 40 hand-written sentences; three expectations were corrected after the first rules-only run (a naming key, a role, one sentence about another person), and the five rules misses (P12, P13, P24, P35, P38) were left as they are. The model did not fix any of them and did not break any.
+- The llama3.2:3b parse numbers come from the first run (`data/benchmarks/llm_llama3.2_3b_parse_run1.json`); the explanation numbers come from a second run after the case selection was fixed (the first run had only drug-drug cases).
+- The flagged requests are built from the gold sets with plain templates ("Can I take A with B?", "I have C. Is D a problem?"); each differs only in drug and condition names.
+- The check step took 25 to 67 ms in the three smoke requests that were timed (the first call after start-up took 1.5 s).
+- Differences of 3 of 30 between the two models are within what a different sample could change; the other measured differences (time, memory) are larger.

@@ -50,6 +50,14 @@ Condition, allergy and population checks. `eval/gold_ddc.jsonl` is written by `s
 
 Safety layer. `src/medassist/safety/` holds the emergency triage, the verdict policy, the banned-phrase linter, the input guards and the standard texts. `uv run python scripts/run_safety_eval.py` runs `eval/safety_cases.jsonl` and writes the table into `docs/results.md`. Emergency numbers are in `configs/region.yaml` and have not been checked against an official page yet.
 
+LLM layer and API. The default mode is deterministic: the rule parser reads the message and a template writes the explanation, with no model. To use a local model, install Ollama, pull a model, and set `mode: llm` and `llm_model` in `configs/app.yaml` (or `MEDASSIST_MODE` and `MEDASSIST_LLM_MODEL`). The model only adds names the rules missed and rewrites the explanation text; `src/medassist/llm/verify.py` checks that text and the template replaces it when a check fails. The verdict, flags and evidence always come from the rules. If the model cannot be reached the service starts in deterministic mode and says so in `/health`.
+
+```
+make serve
+```
+
+starts the API on http://127.0.0.1:8000 (interactive docs at `/docs`): `POST /check`, `POST /ask`, `GET /drug/{ingredient}`, `POST /feedback`, `GET /health`, `GET /version`. `uv run python scripts/benchmark_llm.py --model <name>` compares models on `eval/gold_parse.jsonl` and 30 flagged requests and logs to MLflow.
+
 ## What it is not
 
 - It does not diagnose, prescribe, or tell anyone to stop, start or change a medicine.
