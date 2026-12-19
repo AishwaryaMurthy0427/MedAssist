@@ -15,6 +15,7 @@ class AppConfig(BaseModel):
     llm_timeout: float = 120.0
     llm_parser: bool = True
     llm_explainer: bool = True
+    freshness_max_age_days: int = 90  # a policy choice, not a measurement
 
 
 class ScopeConfig(BaseModel):

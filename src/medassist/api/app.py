@@ -1,5 +1,6 @@
 """FastAPI service. It holds one pipeline and, for /ask, short-lived in-memory sessions."""
 
+import datetime
 import json
 import logging
 import time
@@ -31,6 +32,7 @@ from medassist.safety.response import CheckResponse
 ROOT = Path(__file__).resolve().parents[3]
 VERSION = "0.8.0"
 MAX_SESSIONS, SESSION_TTL = 200, 3600.0
+SEVERITY_RANK = {"SERIOUS": 0, "MODERATE": 1, "MINOR": 2, "UNKNOWN": 3}
 log = logging.getLogger("medassist.api")
 
 
@@ -111,9 +113,15 @@ def create_app(pipeline=None, info=None, feedback_path=None, log_path=None):
         return response
 
     def write_log(request_id, text, resp, ms):
-        rec = guards.log_record(text, resp.intent, resp.verdict, {f.type for f in resp.flags}, ms)
-        rec |= {"request_id": request_id, "mode": state["info"]["mode"],
-                "explanation_source": resp.explanation_source}  # fmt: skip
+        top = min((f.severity for f in resp.flags), key=SEVERITY_RANK.get, default=None)
+        extra = {"n_drugs": len(resp.recognized_drugs), "n_unresolved": len(resp.unresolved),
+                 "n_flags": len(resp.flags), "top_severity": top,
+                 "explanation_source": resp.explanation_source,
+                 "mode": state["info"]["mode"]}  # fmt: skip
+        rec = guards.log_record(text, resp.intent, resp.verdict, {f.type for f in resp.flags}, ms,
+                                extra=extra)  # fmt: skip
+        rec["request_id"] = request_id
+        rec["date"] = datetime.date.today().isoformat()  # the day only, no time
         log_path.parent.mkdir(parents=True, exist_ok=True)
         with log_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec) + "\n")

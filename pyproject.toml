@@ -16,17 +16,23 @@ dependencies = [
     "pandera>=0.36.0",
     "requests>=2.34.2",
     "rapidfuzz>=3.14.7",
-    "faiss-cpu>=1.16.1",
-    "bm25s>=0.3.17",
-    "torch>=2.15.0",
-    "transformers>=5.27.1",
-    "mlflow>=3.18.1",
-    "pystemmer>=3.2.1",
     "fastapi>=0.168.1",
     "uvicorn>=0.58.0",
     "httpx>=0.29.0",
     "streamlit>=1.68.0",
 ]
+
+[project.optional-dependencies]
+# building the index and running retrieval (not needed to serve the API or the page)
+index = [
+    "faiss-cpu>=1.16.1",
+    "bm25s>=0.3.17",
+    "pystemmer>=3.2.1",
+    "torch>=2.15.0",
+    "transformers>=5.27.1",
+]
+# experiment tracking for the evaluation scripts
+tracking = ["mlflow>=3.18.1"]
 
 [dependency-groups]
 dev = [

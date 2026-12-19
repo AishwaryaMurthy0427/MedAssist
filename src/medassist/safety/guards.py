@@ -81,7 +81,21 @@ def hash_query(text, salt=None):
     return hmac.new(salt or _salt(), clean.encode(), hashlib.sha256).hexdigest()[:16]
 
 
-def log_record(text, intent, verdict, flag_types, latency_ms, salt=None):
-    """The only fields that may be logged for a request."""
-    return {"query_hash": hash_query(text, salt), "intent": str(intent), "verdict": verdict,
-            "flag_types": sorted(flag_types), "latency_ms": round(latency_ms, 1)}  # fmt: skip
+COUNT_FIELDS = ("n_drugs", "n_unresolved", "n_flags")
+LABEL_FIELDS = ("top_severity", "explanation_source", "mode")
+
+
+def log_record(text, intent, verdict, flag_types, latency_ms, salt=None, extra=None):
+    """The only fields that may be logged for a request. extra may carry counts and labels from
+    COUNT_FIELDS and LABEL_FIELDS; any other key is dropped, so no text can get in."""
+    rec = {"query_hash": hash_query(text, salt), "intent": str(intent), "verdict": verdict,
+           "flag_types": sorted(flag_types), "latency_ms": round(latency_ms, 1)}  # fmt: skip
+    for key, value in (extra or {}).items():
+        if key in COUNT_FIELDS and isinstance(value, int) and not isinstance(value, bool):
+            rec[key] = value
+        elif key in LABEL_FIELDS and (value is None or value in _LABEL_VALUES):
+            rec[key] = value
+    return rec
+
+
+_LABEL_VALUES = {"SERIOUS", "MODERATE", "MINOR", "UNKNOWN", "llm", "template", "deterministic"}

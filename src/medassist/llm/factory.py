@@ -26,7 +26,8 @@ def build_pipeline(mode=None, model=None, client=None, core=None):
         if not model:
             info["reason"] = "no model configured"
             return pipe, info
-        client = OllamaClient(model, cfg.llm_host, cfg.llm_timeout)
+        host = os.environ.get("MEDASSIST_LLM_HOST") or cfg.llm_host
+        client = OllamaClient(model, host, cfg.llm_timeout)
     if not client.available():
         info["reason"] = f"model {client.model} is not reachable"
         return pipe, info

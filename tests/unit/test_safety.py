@@ -171,6 +171,14 @@ def test_redaction_and_log_record():
     assert rec["flag_types"] == ["A", "B"] and "warfarin" not in str(rec)
 
 
+def test_log_record_extra_keeps_counts_and_known_labels_only():
+    rec = guards.log_record("x", "I", "CAUTION", [], 1.0, b"s", extra={
+        "n_flags": 2, "n_unresolved": True, "top_severity": "SERIOUS",
+        "explanation_source": "I take warfarin", "note": "free text", "mode": "llm"})  # fmt: skip
+    assert rec["n_flags"] == 2 and rec["top_severity"] == "SERIOUS" and rec["mode"] == "llm"
+    assert "n_unresolved" not in rec and "explanation_source" not in rec and "note" not in rec
+
+
 def test_hash_changes_with_salt_but_not_with_redacted_details():
     a = guards.hash_query("call me on 0612345678 about warfarin", b"s1")
     b = guards.hash_query("call me on 0699999999 about warfarin", b"s1")
