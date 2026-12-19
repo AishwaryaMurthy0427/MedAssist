@@ -21,6 +21,8 @@ class ScopeConfig(BaseModel):
 
 class RegionConfig(BaseModel):
     region: str = "FR"
+    numbers_verified: bool = False
+    regions: dict = {}
 
 
 class RetrievalConfig(BaseModel):

@@ -1,1 +1,13 @@
 region: FR
+# Numbers come from the project spec section 13.4. They have not been checked against an
+# official page yet; check them before any public release (Phase 11).
+numbers_verified: false
+regions:
+  FR:
+    emergency: ["15 (SAMU)", "112"]
+    suicide_prevention: "3114"
+    poison_control: null
+  US:
+    emergency: ["911"]
+    suicide_prevention: "988"
+    poison_control: "1-800-222-1222"
