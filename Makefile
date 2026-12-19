@@ -1,4 +1,4 @@
-.PHONY: setup lint test ci ingest kb index lexicon ddi serve ablation precommit-check clean
+.PHONY: setup lint test ci ingest kb index lexicon ddi serve ui ablation precommit-check clean
 
 setup:
 	uv sync
@@ -33,6 +33,9 @@ ddi:
 
 serve:
 	uv run uvicorn medassist.api.app:app_factory --factory --host 127.0.0.1 --port 8000
+
+ui:
+	uv run streamlit run app/streamlit_app.py
 
 ablation:
 	uv run python scripts/run_ablation.py $(shell ls -t data/index | head -1)
