@@ -29,19 +29,31 @@ def snapshot_ids(root=ROOT / "data" / "raw"):
 class LabelText:
     """Chunks of the three sections, grouped by ingredient set."""
 
-    COLUMNS = ["set_id", "set_key", "section", "also", "text", "url", "effective_time", "source"]
+    COLUMNS = [
+        "chunk_id",
+        "set_id",
+        "set_key",
+        "section",
+        "also",
+        "text",
+        "url",
+        "effective_time",
+        "source",
+    ]
 
-    def __init__(self, chunks):
-        keep = chunks[chunks.section.isin(SECTIONS) | chunks.also.isin(SECTIONS)]
+    def __init__(self, chunks, sections=SECTIONS):
+        sections = tuple(sections)
+        keep = chunks[chunks.section.isin(sections) | chunks.also.isin(sections)]
         self.by_set = {}
         seen = set()
         for r in keep.itertuples():
-            section = r.section if r.section in SECTIONS else r.also
+            section = r.section if r.section in sections else r.also
             if (r.set_id, section, r.text) in seen:
                 continue
             seen.add((r.set_id, section, r.text))
             self.by_set.setdefault(r.set_key, []).append(
                 {
+                    "chunk_id": getattr(r, "chunk_id", None),
                     "set_id": r.set_id,
                     "section": section,
                     "text": r.text,
@@ -53,8 +65,8 @@ class LabelText:
         self.indexed = set(chunks.set_key)  # sets with any label text, even without these sections
 
     @classmethod
-    def load(cls, path=None):
-        return cls(pd.read_parquet(path or newest_index(), columns=cls.COLUMNS))
+    def load(cls, path=None, sections=SECTIONS):
+        return cls(pd.read_parquet(path or newest_index(), columns=cls.COLUMNS), sections)
 
     def has_label(self, key):
         return key in self.indexed

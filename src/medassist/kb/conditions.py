@@ -112,12 +112,16 @@ class ConditionIndex:
     def synonyms(self, ui):
         return [self.c.loc[ui, "name"], *json.loads(self.c.loc[ui, "terms"])]
 
-    def broader(self, ui):
-        """Ancestor descriptor names, nearest first, without repeats."""
+    def broader(self, ui, min_levels=1):
+        """Ancestor descriptor names, nearest first, without repeats.
+
+        min_levels drops the top of the tree: 3 keeps only ancestors at least three levels deep
+        (so "Digestive System Diseases" is left out).
+        """
         out = []
         for tree in json.loads(self.c.loc[ui, "tree_numbers"]):
             parts = tree.split(".")
-            for end in range(len(parts) - 1, 0, -1):
+            for end in range(len(parts) - 1, min_levels - 1, -1):
                 parent = self.tree_to_ui.get(".".join(parts[:end]))
                 if parent and self.name(parent) not in out:
                     out.append(self.name(parent))

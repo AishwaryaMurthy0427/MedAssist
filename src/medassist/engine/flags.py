@@ -45,3 +45,11 @@ class InteractionResult(BaseModel):
     checked: list[str] = Field(default_factory=list)
     not_checked: list[str] = Field(default_factory=list)
     no_label: list[str] = Field(default_factory=list)  # drugs without indexed label text
+
+
+def renumber(flags):
+    """Sort flags worst first and give them ids F1, F2, ... (in place), then return them."""
+    flags.sort(key=lambda f: (-SEVERITY_ORDER[f.severity], f.confidence != "HIGH"))
+    for n, f in enumerate(flags, 1):
+        f.id = f"F{n}"
+    return flags
