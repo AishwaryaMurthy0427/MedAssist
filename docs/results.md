@@ -158,3 +158,68 @@ A missed flag is worse than an extra flag. Misses on expected flags:
 - none
 
 <!-- ddi:end -->
+
+## Phase 6: condition, allergy and population engine
+
+<!-- ddc:start -->
+### Drug-condition engine on the gold set
+
+Gold set: 181 cases (100 expected flags, 81 expected no flag), built from raw label fields with hand-written condition patterns, not from MeSH terms. Review status: reviewed false for every item. Label snapshot 2026-12-14. Local CPU, label text already in memory.
+
+| Variant | Recall | Precision | False flags on no-flag cases | Median ms |
+|---|---|---|---|---|
+| Condition name only | 80% of 100 | 100% | 0 of 81 | 1.6 |
+| + MeSH synonyms | 84% of 100 | 100% | 0 of 81 | 5.2 |
+| + MeSH synonyms and broader terms | 86% of 100 | 98% | 2 of 81 | 5.8 |
+| Retrieval (BM25 top 10) then gating | 86% of 100 | 98% | 2 of 81 | 0.9 |
+
+By expected class, with synonyms and broader terms:
+
+| Expected class | n | Found | Found as SERIOUS | Found at least as strong |
+|---|---|---|---|---|
+| CONTRAINDICATED | 31 | 81% | 74% | 74% |
+| BOXED | 16 | 94% | 88% | 88% |
+| WARNING | 53 | 87% | 2% | 87% |
+
+Misses (expected flag, engine returned nothing), with synonyms and broader terms, misses first because a missed flag is the costly error:
+
+- epinephrine + asthma (expected WARNING)
+- warfarin + stomach ulcer (expected CONTRAINDICATED)
+- lamotrigine + stomach ulcer (expected CONTRAINDICATED)
+- potassium chloride + stomach ulcer (expected WARNING)
+- azathioprine + stomach ulcer (expected WARNING)
+- metformin + kidney disease (expected CONTRAINDICATED)
+- dalfampridine + kidney disease (expected CONTRAINDICATED)
+- hydrochlorothiazide + kidney disease (expected WARNING)
+- ibuprofen + kidney disease (expected WARNING)
+- rituximab + liver disease (expected BOXED)
+- dalfampridine + epilepsy (expected CONTRAINDICATED)
+- cyclobenzaprine + epilepsy (expected CONTRAINDICATED)
+- digoxin + parkinson disease (expected WARNING)
+- methylprednisolone + psychosis (expected WARNING)
+
+Expected CONTRAINDICATED or BOXED but graded below SERIOUS:
+
+- methotrexate + stomach ulcer (expected BOXED, got WARNING, label_warning_broader)
+- fluoxetine + long qt syndrome (expected CONTRAINDICATED, got WARNING, label_warning_direct)
+- citalopram + long qt syndrome (expected CONTRAINDICATED, got WARNING, label_warning_direct)
+
+False flags on no-flag cases (alert fatigue), with their reasons:
+
+- ibuprofen + gout: The label's other sections names 'arthritis' (Gout). (MINOR, LOW)
+- methotrexate + myocardial infarction: The label's boxed warning names 'necrosis' (Myocardial Infarction). (SERIOUS, LOW)
+
+Population check on 200 indexed single-ingredient drugs (label text found, and found in the contraindications, boxed warning or warnings sections):
+
+| Kind | Label text found | In a strong section |
+|---|---|---|
+| pregnancy | 96% | 50% |
+| lactation | 91% | 22% |
+| pediatric | 96% | 63% |
+| geriatric | 80% | 26% |
+| renal | 76% | 58% |
+| hepatic | 60% | 35% |
+
+Of the misses on kidney disease and liver disease, 5 of 5 are quoted by the population engine when the profile also carries renal or hepatic status (the parser sets that status from a kidney or liver condition).
+
+<!-- ddc:end -->

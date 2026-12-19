@@ -46,6 +46,8 @@ uv run python scripts/run_ddi_eval.py
 
 `make ddi` maps DDInter drug names to knowledge-base ingredients (exact, alias and normalised matches only) and writes `data/processed/kb/ddi_ingredient_pairs.parquet`. `eval/gold_ddi.jsonl` is written by `scripts/make_gold_ddi.py` from raw label text and is not reviewed by a pharmacist.
 
+Condition, allergy and population checks. `eval/gold_ddc.jsonl` is written by `scripts/make_gold_ddc.py` from raw label fields. `uv run python scripts/run_ddc_eval.py` runs the engine on it and writes the tables into `docs/results.md`. The gold set is not reviewed by a pharmacist.
+
 ## What it is not
 
 - It does not diagnose, prescribe, or tell anyone to stop, start or change a medicine.
