@@ -1,6 +1,6 @@
 """The deterministic request path: triage, parse, check, verdict, template explanation.
 
-An explainer model (Phase 8) can replace the template text. It cannot change the verdict, the
+An explainer model can replace the template text. It cannot change the verdict, the
 flags or the evidence.
 """
 

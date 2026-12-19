@@ -1,4 +1,4 @@
-"""Rule-based request parser: regex cues, the Phase 2 lexicons, no LLM.
+"""Rule-based request parser: regex cues, the knowledge-base lexicons, no LLM.
 
 The parser reads the text sentence by sentence. For each drug or condition it finds, it looks at
 the few words around it to decide who the statement is about (the person or a relative), whether

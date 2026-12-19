@@ -13,7 +13,7 @@ Total: 1,984 names, listed with the reason (`top_n` or `ddinter_partner`).
 ## What to know about it
 
 - The partner rule pulls in almost the whole DDInter drug list (DDInter names 1,939 distinct drugs in its CSV files). The top-400 cap therefore decides little; the interaction data decides most of the scope.
-- The names are still raw strings. Salts and dosage forms ("methotrexate sodium", "ibuprofen tablets") are not merged yet. Phase 2 normalises them, and the scope should be rebuilt from ingredients then.
+- The names are still raw strings. Salts and dosage forms ("methotrexate sodium", "ibuprofen tablets") are not merged yet. The ingredient knowledge base normalises them, and the scope should be rebuilt from ingredients then.
 - The keyless API limit gave only 503 names to rank, so "top 400" is 400 of 503.
 - FAERS counts favour drugs that are reported often (biologics, common painkillers), not the drugs people most often take.
 - DDInter's download covers eight ATC letters only (A, B, D, H, L, P, R, V). A drug from another group appears only as a partner of a drug in those files.

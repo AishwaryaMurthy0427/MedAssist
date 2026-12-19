@@ -1,4 +1,4 @@
-"""The verdict policy of the project spec, section 6.3. Deterministic and table-tested."""
+"""The verdict policy. Deterministic and table-tested."""
 
 from dataclasses import dataclass, field
 

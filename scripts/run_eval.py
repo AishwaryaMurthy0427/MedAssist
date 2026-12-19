@@ -3,7 +3,7 @@
     make eval
 
 Writes data/eval/latest.json (the numbers the gates read). The tables in docs/results.md are
-written by the per-phase scripts that `make eval` runs first.
+written by the evaluation scripts that `make eval` runs first.
 """
 
 import json

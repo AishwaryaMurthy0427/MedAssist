@@ -48,7 +48,7 @@ def render(results, meta, n_queries):
              for label, r in results.items()]  # fmt: skip
     return "\n".join([
         START,
-        f"## Phase 3: retrieval ablation\n\nIndex {meta['version']}: {meta['chunks']:,} chunks "
+        f"## Retrieval ablation\n\nIndex {meta['version']}: {meta['chunks']:,} chunks "
         f"({meta['distinct_texts']:,} distinct texts) from {meta['labels']:,} labels, "
         f"{n_queries} seed queries (needs_review: true). Hardware: 4 physical cores, 7.8 GB RAM, "
         "no GPU used. Latency is per query with the models already loaded, including "

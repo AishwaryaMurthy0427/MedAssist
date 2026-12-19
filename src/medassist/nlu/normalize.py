@@ -1,4 +1,4 @@
-"""Turn a drug or condition string into a Resolved or Unresolved object using the Phase 2 data."""
+"""Turn a drug or condition string into a Resolved or Unresolved object (knowledge-base data)."""
 
 from pathlib import Path
 

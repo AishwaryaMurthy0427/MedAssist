@@ -1,5 +1,5 @@
 mode: deterministic        # deterministic | llm. Environment: MEDASSIST_MODE is read by the API.
-llm_model: qwen2.5:3b   # chosen by scripts/benchmark_llm.py, see notes/decisions.md
+llm_model: qwen2.5:3b   # chosen by scripts/benchmark_llm.py, see docs/results.md
 step_limit: 8
 llm_host: http://localhost:11434
 llm_timeout: 120.0

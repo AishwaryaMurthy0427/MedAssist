@@ -17,7 +17,7 @@ def flag(severity, confidence):
     return SimpleNamespace(severity=severity, confidence=confidence)
 
 
-# every row of the verdict table in the spec, section 6.3, plus the order of precedence
+# every row of the verdict table of the verdict policy, plus the order of precedence
 VERDICT_ROWS = [
     ("emergency", VerdictInput(emergency=True, n_drugs=2, flags=[flag("SERIOUS", "HIGH")]),
      "EMERGENCY"),

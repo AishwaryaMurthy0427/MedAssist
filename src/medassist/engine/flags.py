@@ -1,4 +1,4 @@
-"""Flag and evidence objects (the response schema of the project spec, section 6.2)."""
+"""Flag and evidence objects (part of the response schema)."""
 
 from typing import Literal
 

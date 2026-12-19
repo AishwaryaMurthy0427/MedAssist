@@ -1,4 +1,4 @@
-"""The response object of the project spec, section 6.2."""
+"""The response object returned by the API."""
 
 import uuid
 from typing import Literal

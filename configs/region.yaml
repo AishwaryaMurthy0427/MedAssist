@@ -1,6 +1,7 @@
 region: FR
-# Numbers come from the project spec section 13.4. They have not been checked against an
-# official page yet; check them before any public release (Phase 11).
+# Checked on official pages on 2026-12-20: 3114 (3114.fr), 988 (988lifeline.org) and the Poison
+# Control number (poison.org, which also says its call center closed in March 2025, so check it
+# again). Not confirmed on an official page: 15, 112 and 911. Check these before a public release.
 numbers_verified: false
 regions:
   FR:

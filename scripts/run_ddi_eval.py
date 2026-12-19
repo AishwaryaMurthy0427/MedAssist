@@ -88,7 +88,7 @@ def main():
         head, rest = doc.split(START, 1)
         doc = head + text + rest.split(END, 1)[1]
     else:
-        doc = doc.rstrip() + "\n\n## Phase 5: interaction engine\n\n" + text + "\n"
+        doc = doc.rstrip() + "\n\n## Interaction engine\n\n" + text + "\n"
     path.write_text(doc, encoding="utf-8")
     print(text)
 

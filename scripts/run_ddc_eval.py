@@ -137,12 +137,7 @@ def main():
         head, rest = doc.split(START, 1)
         doc = head + text + rest.split(END, 1)[1]
     else:
-        doc = (
-            doc.rstrip()
-            + "\n\n## Phase 6: condition, allergy and population engine\n\n"
-            + text
-            + "\n"
-        )
+        doc = doc.rstrip() + "\n\n## Condition, allergy and population engine\n\n" + text + "\n"
     path.write_text(doc, encoding="utf-8")
     print(text)
 

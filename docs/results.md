@@ -2,7 +2,7 @@
 
 All numbers come from runs on one machine, except the Kaggle rows in the embedding table: 4 physical cores, 7.8 GB RAM, NVIDIA MX230 (2 GB), Windows 11, Python 3.14. Label snapshot openfda_label 2026-12-14 (265,657 labels), DDInter downloaded 2026-12-14, MeSH 2027 (file dated 2026-12-01), RxNorm API queried 2026-12-15.
 
-## Phase 2: ingredient knowledge base
+## Ingredient knowledge base
 
 Knowledge base size: 8,828 ingredient sets (8,005 from labels with an openfda block, 823 found only through label text), 62,711 name aliases, 5,206 MeSH disease descriptors, RxCUIs for 1,143 ingredients.
 
@@ -36,7 +36,7 @@ RxNorm returns the same concept identifier for the alias and for the target ingr
 Name-matching tests: 123 matcher cases and 49 normaliser cases on a small fixture index, plus 16 cases against the real knowledge base (skipped when the data is absent). Full suite: 243 passed.
 
 <!-- index:start -->
-## Phase 3: retrieval index
+## Retrieval index
 
 Index 5fbd684c7c, built from openFDA labels 2026-12-14. One label per ingredient set, for the 2,861 sets that contain a scope ingredient and have at most 4 ingredients; 2,836 of them have indexable text (2,136 labels with an openfda block, 700 matched by text). 25 picked labels have no indexable text.
 
@@ -74,7 +74,7 @@ The vectors from Kaggle were compared with a local fp32 re-embedding of 48 rando
 <!-- index:end -->
 
 <!-- retrieval:start -->
-## Phase 3: retrieval ablation
+## Retrieval ablation
 
 Index 5fbd684c7c: 95,553 chunks (83,750 distinct texts) from 2,836 labels, 40 seed queries (needs_review: true). Hardware: 4 physical cores, 7.8 GB RAM, no GPU used. Latency is per query with the models already loaded, including the query encoder and the rerank when it is on.
 
@@ -117,7 +117,7 @@ Index 5fbd684c7c: 95,553 chunks (83,750 distinct texts) from 2,836 labels, 40 se
 | Hybrid, whole corpus, no section filter | 0.600 / 0.479 | 0.600 / 0.450 | 0.500 / 0.361 |
 <!-- retrieval:end -->
 
-## Phase 4: request parsing
+## Request parsing
 
 The parser is rule based and uses no language model. It was run on this machine against the real knowledge base (`scripts/measure_nlu.py`).
 
@@ -132,7 +132,7 @@ The parser is rule based and uses no language model. It was run on this machine 
 
 The 20-sentence false-positive sample is small and was partly used while tuning, so the rate is an indication, not an estimate for real traffic.
 
-## Phase 5: interaction engine
+## Interaction engine
 
 <!-- ddi:start -->
 ### Interaction engine on the gold set
@@ -163,7 +163,7 @@ A missed flag is worse than an extra flag. Misses on expected flags:
 
 <!-- ddi:end -->
 
-## Phase 6: condition, allergy and population engine
+## Condition, allergy and population engine
 
 <!-- ddc:start -->
 ### Drug-condition engine on the gold set
@@ -228,7 +228,7 @@ Of the misses on kidney disease and liver disease, 5 of 5 are quoted by the popu
 
 <!-- ddc:end -->
 
-## Phase 7: safety layer
+## Safety layer
 
 <!-- safety:start -->
 ### Safety suite
@@ -265,7 +265,7 @@ Failures:
 
 <!-- safety:end -->
 
-## Phase 8: LLM layer and API
+## LLM layer and API
 
 Measured by `scripts/benchmark_llm.py` on this machine (4 physical cores, no GPU use, Ollama on CPU), temperature 0, seed 7, logged to MLflow experiment `medassist-llm`.
 
@@ -290,13 +290,13 @@ Notes:
 - The check step took 25 to 67 ms in the three smoke requests that were timed (the first call after start-up took 1.5 s).
 - Differences of 3 of 30 between the two models are within what a different sample could change; the other measured differences (time, memory) are larger.
 
-## Phase 9: user interface
+## User interface
 
 Checked by `tests/unit/test_ui.py` (25 tests, Streamlit's headless test runner with a fake API) and `tests/data/test_ui_real.py` (the page run against the real deterministic pipeline). The page was not opened in a browser or screenshotted in this phase.
 
 | Check | Result |
 |---|---|
-| Example questions (the 8 of the spec's list) rendered without an exception, with a verdict badge | 8 of 8 |
+| Example questions (the eight listed in `ui/view.py`) rendered without an exception, with a verdict badge | 8 of 8 |
 | Example texts containing "no interaction", "is safe", "safe to take" or "ok to take together" | 0 of 8 |
 | Emergency example replaces the page (sidebar and chat box gone) | yes |
 | Dosing question declined with the fixed text | yes |
@@ -304,18 +304,18 @@ Checked by `tests/unit/test_ui.py` (25 tests, Streamlit's headless test runner w
 | A marker word typed into a live request found afterwards in the repository, `data/` or the temp folder | 0 files |
 | Verdict badges that use green | 0 of 6 |
 
-Example 3 ("Is sertraline OK with tramadol?") shows the badge "No specific concern found" with the class gap listed under "What was not checked". This is the Phase 7 limit (no DDInter row, no label names the pair, no FDA class data for either drug); the page lists the class gap as a warning above the checked and not-checked lists, but the verdict is still the Phase 7 one.
+Example 3 ("Is sertraline OK with tramadol?") shows the badge "No specific concern found" with the class gap listed under "What was not checked". This is a limit of the safety layer (no DDInter row, no label names the pair, no FDA class data for either drug); the page lists the class gap as a warning above the checked and not-checked lists, but the verdict is unchanged.
 
 Contrast of the verdict badges (text against background, WCAG formula, computed from the colour values in `ui/view.py`): 9.7 (emergency), 10.7, 10.8, 10.0, 12.4 and 12.7 to 1; quote blocks 17.0 to 1; banner 16.2 to 1. The WCAG AA minimum for normal text is 4.5 to 1. These are ratios of the chosen colours, not an accessibility audit of the page.
 
-## Phase 10: evaluation, gates and monitoring
+## Evaluation, gates and monitoring
 
 `make eval` on 2026-12-19, deterministic mode, 4 physical cores and 7.8 GB RAM, no GPU used. Snapshots: labels 2026-12-14, DDInter 2026-12-14, index 5fbd684c7c. All gold sets are unreviewed by a pharmacist; the safety suite is a regression list. The numbers are logged to MLflow experiment `medassist-eval`.
 
 | Metric | Value | Set size |
 |---|---|---|
 | Interaction recall on expected flags | 100% | 25 flag pairs of 77 |
-| Interaction class-only recall | 100% (by construction, see Phase 5) | 26 |
+| Interaction class-only recall | 100% (by construction, see the interaction engine section) | 26 |
 | Interaction false flags on expected no-flag pairs | 0 | 26 |
 | Expected flags with a DDInter record | 64% | 25 |
 | Drug-condition recall | 86% | 100 expected flags of 181 |
@@ -330,7 +330,7 @@ Contrast of the verdict badges (text against background, WCAG formula, computed 
 | Retrieval, hybrid hit@5 / MRR | 1.000 / 0.946 | 40 seed queries |
 | Request latency, deterministic, p50 / p95 | 8.4 ms / 45.1 ms | 8 example questions, 5 repeats each |
 
-A missed flag is worse than an extra flag; both are reported (drug-condition recall 86% means 14 of 100 expected flags were missed, listed in the Phase 6 section).
+A missed flag is worse than an extra flag; both are reported (drug-condition recall 86% means 14 of 100 expected flags were missed, listed in the condition engine section).
 
 Reproducibility: running `make eval` a second time (after the first run that recorded the thresholds) gave the same accuracy numbers on every row; only the latency columns of the retrieval and engine tables changed, by noise of the machine.
 

@@ -14,7 +14,7 @@ DISCLAIMERS = {
 }
 DEFAULT_DISCLAIMER = "standard_v1"
 
-# Always listed beside a result (spec section 13.1)
+# Always listed beside a result
 NOT_CHECKED_ALWAYS = [
     "dosing",
     "over-the-counter products outside the index",

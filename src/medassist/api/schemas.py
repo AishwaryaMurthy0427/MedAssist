@@ -1,4 +1,4 @@
-"""Request and response bodies of the API. The check result is the CheckResponse of section 6.2."""
+"""Request and response bodies of the API. The check result is a CheckResponse."""
 
 from typing import Literal
 
