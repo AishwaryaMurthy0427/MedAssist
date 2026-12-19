@@ -10,7 +10,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
-      - run: uv sync
-      - run: uv run ruff check .
-      - run: uv run ruff format --check .
-      - run: uv run pytest -q
+      - run: uv sync --all-extras
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Quality gates (safety, input guards, standard texts, fixture retrieval)
+        run: uv run pytest tests/unit/test_ci_gates.py -q
+      - name: Unit and integration tests
+        run: uv run pytest -q

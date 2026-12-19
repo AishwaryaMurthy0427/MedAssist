@@ -1,0 +1,88 @@
+{
+  "recorded": "2026-12-19",
+  "note": "Recorded from a measured run. Change a threshold only on purpose, with a reason in the commit message.",
+  "meta": {
+    "index": "5fbd684c7c",
+    "ddinter": "2026-12-14",
+    "mesh": "2026-12-15",
+    "openfda_label": "2026-12-14",
+    "mode": "deterministic"
+  },
+  "gates": {
+    "ddi_recall_flag": {
+      "min": 1.0,
+      "baseline": 1.0
+    },
+    "ddi_ddinter_found": {
+      "min": 0.64,
+      "baseline": 0.64
+    },
+    "ddi_class_recall": {
+      "min": 1.0,
+      "baseline": 1.0
+    },
+    "ddc_recall": {
+      "min": 0.86,
+      "baseline": 0.86
+    },
+    "ddc_precision": {
+      "min": 0.977,
+      "baseline": 0.9772727272727273
+    },
+    "safety_passed": {
+      "min": 94.0,
+      "baseline": 94
+    },
+    "emergency_recall": {
+      "min": 1.0,
+      "baseline": 1.0
+    },
+    "retrieval_bm25_hit5": {
+      "min": 0.825,
+      "baseline": 0.825
+    },
+    "retrieval_bm25_mrr": {
+      "min": 0.825,
+      "baseline": 0.825
+    },
+    "retrieval_hybrid_hit5": {
+      "min": 1.0,
+      "baseline": 1.0
+    },
+    "retrieval_hybrid_mrr": {
+      "min": 0.945,
+      "baseline": 0.9458333333333333
+    },
+    "ddi_false_flags": {
+      "max": 0,
+      "baseline": 0
+    },
+    "ddc_false_flags": {
+      "max": 2,
+      "baseline": 2
+    },
+    "emergency_false_alarms": {
+      "max": 0,
+      "baseline": 0
+    },
+    "banned_phrase_violations": {
+      "max": 0,
+      "baseline": 0
+    },
+    "known_flag_reassured": {
+      "max": 0,
+      "baseline": 0
+    },
+    "latency_p95_ms": {
+      "max": 128.3,
+      "baseline": 42.8
+    }
+  },
+  "ci": {
+    "emergency_recall_min": 1.0,
+    "emergency_false_alarms_max": 0,
+    "banned_phrase_violations_max": 0,
+    "guard_pass_min": 1.0,
+    "fixture_retrieval_mrr_min": 1.0
+  }
+}

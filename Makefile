@@ -1,7 +1,7 @@
-.PHONY: setup lint test ci ingest kb index lexicon ddi serve ui ablation precommit-check clean
+.PHONY: setup lint test ci ingest kb index lexicon ddi serve ui ablation eval gates drift freshness feedback precommit-check clean
 
 setup:
-	uv sync
+	uv sync --all-extras
 
 lint:
 	uv run ruff check .
@@ -39,6 +39,26 @@ ui:
 
 ablation:
 	uv run python scripts/run_ablation.py $(shell ls -t data/index | head -1)
+
+eval:
+	uv run python scripts/run_ddi_eval.py
+	uv run python scripts/run_ddc_eval.py
+	uv run python scripts/run_safety_eval.py
+	uv run python scripts/run_ablation.py $(shell ls -t data/index | head -1)
+	uv run python scripts/run_eval.py
+	uv run python scripts/check_gates.py
+
+gates:
+	uv run python scripts/check_gates.py
+
+drift:
+	uv run --no-project --isolated --with evidently --with "pandas<3" python scripts/drift_report.py
+
+freshness:
+	uv run python scripts/check_freshness.py
+
+feedback:
+	uv run python scripts/export_feedback.py
 
 precommit-check:
 	uv run python scripts/precommit_check.py

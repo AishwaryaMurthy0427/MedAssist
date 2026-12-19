@@ -1,0 +1,23 @@
+name: weekly
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv sync
+      - name: Compare the newest openFDA export with the snapshot dates in the repository notes
+        run: |
+          uv run python - <<'PY'
+          import json
+          from medassist.monitoring.freshness import source_export_date
+          d = source_export_date()
+          print(json.dumps({"openfda_label_export": str(d)}))
+          raise SystemExit(0 if d else 1)
+          PY
