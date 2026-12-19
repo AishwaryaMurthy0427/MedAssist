@@ -58,6 +58,8 @@ make serve
 
 starts the API on http://127.0.0.1:8000 (interactive docs at `/docs`): `POST /check`, `POST /ask`, `GET /drug/{ingredient}`, `POST /feedback`, `GET /health`, `GET /version`. `uv run python scripts/benchmark_llm.py --model <name>` compares models on `eval/gold_parse.jsonl` and 30 flagged requests and logs to MLflow.
 
+Interface. `make serve` in one terminal and `make ui` in another, then open http://127.0.0.1:8501. The page calls the API at `http://127.0.0.1:8000` (set `MEDASSIST_API` to change it). The profile and the conversation are kept in the browser session only; "Clear all" empties them and "Export profile" downloads the profile as JSON. Streamlit usage statistics are switched off in `.streamlit/config.toml`. The demo steps are in `docs/demo.md`.
+
 ## What it is not
 
 - It does not diagnose, prescribe, or tell anyone to stop, start or change a medicine.

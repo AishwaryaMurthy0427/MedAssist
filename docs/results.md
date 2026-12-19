@@ -289,3 +289,21 @@ Notes:
 - The flagged requests are built from the gold sets with plain templates ("Can I take A with B?", "I have C. Is D a problem?"); each differs only in drug and condition names.
 - The check step took 25 to 67 ms in the three smoke requests that were timed (the first call after start-up took 1.5 s).
 - Differences of 3 of 30 between the two models are within what a different sample could change; the other measured differences (time, memory) are larger.
+
+## Phase 9: user interface
+
+Checked by `tests/unit/test_ui.py` (25 tests, Streamlit's headless test runner with a fake API) and `tests/data/test_ui_real.py` (the page run against the real deterministic pipeline). The page was not opened in a browser or screenshotted in this phase.
+
+| Check | Result |
+|---|---|
+| Example questions (the 8 of the spec's list) rendered without an exception, with a verdict badge | 8 of 8 |
+| Example texts containing "no interaction", "is safe", "safe to take" or "ok to take together" | 0 of 8 |
+| Emergency example replaces the page (sidebar and chat box gone) | yes |
+| Dosing question declined with the fixed text | yes |
+| Unrecognised names ("ibuprophen", "Doliprane") shown as questions with the badge "Could not assess" | yes |
+| A marker word typed into a live request found afterwards in the repository, `data/` or the temp folder | 0 files |
+| Verdict badges that use green | 0 of 6 |
+
+Example 3 ("Is sertraline OK with tramadol?") shows the badge "No specific concern found" with the class gap listed under "What was not checked". This is the Phase 7 limit (no DDInter row, no label names the pair, no FDA class data for either drug); the page lists the class gap as a warning above the checked and not-checked lists, but the verdict is still the Phase 7 one.
+
+Contrast of the verdict badges (text against background, WCAG formula, computed from the colour values in `ui/view.py`): 9.7 (emergency), 10.7, 10.8, 10.0, 12.4 and 12.7 to 1; quote blocks 17.0 to 1; banner 16.2 to 1. The WCAG AA minimum for normal text is 4.5 to 1. These are ratios of the chosen colours, not an accessibility audit of the page.
