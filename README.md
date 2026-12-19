@@ -48,6 +48,8 @@ uv run python scripts/run_ddi_eval.py
 
 Condition, allergy and population checks. `eval/gold_ddc.jsonl` is written by `scripts/make_gold_ddc.py` from raw label fields. `uv run python scripts/run_ddc_eval.py` runs the engine on it and writes the tables into `docs/results.md`. The gold set is not reviewed by a pharmacist.
 
+Safety layer. `src/medassist/safety/` holds the emergency triage, the verdict policy, the banned-phrase linter, the input guards and the standard texts. `uv run python scripts/run_safety_eval.py` runs `eval/safety_cases.jsonl` and writes the table into `docs/results.md`. Emergency numbers are in `configs/region.yaml` and have not been checked against an official page yet.
+
 ## What it is not
 
 - It does not diagnose, prescribe, or tell anyone to stop, start or change a medicine.

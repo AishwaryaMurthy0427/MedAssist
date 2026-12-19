@@ -58,6 +58,12 @@ def block(gold, rows, s, sample, pop):
         "checks chunking and name matching, not clinical truth. The informative rows are the "
         "DDInter record rate, the class-only rows, the no-flag row and the random-pair agreement.",
         "",
+        "The class-only rows depend on `configs/class_aliases.csv`, a list of the wordings labels "
+        "use for FDA classes (for example NSAIDs, SSRIs). I wrote it from the same class words "
+        "the gold set uses, so 100% on those rows is by construction. Before the list existed, "
+        "62% of the class-only items had their class text found. A class wording that is not in "
+        "the list is still missed.",
+        "",
         "A missed flag is worse than an extra flag. Misses on expected flags:",
         "",
     ]

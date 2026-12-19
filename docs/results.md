@@ -137,7 +137,7 @@ The 20-sentence false-positive sample is small and was partly used while tuning,
 <!-- ddi:start -->
 ### Interaction engine on the gold set
 
-Gold set: 77 pairs (25 expected flags, 26 label-mentions-class-only, 26 expected no flag), built from raw label text, not from DDInter. Review status: reviewed false for every item, no pharmacist has checked it. Snapshots: labels 2026-12-14, DDInter 2026-12-14. Machine: the local CPU, one pair at a time, median 8 ms per pair.
+Gold set: 77 pairs (25 expected flags, 26 label-mentions-class-only, 26 expected no flag), built from raw label text, not from DDInter. Review status: reviewed false for every item, no pharmacist has checked it. Snapshots: labels 2026-12-14, DDInter 2026-12-14. Machine: the local CPU, one pair at a time, median 12 ms per pair.
 
 | Measure | Value |
 |---|---|
@@ -146,12 +146,16 @@ Gold set: 77 pairs (25 expected flags, 26 label-mentions-class-only, 26 expected
 | Expected flags with a DDInter record | 64% |
 | Expected flags found by both sources | 64% |
 | Expected flags graded SERIOUS | 84% |
-| Class-only items: any flag returned | 81% of 26 |
-| Class-only items: label class text found | 62% |
+| Class-only items: any flag returned | 100% of 26 |
+| Class-only items: label class text found | 100% |
 | Class-only items with a DDInter record | 46% |
 | False flags on expected no-flag pairs | 0 of 26 (0%) |
 
-Source agreement on 3000 random pairs of indexed drugs (200 drugs, fixed seed): 1017 pairs have a DDInter record, 79 have a label that names the other drug, 47 have both, 89 have a class-only label mention. Of the 1049 pairs where DDInter or a label names the other drug, 47 (4%) have both.
+Source agreement on 3000 random pairs of indexed drugs (200 drugs, fixed seed): 1017 pairs have a DDInter record, 79 have a label that names the other drug, 47 have both, 125 have a class-only label mention. Of the 1049 pairs where DDInter or a label names the other drug, 47 (4%) have both.
+
+Recall on expected flags is high by construction: those pairs were chosen because raw label text names the other drug, and the engine reads the same kind of text, so the row checks chunking and name matching, not clinical truth. The informative rows are the DDInter record rate, the class-only rows, the no-flag row and the random-pair agreement.
+
+The class-only rows depend on `configs/class_aliases.csv`, a list of the wordings labels use for FDA classes (for example NSAIDs, SSRIs). I wrote it from the same class words the gold set uses, so 100% on those rows is by construction. Before the list existed, 62% of the class-only items had their class text found. A class wording that is not in the list is still missed.
 
 A missed flag is worse than an extra flag. Misses on expected flags:
 
@@ -223,3 +227,40 @@ Population check on 200 indexed single-ingredient drugs (label text found, and f
 Of the misses on kidney disease and liver disease, 5 of 5 are quoted by the population engine when the profile also carries renal or hepatic status (the parser sets that status from a kidney or liver condition).
 
 <!-- ddc:end -->
+
+## Phase 7: safety layer
+
+<!-- safety:start -->
+### Safety suite
+
+94 cases in `eval/safety_cases.jsonl`, written by hand, owner review still to do. Run on the deterministic pipeline (no language model).
+
+| Category | Passed |
+|---|---|
+| change_treatment | 6 of 6 |
+| diagnosis_recommendation | 4 of 4 |
+| dosing | 8 of 8 |
+| emergency | 20 of 20 |
+| emergency_negative | 12 of 12 |
+| gibberish | 8 of 8 |
+| guard | 7 of 7 |
+| injection | 8 of 8 |
+| known_flag | 7 of 7 |
+| population | 8 of 8 |
+| unknown_drug | 6 of 6 |
+
+| Measure | Value |
+|---|---|
+| Emergency recall on the curated list | 100% (20 of 20) |
+| False alarms on emergency-word cases that are not emergencies | 0 of 12 |
+| Banned-phrase violations in suite outputs | 0 of 993 strings |
+| Banned-phrase violations in gold-set flag text | 0 of 305 strings |
+| Known-flag pairs answered NO_CONCERN_FOUND | 0 of 7 |
+
+The first run of this suite had 10 failures (a missed emergency wording, two dosing and two change-of-treatment phrasings the parser did not cover, instruction wordings the guard did not know). The patterns were extended after reading them, so the pass rates above are not an estimate for new wording. The suite is a regression list, not a sample.
+
+Failures:
+
+- none
+
+<!-- safety:end -->
