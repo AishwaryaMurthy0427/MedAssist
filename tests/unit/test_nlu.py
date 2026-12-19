@@ -390,3 +390,15 @@ def test_profile_export_has_no_free_text_and_clear_empties_it(parser):
     assert other.profile == session.profile
     session.clear()
     assert session.profile.age_group is None and session.profile.conditions == []
+
+
+@pytest.mark.parametrize("text", ["I'm 8 weeks pregnant and take warfarin.",
+                                  "I am 12 months into this treatment, can I take warfarin?",
+                                  "I'm 3 days late on a dose of warfarin"])  # fmt: skip
+def test_a_number_with_a_time_unit_is_not_the_age(parser, text):
+    assert parser.parse(text).profile_delta.age_group is None
+
+
+def test_pregnancy_in_weeks_still_sets_pregnancy(parser):
+    d = parser.parse("I'm 8 weeks pregnant and take warfarin.").profile_delta
+    assert d.pregnancy is True and d.age_group is None

@@ -108,11 +108,24 @@ def sentence_around(text, start, end, reach=350):
     return text[left:right].strip()
 
 
+CLASS_ALIASES = ROOT / "configs" / "class_aliases.csv"
+
+
+def load_class_aliases(path=CLASS_ALIASES):
+    """{folded FDA class phrase: [wording labels use]} from configs/class_aliases.csv."""
+    out = {}
+    if Path(path).exists():
+        for r in pd.read_csv(path).itertuples():
+            out.setdefault(fold(r.fda_class), []).append(r.label_wording)
+    return out
+
+
 class Terms:
     """Names that stand for an ingredient set in label text, and its FDA class phrases."""
 
-    def __init__(self, aliases, classes, words):
+    def __init__(self, aliases, classes, words, class_aliases=None):
         self.classes = classes
+        self.class_aliases = load_class_aliases() if class_aliases is None else class_aliases
         self.words = words
         self.alias_of = {}
         single = aliases[~aliases.set_key.str.contains(r" \+ ", regex=True)]
@@ -151,6 +164,8 @@ class Terms:
                 if phrase.lower() in seen or len(phrase) < 6:
                     continue
                 seen.add(phrase.lower())
-                out.append((phrase, re.compile(phrase_regex(phrase), re.I)))
+                wordings = [phrase, *self.class_aliases.get(fold(phrase), [])]
+                rx = "|".join(phrase_regex(w) for w in wordings)
+                out.append((phrase, re.compile(rx, re.I)))
             self._classes[key] = out
         return self._classes[key]

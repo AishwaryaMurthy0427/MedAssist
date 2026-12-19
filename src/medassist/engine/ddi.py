@@ -193,6 +193,11 @@ class DdiEngine:
         for n, f in enumerate(flags, 1):
             f.id = f"F{n}"
         no_label = [n for n, k in zip(names, keys, strict=True) if not self.label_keys(k)]
+        not_checked = list(NOT_CHECKED)
+        no_class = [n for n, k in zip(names, keys, strict=True) if not self.classes.classes_of(k)]
+        if no_class:
+            not_checked.append("interactions named only by drug class, for " + ", ".join(no_class)
+                               + " (the label data lists no FDA class for them)")  # fmt: skip
         return InteractionResult(
             flags=flags,
             checked=[
@@ -200,7 +205,7 @@ class DdiEngine:
                 "drug-drug (label boxed warning, contraindications, drug interactions)",
                 "duplication (same ingredient or FDA class)",
             ],  # fmt: skip
-            not_checked=NOT_CHECKED,
+            not_checked=not_checked,
             no_label=no_label,
         )
 

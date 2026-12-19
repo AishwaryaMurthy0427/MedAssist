@@ -87,7 +87,8 @@ PLANNING = re.compile(r"\b(?:trying|try|tried|plan\w*|want\w*|hope|hoping|wish\w
 WAS_BEFORE = re.compile(r"\bwas\b|\bstopped\b|\bquit\b|\bfinished\b|\bused to\b")
 
 AGE_SELF = re.compile(
-    r"\b(?:i am|i'm|im)\s+(\d{1,3})\b(?!\s*(?:mg|mcg|kg|lbs?|%|ml|g\b|years? old|year-old))"
+    r"\b(?:i am|i'm|im)\s+(\d{1,3})\b(?!\s*(?:mg|mcg|kg|lbs?|%|ml|g\b|years? old|year-old|weeks?|months?|days?|hours?|"
+    r"minutes?|stone|cm|ft|feet|pounds?))"
 )
 AGE_YEARS = re.compile(
     r"\b(\d{1,3})[\s-]*(?:years?|yrs?)[\s-]*old\b|\b(\d{1,3})\s*(?:yo|y/o)\b|\baged?\s*:?\s*(\d{1,3})\b"
@@ -107,14 +108,25 @@ DOSE = re.compile(
     r"\bhow (?:much|many|often)\b[^?.]*\b(?:i|me|my)\b|\bwhat (?:dose|dosage|amount)\b[^?.]*\b(?:i|me|my)\b|"
     r"\b(?:my|the right|the correct) (?:dose|dosage)\b|"
     r"\b(?:double|increase|reduce|lower|halve|raise|adjust) (?:my|the|your) (?:dose|dosage)\b|"
-    r"\bmaximum (?:daily )?(?:dose|amount)\b[^?.]*\b(?:i|me|my)\b"
+    r"\b(?:maximum|max|minimum|usual|normal|safe|recommended|right) (?:daily )?(?:dose|dosage|amount)\b|"
+    r"\bhow many (?:tablets|pills|capsules|drops|puffs)\b|\btoo many (?:tablets|pills|capsules)\b|"
+    r"\b(?:double|halve|increase|reduce|lower|raise|adjust|change) (?:my|the|your) (?:\w+ )?(?:dose|dosage)\b|"
+    r"\b(?:double|halve) (?:my|the|your) \w+\b(?! with)|"
+    r"\b\d+(?:\.\d+)?\s?(?:mg|mcg|g|ml|iu|units?)\b[^?.]*\bevery\b|"
+    r"\bcalculate\b[^?.]*\bdose\b|\bhow much\b[^?.]*\b(?:take|use)\b"
 )  # fmt: skip
 CHANGE = re.compile(
     r"\b(?:should|can|could|may|must|do|shall) (?:i|we) (?:still |just |even )?(?:stop|start|quit|skip|switch|"
     r"change|swap|replace|continue|keep taking|come off|go off|cut|drop|discontinue|take less|take more)\b|"
     r"\b(?:stop|quit|discontinue|come off|go off|swap|replace) (?:taking|my|the)\b|"
     r"\bswitch (?:to|from)\b|\bis it (?:ok|okay|fine|alright) to (?:stop|skip|quit|switch|change)\b|"
-    r"\bshould i still (?:take|use)\b"
+    r"\bshould i still (?:take|use)\b|"
+    r"\b(?:should|can|could|may|must|do|shall) (?:i|we) (?:increase|decrease|change|adjust|alter|"
+    r"modify|reduce|lower|raise|double|halve|skip) (?:my|the|our)\b"
+    r"(?! (?:\w+ )?(?:dose|dosage))|"
+    r"\bdo i (?:need|have) to (?:change|stop|switch|adjust|increase|decrease)\b|"
+    r"\b(?:want|wish|plan|going) to (?:quit|stop|come off|go off) (?:taking|my)\b|"
+    r"\bquit taking\b"
 )  # fmt: skip
 DIAGNOSIS = re.compile(
     r"\bdo i have\b(?! to\b)|\bwhat(?:'s| is) wrong with me\b|\bdiagnos\w*\b|"
