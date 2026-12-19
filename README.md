@@ -60,6 +60,8 @@ starts the API on http://127.0.0.1:8000 (interactive docs at `/docs`): `POST /ch
 
 Interface. `make serve` in one terminal and `make ui` in another, then open http://127.0.0.1:8501. The page calls the API at `http://127.0.0.1:8000` (set `MEDASSIST_API` to change it). The profile and the conversation are kept in the browser session only; "Clear all" empties them and "Export profile" downloads the profile as JSON. Streamlit usage statistics are switched off in `.streamlit/config.toml`. The demo steps are in `docs/demo.md`.
 
+Evaluation and gates. `make eval` runs the interaction, condition, safety and retrieval evaluations on the real data, rewrites their tables in `docs/results.md`, logs the numbers to MLflow (`data/mlflow.db`, experiment `medassist-eval`) and then checks them against `eval/thresholds.json`. `make gates` repeats the check on the last run. GitHub Actions runs the lint, the tests and the gates that need no data (`tests/unit/test_ci_gates.py`). `make freshness` compares the label snapshot with the newest openFDA export, `make drift` writes an Evidently report from the request log, and `make feedback` lists thumbs-down ratings as candidate test cases. `docker compose up --build` starts the API and the page; see `docs/deploy.md` for the data setup and the optional Ollama and MLflow services.
+
 ## What it is not
 
 - It does not diagnose, prescribe, or tell anyone to stop, start or change a medicine.

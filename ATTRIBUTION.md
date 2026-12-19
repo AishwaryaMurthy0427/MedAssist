@@ -24,6 +24,6 @@ DDInter citation: the download and terms pages do not give a citation. The paper
 
 MedCPT citation requested on the model cards: Jin Q, Kim W, Chen Q, Comeau DC, Yeganova L, Wilbur WJ, Lu Z. MedCPT: Contrastive Pre-trained Transformers with large-scale PubMed search logs for zero-shot biomedical information retrieval. Bioinformatics 2023;39(11):btad651.
 
-Python dependencies are listed in `pyproject.toml`; all are open source.
+Python dependencies are listed in `pyproject.toml`; all are open source. Evidently (used only by `make drift`, in a temporary environment) and MLflow (an optional extra) are not part of the serving images.
 
 The interaction gold set (`eval/gold_ddi.jsonl`) quotes openFDA label text and was not built from DDInter. The JAMIA high-priority interaction list was not used because the publisher does not allow full-text download.

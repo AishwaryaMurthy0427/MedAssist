@@ -82,20 +82,20 @@ Index 5fbd684c7c: 95,553 chunks (83,750 distinct texts) from 2,836 labels, 40 se
 
 | variant | hit@1 | hit@5 | hit@10 | MRR | median s | p95 s |
 |---|---|---|---|---|---|---|
-| BM25 | 0.825 | 0.825 | 0.825 | 0.825 | 0.001 | 0.002 |
-| MedCPT dense | 0.875 | 0.975 | 1.000 | 0.921 | 0.050 | 0.061 |
-| Hybrid (BM25 + MedCPT, RRF) | 0.900 | 1.000 | 1.000 | 0.946 | 0.048 | 0.058 |
-| Hybrid + rerank of the top 10 | 0.875 | 1.000 | 1.000 | 0.929 | 3.047 | 4.056 |
-| Hybrid + rerank of the top 5 | 0.875 | 1.000 | 1.000 | 0.933 | 1.477 | 1.699 |
+| BM25 | 0.825 | 0.825 | 0.825 | 0.825 | 0.002 | 0.005 |
+| MedCPT dense | 0.875 | 0.975 | 1.000 | 0.921 | 0.060 | 0.087 |
+| Hybrid (BM25 + MedCPT, RRF) | 0.900 | 1.000 | 1.000 | 0.946 | 0.063 | 0.090 |
+| Hybrid + rerank of the top 10 | 0.875 | 1.000 | 1.000 | 0.929 | 3.650 | 4.384 |
+| Hybrid + rerank of the top 5 | 0.875 | 1.000 | 1.000 | 0.933 | 1.814 | 2.384 |
 | BM25, no section filter | 0.675 | 0.825 | 0.825 | 0.750 | 0.001 | 0.003 |
-| MedCPT dense, no section filter | 0.650 | 0.950 | 1.000 | 0.785 | 0.052 | 0.060 |
-| Hybrid, no section filter | 0.675 | 0.975 | 1.000 | 0.802 | 0.050 | 0.063 |
-| Hybrid + rerank of the top 10, no section filter | 0.725 | 1.000 | 1.000 | 0.837 | 3.066 | 4.265 |
-| bge-small dense | 0.725 | 0.975 | 1.000 | 0.825 | 0.024 | 0.032 |
-| Hybrid (BM25 + bge-small) | 0.875 | 1.000 | 1.000 | 0.926 | 0.026 | 0.034 |
-| BM25, whole corpus | 0.400 | 0.575 | 0.650 | 0.468 | 0.013 | 0.020 |
-| Hybrid, whole corpus | 0.450 | 0.650 | 0.700 | 0.541 | 0.101 | 0.125 |
-| Hybrid, whole corpus, no section filter | 0.350 | 0.600 | 0.700 | 0.464 | 0.109 | 0.135 |
+| MedCPT dense, no section filter | 0.650 | 0.950 | 1.000 | 0.785 | 0.054 | 0.070 |
+| Hybrid, no section filter | 0.675 | 0.975 | 1.000 | 0.802 | 0.054 | 0.070 |
+| Hybrid + rerank of the top 10, no section filter | 0.725 | 1.000 | 1.000 | 0.837 | 3.796 | 5.072 |
+| bge-small dense | 0.725 | 0.975 | 1.000 | 0.825 | 0.026 | 0.035 |
+| Hybrid (BM25 + bge-small) | 0.875 | 1.000 | 1.000 | 0.926 | 0.027 | 0.032 |
+| BM25, whole corpus | 0.400 | 0.575 | 0.650 | 0.468 | 0.018 | 0.032 |
+| Hybrid, whole corpus | 0.450 | 0.650 | 0.700 | 0.541 | 0.118 | 0.173 |
+| Hybrid, whole corpus, no section filter | 0.350 | 0.600 | 0.700 | 0.464 | 0.123 | 0.148 |
 
 ### By query kind (hit@5 / MRR)
 
@@ -137,7 +137,7 @@ The 20-sentence false-positive sample is small and was partly used while tuning,
 <!-- ddi:start -->
 ### Interaction engine on the gold set
 
-Gold set: 77 pairs (25 expected flags, 26 label-mentions-class-only, 26 expected no flag), built from raw label text, not from DDInter. Review status: reviewed false for every item, no pharmacist has checked it. Snapshots: labels 2026-12-14, DDInter 2026-12-14. Machine: the local CPU, one pair at a time, median 12 ms per pair.
+Gold set: 77 pairs (25 expected flags, 26 label-mentions-class-only, 26 expected no flag), built from raw label text, not from DDInter. Review status: reviewed false for every item, no pharmacist has checked it. Snapshots: labels 2026-12-14, DDInter 2026-12-14. Machine: the local CPU, one pair at a time, median 9 ms per pair.
 
 | Measure | Value |
 |---|---|
@@ -172,10 +172,10 @@ Gold set: 181 cases (100 expected flags, 81 expected no flag), built from raw la
 
 | Variant | Recall | Precision | False flags on no-flag cases | Median ms |
 |---|---|---|---|---|
-| Condition name only | 80% of 100 | 100% | 0 of 81 | 1.6 |
-| + MeSH synonyms | 84% of 100 | 100% | 0 of 81 | 5.2 |
-| + MeSH synonyms and broader terms | 86% of 100 | 98% | 2 of 81 | 5.8 |
-| Retrieval (BM25 top 10) then gating | 86% of 100 | 98% | 2 of 81 | 0.9 |
+| Condition name only | 80% of 100 | 100% | 0 of 81 | 1.8 |
+| + MeSH synonyms | 84% of 100 | 100% | 0 of 81 | 5.1 |
+| + MeSH synonyms and broader terms | 86% of 100 | 98% | 2 of 81 | 6.3 |
+| Retrieval (BM25 top 10) then gating | 86% of 100 | 98% | 2 of 81 | 1.0 |
 
 By expected class, with synonyms and broader terms:
 
@@ -307,3 +307,41 @@ Checked by `tests/unit/test_ui.py` (25 tests, Streamlit's headless test runner w
 Example 3 ("Is sertraline OK with tramadol?") shows the badge "No specific concern found" with the class gap listed under "What was not checked". This is the Phase 7 limit (no DDInter row, no label names the pair, no FDA class data for either drug); the page lists the class gap as a warning above the checked and not-checked lists, but the verdict is still the Phase 7 one.
 
 Contrast of the verdict badges (text against background, WCAG formula, computed from the colour values in `ui/view.py`): 9.7 (emergency), 10.7, 10.8, 10.0, 12.4 and 12.7 to 1; quote blocks 17.0 to 1; banner 16.2 to 1. The WCAG AA minimum for normal text is 4.5 to 1. These are ratios of the chosen colours, not an accessibility audit of the page.
+
+## Phase 10: evaluation, gates and monitoring
+
+`make eval` on 2026-12-19, deterministic mode, 4 physical cores and 7.8 GB RAM, no GPU used. Snapshots: labels 2026-12-14, DDInter 2026-12-14, index 5fbd684c7c. All gold sets are unreviewed by a pharmacist; the safety suite is a regression list. The numbers are logged to MLflow experiment `medassist-eval`.
+
+| Metric | Value | Set size |
+|---|---|---|
+| Interaction recall on expected flags | 100% | 25 flag pairs of 77 |
+| Interaction class-only recall | 100% (by construction, see Phase 5) | 26 |
+| Interaction false flags on expected no-flag pairs | 0 | 26 |
+| Expected flags with a DDInter record | 64% | 25 |
+| Drug-condition recall | 86% | 100 expected flags of 181 |
+| Drug-condition precision | 97.7% | 181 |
+| Drug-condition false flags | 2 | 81 no-flag cases |
+| Safety suite cases passed | 94 of 94 | 94 |
+| Emergency recall, curated list | 100% | 20 |
+| False alarms on emergency-word cases | 0 | 12 |
+| Banned-phrase violations in outputs | 0 | 993 suite strings and 305 gold flag strings |
+| Known-flag pairs answered NO_CONCERN_FOUND | 0 | 7 |
+| Retrieval, BM25 hit@5 / MRR | 0.825 / 0.825 | 40 seed queries |
+| Retrieval, hybrid hit@5 / MRR | 1.000 / 0.946 | 40 seed queries |
+| Request latency, deterministic, p50 / p95 | 8.4 ms / 45.1 ms | 8 example questions, 5 repeats each |
+
+A missed flag is worse than an extra flag; both are reported (drug-condition recall 86% means 14 of 100 expected flags were missed, listed in the Phase 6 section).
+
+Reproducibility: running `make eval` a second time (after the first run that recorded the thresholds) gave the same accuracy numbers on every row; only the latency columns of the retrieval and engine tables changed, by noise of the machine.
+
+Gates. `eval/thresholds.json` holds one gate per metric, recorded from the run above: rates may not fall below the recorded value (rounded down to three decimals) and error counts may not rise above it; the latency gate is three times the recorded p95, a policy choice and not a measurement. All 17 gates pass.
+
+CI gates that need no data (`tests/unit/test_ci_gates.py`, run on every push): emergency recall on the 20 curated cases must be 100%, 0 of 12 false alarms, 0 banned phrases across every fixed text (disclaimers, headlines, not-checked lines, fixed messages, every emergency reply), all 7 guard cases pass, and BM25 retrieval over a 10-chunk synthetic index must keep MRR 1.0 through the same `Retriever` class the app uses.
+
+Deliberately broken change: the "overdose" emergency pattern was removed from `triage.py`; the gate test failed with emergency recall 17 of 20 (the three misses were printed), and passed again after the file was restored. This was run on the local machine, not on GitHub Actions.
+
+Freshness check on 2026-12-19: label snapshot 2026-12-14, index built 2026-12-16, newest openFDA label export 2026-12-18; the check reported "stale" because the source has a newer export.
+
+Drift report: `make drift` was run on a synthetic request log (80 invented rows, 50 reference and 30 current, with the verdict mix changed on purpose) to test the script and the Evidently report. It is not real traffic and the output is not a result about the tool.
+
+Not done or not verified: the Docker images were not built or started (Docker Desktop was not running); the GitHub Actions workflows were not run on GitHub; the weekly job only reads the source's export date because the snapshot is not in the repository.

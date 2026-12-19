@@ -1,0 +1,63 @@
+# docker compose up            api + ui, deterministic mode (needs the data folder, see docs/deploy.md)
+# docker compose --profile llm up       adds Ollama (pull a model once, see docs/deploy.md)
+# docker compose --profile tracking up  adds the MLflow server on the same sqlite file as make eval
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    environment:
+      MEDASSIST_MODE: ${MEDASSIST_MODE:-deterministic}
+      MEDASSIST_LLM_MODEL: ${MEDASSIST_LLM_MODEL:-}
+      MEDASSIST_LLM_HOST: http://ollama:11434
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  ui:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ui
+    environment:
+      MEDASSIST_API: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8501:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ollama:
+    profiles: ["llm"]
+    image: ollama/ollama
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+
+  mlflow:
+    profiles: ["tracking"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+      args:
+        EXTRAS: "--extra tracking"
+    command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000", "--backend-store-uri", "sqlite:////app/data/mlflow.db"]
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:5000:5000"
+
+volumes:
+  ollama:
