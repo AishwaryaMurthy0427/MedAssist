@@ -91,3 +91,9 @@ def test_health_and_version(client):
     assert client.get("/health").json()["pipeline_loaded"] is True
     v = client.get("/version").json()
     assert v["mode"] == "deterministic" and v["data_versions"] == {"kb": "test"}
+
+
+def test_check_profile_organ_status_is_passed_on(client):
+    client.post("/check", json={"message": "x", "profile": {"renal_status": "impaired"}})
+    _, session, _ = client.fake.calls[-1]
+    assert session.profile.renal_status == "impaired" and session.profile.hepatic_status is None

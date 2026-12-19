@@ -47,7 +47,8 @@ def profile_from_input(n, p):
     for text in p.current_meds:
         got = n.drug(text)
         (out.current_meds if isinstance(got, ResolvedDrug) else lost).append(got)
-    out.renal_status, out.hepatic_status = n.organ_status(out.conditions)
+    renal, hepatic = n.organ_status(out.conditions)
+    out.renal_status, out.hepatic_status = renal or p.renal_status, hepatic or p.hepatic_status
     return out, [x for x in lost if isinstance(x, UnresolvedItem)]
 
 
@@ -130,6 +131,7 @@ def create_app(pipeline=None, info=None, feedback_path=None, log_path=None):
         session, extra = SessionProfile(n), None
         if body.profile:
             given, extra = profile_from_input(n, body.profile)
+            session.forced_renal, session.forced_hepatic = given.renal_status, given.hepatic_status
             session.apply(ParsedRequest(intent=Intent.LABEL_QUESTION, profile_delta=given,
                                         free_text=""))  # fmt: skip
         return run(request, body.message, session, extra)

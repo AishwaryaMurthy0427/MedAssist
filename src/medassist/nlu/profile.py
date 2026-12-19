@@ -10,6 +10,7 @@ class SessionProfile:
     def __init__(self, normalizer: Normalizer):
         self.n = normalizer
         self.profile = PatientProfile()
+        self.forced_renal = self.forced_hepatic = None  # set by a form, not by a sentence
 
     def apply(self, parsed: ParsedRequest):
         """Merge what the request stated into the profile and return the profile."""
@@ -23,7 +24,11 @@ class SessionProfile:
         for e in parsed.excluded:
             if e.key and e.reason in ("negated", "past"):
                 self._remove(e.kind, e.key)
-        p.renal_status, p.hepatic_status = self.n.organ_status(p.conditions)
+        renal, hepatic = self.n.organ_status(p.conditions)
+        p.renal_status, p.hepatic_status = (
+            renal or self.forced_renal,
+            hepatic or self.forced_hepatic,
+        )
         return p
 
     @staticmethod

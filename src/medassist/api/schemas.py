@@ -17,6 +17,8 @@ class ProfileInput(BaseModel):
     sex: Literal["female", "male"] | None = None
     pregnancy: bool | None = None
     lactation: bool | None = None
+    renal_status: Literal["impaired"] | None = None
+    hepatic_status: Literal["impaired"] | None = None
 
 
 class CheckRequest(BaseModel):
