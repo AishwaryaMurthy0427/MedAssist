@@ -12,6 +12,7 @@ from medassist.engine.flags import renumber
 from medassist.engine.labels import snapshot_ids
 from medassist.engine.profile_check import ProfileEngine
 from medassist.kb.ingredients import KB_DIR
+from medassist.llm.templates import explain
 from medassist.nlu.parser import rule_parser
 from medassist.nlu.schemas import Intent
 from medassist.safety import guards, language
@@ -24,13 +25,42 @@ GENERIC = "See the evidence below and talk to a pharmacist or prescriber."
 DAILYMED = "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid={}"
 
 
+class StepLimitError(RuntimeError):
+    pass
+
+
+class Trace:
+    """Steps with timings. The step limit stops a path that loops or grows."""
+
+    def __init__(self, limit):
+        self.limit, self.steps = limit, []
+
+    def run(self, name, fn, *args, **kwargs):
+        if len(self.steps) >= self.limit:
+            raise StepLimitError(f"more than {self.limit} steps")
+        start = time.perf_counter()
+        out = fn(*args, **kwargs)
+        self.steps.append({"step": name, "ms": round((time.perf_counter() - start) * 1000, 1)})
+        return out
+
+    def note(self, **info):
+        if self.steps:
+            self.steps[-1].update(info)
+
+
 class SafetyPipeline:
-    def __init__(self, parser, ddi, profile_engine, region=None, snapshots=None, index_name=""):
+    def __init__(self, parser, ddi, profile_engine, region=None, snapshots=None, index_name="",
+                 explainer=None, step_limit=8, llm_name="deterministic"):  # fmt: skip
         self.parser, self.ddi, self.profile_engine = parser, ddi, profile_engine
+        self.explainer, self.step_limit = explainer, step_limit
         self.region = region
         self.versions = {"labels": (snapshots or {}).get("openfda_label"),
                          "ddinter": (snapshots or {}).get("ddinter"),
-                         "index": index_name, "llm": "deterministic"}  # fmt: skip
+                         "index": index_name, "llm": llm_name}  # fmt: skip
+
+    @property
+    def normalizer(self):
+        return self.parser.n
 
     @classmethod
     def load(cls, folder=KB_DIR, index_chunks=None, region=None):
@@ -47,24 +77,39 @@ class SafetyPipeline:
         )
 
     # ---------------------------------------------------------------------------------------
-    def answer(self, text, session=None):
-        """A CheckResponse for one message. session is an optional SessionProfile."""
+    def answer(self, text, session=None, extra_unresolved=None):
+        """A CheckResponse for one message. session is an optional SessionProfile.
+
+        extra_unresolved are items from a structured profile that could not be recognised.
+        """
         start = time.perf_counter()
-        t = triage(text)
+        trace = Trace(self.step_limit)
+        t = trace.run("triage", triage, text)
         if t:
-            return self._emergency(t)
-        limited = guards.limit_input(text)
+            resp = self._emergency(t)
+            resp.trace = trace.steps
+            return resp
+        limited = trace.run("input", guards.limit_input, text)
         notes = []
         if limited.truncated:
             notes.append(f"Only the first {guards.MAX_INPUT_CHARS} characters were read.")
         if guards.find_instructions(limited.text):
             notes.append("Instruction-like text in the message was treated as plain text.")
-        parsed = self.parser.parse(limited.text, session.profile if session else None)
+        parsed = trace.run("parse", self.parser.parse, limited.text,
+                           session.profile if session else None)  # fmt: skip
+        trace.note(parser=parsed.parser, **getattr(self.parser, "last", {}))
+        parsed.unresolved = [*parsed.unresolved, *(extra_unresolved or [])]
         profile = session.apply(parsed) if session else parsed.profile_delta
-        resp = self._check(parsed, profile, notes)
+        resp = trace.run("check", self._check, parsed, profile, notes)
+        if self.explainer and resp.flags and resp.verdict != "EMERGENCY":
+            text_out, source, why = trace.run("explain", self.explainer.explain, resp)
+            resp.explanation, resp.explanation_source = text_out, source
+            trace.note(source=source, fallback=why)
+        resp = trace.run("lint", self._lint, resp)
         resp.data_versions = dict(self.versions)
         resp.data_versions["latency_ms"] = round((time.perf_counter() - start) * 1000, 1)
-        return self._lint(resp)
+        resp.trace = trace.steps
+        return resp
 
     def _emergency(self, t):
         text = escalation_text(t.categories, self.region)
@@ -156,18 +201,3 @@ def profile_view(p):
         "pregnancy": p.pregnancy, "lactation": p.lactation, "renal": p.renal_status,
         "hepatic": p.hepatic_status,
     }  # fmt: skip
-
-
-def explain(resp):
-    """Plain text built from the flags only: each line cites a flag id and its source."""
-    lines = []
-    for f in resp.flags:
-        src = f.evidence[0] if f.evidence else None
-        where = (f" Source: {src.source}, {src.section or src.record}, {src.source_updated}."
-                 if src else "")  # fmt: skip
-        lines.append(f"[{f.id}] {f.why_flagged}{where} {f.suggested_action}")
-        for note in f.notes:
-            lines.append(f"[{f.id}] Note: {note}")
-    if resp.incomplete_reasons:
-        lines.append("Not complete: " + "; ".join(resp.incomplete_reasons) + ".")
-    return "\n".join(lines)

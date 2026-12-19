@@ -41,5 +41,7 @@ class CheckResponse(BaseModel):
     not_checked: list[str] = Field(default_factory=list)
     message: str | None = None  # fixed reply for requests the tool does not handle
     explanation: str = ""
+    explanation_source: str = "template"  # llm or template
+    trace: list[dict] = Field(default_factory=list)  # steps, timings and fallbacks
     disclaimer_id: str = DEFAULT_DISCLAIMER
     data_versions: dict = Field(default_factory=dict)
