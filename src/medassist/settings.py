@@ -11,6 +11,10 @@ class AppConfig(BaseModel):
     mode: str = "deterministic"
     llm_model: str | None = None
     step_limit: int = 8
+    llm_host: str = "http://localhost:11434"
+    llm_timeout: float = 120.0
+    llm_parser: bool = True
+    llm_explainer: bool = True
 
 
 class ScopeConfig(BaseModel):
