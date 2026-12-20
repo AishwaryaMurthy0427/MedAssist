@@ -33,6 +33,11 @@ index = [
 ]
 # experiment tracking for the evaluation scripts
 tracking = ["mlflow>=3.18.1"]
+signals = [
+    "lightgbm>=4.7.0",
+    "scikit-learn>=1.9.1",
+    "shap>=0.51.0",
+]
 
 [dependency-groups]
 dev = [
