@@ -42,3 +42,19 @@ class FeedbackRequest(BaseModel):
     request_id: str = Field(max_length=64)
     rating: Literal["up", "down"]
     comment: str | None = Field(default=None, max_length=500)
+
+
+class TriageRequest(BaseModel):
+    """What is known when a report arrives. All fields are optional."""
+
+    age_years: float | None = Field(None, ge=0, le=125)
+    weight_kg: float | None = Field(None, ge=0, le=500)
+    n_suspect: int | None = Field(None, ge=0, le=100)
+    n_concomitant: int | None = Field(None, ge=0, le=200)
+    sex: str | None = Field(None, max_length=10)
+    reporter_type: str | None = Field(None, max_length=10)
+    report_type: str | None = Field(None, max_length=10)
+    country_group: str | None = Field(None, max_length=10)
+    ps_ingredient: str | None = Field(None, max_length=200)
+    ps_route: str | None = Field(None, max_length=60)
+    ps_indication: str | None = Field(None, max_length=200)

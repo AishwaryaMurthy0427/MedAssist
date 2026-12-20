@@ -34,5 +34,8 @@ class ApiClient:
         body = {"request_id": request_id, "rating": rating, "comment": comment}
         return self._call("POST", "/feedback", json=body)
 
+    def triage(self, report):
+        return self._call("POST", "/triage", json=report)
+
     def version(self):
         return self._call("GET", "/version")
