@@ -3,6 +3,7 @@
 import datetime
 import json
 import logging
+import os
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -16,6 +17,7 @@ from medassist.api.schemas import (
     AskResponse,
     CheckRequest,
     FeedbackRequest,
+    TriageRequest,
 )  # fmt: skip
 from medassist.nlu.profile import SessionProfile
 from medassist.nlu.schemas import (
@@ -28,6 +30,7 @@ from medassist.nlu.schemas import (
 )  # fmt: skip
 from medassist.safety import guards
 from medassist.safety.response import CheckResponse
+from medassist.signals.lookup import CAVEAT
 
 ROOT = Path(__file__).resolve().parents[3]
 VERSION = "0.8.0"
@@ -71,7 +74,7 @@ class Sessions:
         return sid, session
 
 
-def create_app(pipeline=None, info=None, feedback_path=None, log_path=None):
+def create_app(pipeline=None, info=None, feedback_path=None, log_path=None, triage_dir=None):
     """pipeline and info are given in tests; otherwise they are built on start-up."""
     state = {"pipeline": pipeline, "info": info or {"mode": "deterministic", "model": None},
              "sessions": None}  # fmt: skip
@@ -169,6 +172,57 @@ def create_app(pipeline=None, info=None, feedback_path=None, log_path=None):
                 "label": ({"set_id": chunks[0]["set_id"], "url": chunks[0]["url"],
                            "effective_time": chunks[0]["effective_time"]} if chunks else None),
                 "ddinter_pairs": pairs}  # fmt: skip
+
+    @app.get("/signal")
+    def signal(ingredient: str, reaction: str | None = None, limit: int = 10,
+               screened_only: bool = True):  # fmt: skip
+        """Reported-event statistics for an ingredient (FAERS), not a safety verdict."""
+        p = pipe()
+        if p.signals is None:
+            raise HTTPException(503, "the signal table has not been built")
+        got = p.normalizer.drug(ingredient[:200])
+        if isinstance(got, UnresolvedItem):
+            return {"query": ingredient, "status": "unresolved", "question": got.question}
+        limit = max(1, min(limit, 100))
+        if reaction:
+            row = p.signals.pair(got.set_key, reaction[:200])
+            rows = [row] if row else []
+        else:
+            rows = p.signals.top(got.set_key, limit, screened_only)
+        period = p.signals.meta.get("period")
+        return {"query": ingredient, "status": "resolved", "ingredient": got.set_key,
+                "period": period, "caveat": CAVEAT, "signals": rows}  # fmt: skip
+
+    @app.post("/triage")
+    def triage_report(body: TriageRequest):
+        """Priority score for an incoming report. Professional use only (MEDASSIST_PROFESSIONAL=1).
+
+        The champion model answers. The challenger scores the same report in shadow mode: its
+        number goes to a log and is never returned.
+        """
+        if os.environ.get("MEDASSIST_PROFESSIONAL") != "1":
+            raise HTTPException(404, "not found")
+        from medassist.signals import serving
+
+        folder = Path(triage_dir) if triage_dir else serving.MODELS
+        if "triage" not in state:
+            state["triage"] = serving.load_pair(folder)
+        champion, challenger = state["triage"]
+        if champion is None:
+            raise HTTPException(503, "no triage model has been trained")
+        record = body.model_dump()
+        if record.get("ps_ingredient"):
+            got = pipe().normalizer.drug(record["ps_ingredient"][:200])
+            record["ps_ingredient"] = None if isinstance(got, UnresolvedItem) else got.set_key
+        score = champion.score([record])[0]
+        if challenger is not None:
+            serving.shadow_log(score, challenger.score([record])[0], folder / "shadow.jsonl")
+        return {
+            "report_priority": round(score, 4),
+            "meaning": serving.NOTE,
+            "model": champion.meta.get("algorithm"),
+            "trained": champion.meta.get("trained"),
+        }
 
     @app.post("/feedback")
     def feedback(body: FeedbackRequest):

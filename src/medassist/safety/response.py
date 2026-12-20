@@ -35,6 +35,7 @@ class CheckResponse(BaseModel):
     unresolved: list[UnresolvedItem] = Field(default_factory=list)
     questions: list[str] = Field(default_factory=list)
     notices: list[str] = Field(default_factory=list)  # for example a message that was cut
+    reported_events: list[str] = Field(default_factory=list)  # FAERS lines, not part of the verdict
     incomplete_reasons: list[str] = Field(default_factory=list)
     flags: list[Flag] = Field(default_factory=list)
     checked: list[str] = Field(default_factory=list)

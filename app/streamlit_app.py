@@ -162,6 +162,10 @@ def render_response(resp, index):
         st.markdown("**What was not checked**")
         st.markdown("\n".join(f"- {view.esc(x)}" for x in resp.get("not_checked") or ["-"]),
                     unsafe_allow_html=True)  # fmt: skip
+    if resp.get("reported_events"):
+        with st.expander("Reported events (FAERS, not part of the verdict)"):
+            for line in resp["reported_events"]:
+                st.markdown(view.text_html(line), unsafe_allow_html=True)
     render_understood(resp)
     st.caption(DISCLAIMERS.get(resp.get("disclaimer_id"), DISCLAIMERS["standard_v1"]))
     rid = resp.get("request_id", "")

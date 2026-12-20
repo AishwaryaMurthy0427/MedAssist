@@ -20,6 +20,7 @@ from medassist.safety.disclaimers import HEADLINES, NOT_CHECKED_ALWAYS
 from medassist.safety.response import CheckResponse, RecognizedDrug
 from medassist.safety.triage import escalation_text, triage
 from medassist.safety.verdict import VerdictInput, decide
+from medassist.signals.lookup import SignalStore
 
 GENERIC = "See the evidence below and talk to a pharmacist or prescriber."
 DAILYMED = "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid={}"
@@ -50,7 +51,8 @@ class Trace:
 
 class SafetyPipeline:
     def __init__(self, parser, ddi, profile_engine, region=None, snapshots=None, index_name="",
-                 explainer=None, step_limit=8, llm_name="deterministic"):  # fmt: skip
+                 explainer=None, step_limit=8, llm_name="deterministic", signals=None):  # fmt: skip
+        self.signals = signals
         self.parser, self.ddi, self.profile_engine = parser, ddi, profile_engine
         self.explainer, self.step_limit = explainer, step_limit
         self.region = region
@@ -74,6 +76,7 @@ class SafetyPipeline:
             region,
             snapshot_ids(),
             path.parent.name,
+            signals=SignalStore.load(),
         )
 
     # ---------------------------------------------------------------------------------------
@@ -162,6 +165,9 @@ class SafetyPipeline:
         )  # fmt: skip
         if v.verdict == "NO_CONCERN_FOUND":
             resp.disclaimer_id = "standard_v1"
+        if self.signals:
+            lines = [self.signals.line(d.set_key) for d in drugs]
+            resp.reported_events = [x for x in lines if x]
         resp.explanation = explain(resp)
         return resp
 
@@ -186,6 +192,7 @@ class SafetyPipeline:
         resp.explanation, _ = language.enforce(resp.explanation, GENERIC)
         if resp.message:
             resp.message, _ = language.enforce(resp.message, GENERIC)
+        resp.reported_events = [x for x in resp.reported_events if language.is_clean(x)]
         return resp
 
 

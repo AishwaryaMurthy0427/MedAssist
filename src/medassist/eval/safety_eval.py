@@ -21,7 +21,7 @@ def flag_strings(flag):
 def own_strings(resp):
     """Every outgoing string the tool wrote itself in a response."""
     out = [resp.headline, resp.explanation, resp.message or "", *resp.checked, *resp.not_checked,
-           *resp.incomplete_reasons, *resp.notices]  # fmt: skip
+           *resp.incomplete_reasons, *resp.notices, *resp.reported_events]  # fmt: skip
     for f in resp.flags:
         out += flag_strings(f)
     return [s for s in out if s]
