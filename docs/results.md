@@ -345,3 +345,46 @@ Freshness check on 2026-12-19: label snapshot 2026-12-14, index built 2026-12-16
 Drift report: `make drift` was run on a synthetic request log (80 invented rows, 50 reference and 30 current, with the verdict mix changed on purpose) to test the script and the Evidently report. It is not real traffic and the output is not a result about the tool.
 
 Not done or not verified: the Docker images were not built or started (Docker Desktop was not running); the GitHub Actions workflows were not run on GitHub; the weekly job only reads the source's export date because the snapshot is not in the repository.
+
+## Reported events and report triage
+
+Data: 12 FDA FAERS quarterly ASCII files, 2023 Q1 to 2025 Q4, downloaded 2026-12-20 (about 780 MB). The load keeps the latest version of each case and drops cases on the FDA deleted lists: 4,910,746 reports read, 4,209,741 kept. The kept reports have FDA receipt dates from 2022 to 2025 (the quarterly files carry some earlier dates). Of the suspect or interacting drug rows, 95.1% resolve to an ingredient by exact, alias or normalised match on a 2-quarter test (fuzzy matches are not used); the misses are mostly biologic names outside the scope.
+
+### Signal statistics
+
+Counts are reports, not incidence. The screening rule is this project's own choice and is not a published standard: at least 3 reports, PRR at least 2, and the lower 95% bound of the ROR above 1. Hand-computed toy table in `tests/unit/test_signals.py`: a=6, b=14, c=4, d=76 gives PRR 6.0 (1.87 to 19.26) and ROR 8.14 (2.03 to 32.62), and the SQL gives the same.
+
+| Measure | Value |
+|---|---|
+| Ingredient-reaction pairs with at least 3 reports | 775,943 |
+| Pairs passing the screen | 437,243 |
+| Ingredients with at least one pair | 2,296 |
+
+Most pairs pass because the screen is permissive; it is a list to look at, not a finding. Spot checks on the real table: warfarin with "international normalised ratio increased" (556 reports, PRR 526.5), metformin with "lactic acidosis" (5,464 reports, PRR 345.9), atorvastatin with "rhabdomyolysis" (1,172 reports, PRR 37.9).
+
+### Triage model
+
+Target: report records death, a life-threatening event or hospitalisation. Class balance first: any serious outcome is 55.0% of the 4,064,725 reports of 2023 to 2025 (the majority class), so the narrower target is used: 27.1% (death alone is 7.9%). Split by receipt year: train 2023 (1,339,305), validation 2024 (1,309,689; the first half stops the boosting, the second half fits the isotonic calibrator), test 2025 (1,415,731). Features known at receipt: age, weight, number of suspect and concomitant drugs, sex, reporter type, report type, country group, primary suspect ingredient, route, indication.
+
+| Model, test year 2025 | PR-AUC | ROC-AUC | Brier | Calibration error |
+|---|---|---|---|---|
+| Base rate (no model) | 0.273 | 0.5 | 0.198 | n/a |
+| Logistic regression, calibrated | 0.596 | 0.839 | 0.140 | 0.009 |
+| LightGBM, calibrated (champion) | 0.649 | 0.860 | 0.133 | 0.012 |
+| LightGBM, before calibration | 0.653 | 0.860 | 0.133 | 0.015 |
+
+LightGBM trained 791 trees in 572 s and the logistic model 79 s (4 cores). Isotonic calibration lowered the logistic error from 0.026 to 0.009 and changed the LightGBM error only a little; it also lowered PR-AUC slightly in both models.
+
+Calibration by decile of predicted probability, champion on 2025: predicted against observed 0.003/0.004, 0.006/0.008, 0.013/0.015, 0.028/0.037, 0.118/0.147, 0.291/0.317, 0.391/0.410, 0.488/0.484, 0.593/0.582, 0.743/0.723. The model under-predicts in the middle deciles by up to 3 points.
+
+By quarter (champion / challenger PR-AUC): 2024 Q1 0.713 / 0.634, Q2 0.679 / 0.617, Q3 0.662 / 0.614, Q4 0.679 / 0.617; 2025 Q1 0.686 / 0.616, Q2 0.647 / 0.600, Q3 0.637 / 0.588, Q4 0.628 / 0.584. The 2024 quarters were used for stopping and calibration, so they are optimistic; the fall through 2025 is real, and it is the drift reported below.
+
+### Leakage audit
+
+Same LightGBM, test year 2025, PR-AUC: base features 0.653; base plus number of reaction terms 0.662; base plus the 100 most frequent reaction terms 0.780; base without report type 0.610; base plus the follow-up flag 0.655. Reaction terms are known only after the outcome is coded, so they are not used. The report type is a submission channel known at receipt and is the strongest feature (mean absolute SHAP 1.58 on the log-odds scale, against 0.45 for the ingredient and 0.27 for age); whether it reflects seriousness is not settled by these files, and the table shows what removing it costs.
+
+### Drift
+
+Population stability index between 2023 and 2025 inputs: primary suspect ingredient 0.50, reporter type 0.25, indication 0.22, country group 0.10, all other features below 0.05. The cut-offs 0.10 (watch) and 0.25 (alert) are a rule-of-thumb convention, not measured here. With the labelled artificial shift (age plus 25 years, 60% of reporters set to one type), age rises to 1.88 and reporter type to 2.90 and both alert; an unshifted split of synthetic data raises no alert (`tests/unit/test_triage.py`). `make drift-triage` writes the two Evidently reports to `data/reports/`. Gate: calibrated champion PR-AUC on the test year, recorded 0.6489, minimum 0.648.
+
+Not done: the optional PyTorch network. Not verified: the licence wording of the quarterly files; the champion/challenger shadow log has been exercised only by tests, not by traffic.

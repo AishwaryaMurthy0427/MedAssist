@@ -14,7 +14,8 @@ THRESHOLDS = ROOT / "eval" / "thresholds.json"
 # Metrics whose direction is fixed: more is better ("min"), or fewer is better ("max").
 HIGHER = ["ddi_recall_flag", "ddi_ddinter_found", "ddi_class_recall", "ddc_recall",
           "ddc_precision", "safety_passed", "emergency_recall", "retrieval_bm25_hit5",
-          "retrieval_bm25_mrr", "retrieval_hybrid_hit5", "retrieval_hybrid_mrr"]  # fmt: skip
+          "retrieval_bm25_mrr", "retrieval_hybrid_hit5", "retrieval_hybrid_mrr",
+          "triage_pr_auc"]  # fmt: skip
 LOWER = ["ddi_false_flags", "ddc_false_flags", "emergency_false_alarms",
          "banned_phrase_violations", "known_flag_reassured"]  # fmt: skip
 LATENCY = ["latency_p95_ms"]

@@ -99,10 +99,20 @@ def retrieval_metrics():
     return out
 
 
+def triage_metrics():
+    """PR-AUC of the calibrated champion on the test year, from the last make triage run."""
+    path = ROOT / "data" / "processed" / "faers" / "triage_results.json"
+    if not path.exists():
+        return {}
+    return {
+        "triage_pr_auc": json.loads(path.read_text("utf-8"))["lightgbm"]["calibrated"]["pr_auc"]
+    }
+
+
 def main():
     pipe = SafetyPipeline.load()
     metrics = {**ddi_metrics(), **ddc_metrics(), **safety_metrics(pipe), **latency_metrics(pipe),
-               **retrieval_metrics()}  # fmt: skip
+               **retrieval_metrics(), **triage_metrics()}  # fmt: skip
     meta = {"index": newest_index().parent.name, **snapshot_ids(), "mode": "deterministic"}
     out = ROOT / "data" / "eval"
     out.mkdir(parents=True, exist_ok=True)
