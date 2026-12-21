@@ -73,3 +73,5 @@ Reported events and report triage. `make faers-download` fetches 12 FDA FAERS qu
 - It does not use paid APIs or paid datasets.
 
 It is an information tool for preparing a conversation with a pharmacist or prescriber.
+
+French brand names (optional). `make bdpm-download` fetches two small files from the French public medicine database into `data/raw/bdpm/`; `make bdpm` maps each French product's active substances to ingredients of the English label corpus and writes `data/processed/kb/bdpm_brands.parquet`; `make french-eval` scores it on `eval/gold_french.jsonl`. It is off by default; with `MEDASSIST_FRENCH_BRANDS=1` a French brand such as Doliprane is read as its ingredient, and the response says the answer comes from US drug labels, which may differ from the French product information.

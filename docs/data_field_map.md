@@ -82,3 +82,13 @@ Five columns: `DDInterID_A`, `Drug_A`, `DDInterID_B`, `Drug_B`, `Level`. There a
 | Unknown | 29,813 |
 | Major | 26,914 |
 | Minor | 6,833 |
+
+## French public medicine database (BDPM), snapshot 2026-12-21
+
+Tab-separated text, no header row, Windows-1252 encoding. Update date shown on the download page: 2026-11-30.
+
+Product file `CIS_bdpm.txt` (15,884 rows, 12 columns): product code (8 digits), name with strength and form, form, route, authorisation status, procedure, marketing status, authorisation date (dd/mm/yyyy), safety-notice status, European number, holder, reinforced monitoring. Used: code, name, status ("Autorisation active": 14,881 rows).
+
+Composition file `CIS_COMPO_bdpm.txt` (32,379 rows, 8 columns): product code, pharmaceutical element, substance code, substance name, strength, strength reference, role (SA active substance 26,853 rows; FT therapeutic fraction 5,526 rows), link number tying an SA row to its FT row. Used: code, substance name, role, link number. Where a link has both rows the FT row (the active moiety) is used.
+
+Not used: presentation, generics, reimbursement and opinion files.

@@ -1,0 +1,35 @@
+{"id": "F01", "brand": "Doliprane", "expect": "acetaminophen", "needs_review": true}
+{"id": "F02", "brand": "Efferalgan", "expect": "acetaminophen", "needs_review": true}
+{"id": "F03", "brand": "Dafalgan", "expect": "acetaminophen", "needs_review": true}
+{"id": "F04", "brand": "Nurofen", "expect": "ibuprofen", "needs_review": true}
+{"id": "F05", "brand": "Voltarène", "expect": "diclofenac", "needs_review": true}
+{"id": "F06", "brand": "Kardégic", "expect": "aspirin", "needs_review": true}
+{"id": "F07", "brand": "Aspégic", "expect": "aspirin", "needs_review": true}
+{"id": "F08", "brand": "Tahor", "expect": "atorvastatin", "needs_review": true}
+{"id": "F09", "brand": "Levothyrox", "expect": "levothyroxine", "needs_review": true}
+{"id": "F10", "brand": "Ventoline", "expect": "albuterol", "needs_review": true}
+{"id": "F11", "brand": "Lasilix", "expect": "furosemide", "needs_review": true}
+{"id": "F12", "brand": "Coversyl", "expect": "perindopril", "needs_review": true}
+{"id": "F13", "brand": "Inexium", "expect": "esomeprazole", "needs_review": true}
+{"id": "F14", "brand": "Mopral", "expect": "omeprazole", "needs_review": true}
+{"id": "F15", "brand": "Stilnox", "expect": "zolpidem", "needs_review": true}
+{"id": "F16", "brand": "Temesta", "expect": "lorazepam", "needs_review": true}
+{"id": "F17", "brand": "Deroxat", "expect": "paroxetine", "needs_review": true}
+{"id": "F18", "brand": "Seroplex", "expect": "escitalopram", "needs_review": true}
+{"id": "F19", "brand": "Coumadine", "expect": "warfarin", "needs_review": true}
+{"id": "F20", "brand": "Topalgic", "expect": "tramadol", "needs_review": true}
+{"id": "F21", "brand": "Contramal", "expect": "tramadol", "needs_review": true}
+{"id": "F22", "brand": "Clamoxyl", "expect": "amoxicillin", "needs_review": true}
+{"id": "F23", "brand": "Oracilline", "expect": "penicillin v", "needs_review": true}
+{"id": "F24", "brand": "Atarax", "expect": "hydroxyzine", "needs_review": true}
+{"id": "F25", "brand": "Zyloric", "expect": "allopurinol", "needs_review": true}
+{"id": "F26", "brand": "Amarel", "expect": "glimepiride", "needs_review": true}
+{"id": "F27", "brand": "Cordarone", "expect": "amiodarone", "needs_review": true}
+{"id": "F28", "brand": "Tildiem", "expect": "diltiazem", "needs_review": true}
+{"id": "F29", "brand": "Ixprim", "expect": "acetaminophen + tramadol", "needs_review": true}
+{"id": "F30", "brand": "Spasfon", "expect": null, "needs_review": true}
+{"id": "F31", "brand": "Previscan", "expect": null, "needs_review": true}
+{"id": "F32", "brand": "Toplexil", "expect": null, "needs_review": true}
+{"id": "F33", "brand": "Smecta", "expect": null, "needs_review": true}
+{"id": "F34", "brand": "Diamicron", "expect": null, "needs_review": true}
+{"id": "F35", "brand": "Imovane", "expect": null, "needs_review": true}

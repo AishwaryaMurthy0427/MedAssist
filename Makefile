@@ -1,4 +1,4 @@
-.PHONY: faers-download faers triage drift-triage ner-compare setup lint test ci ingest kb index lexicon ddi serve ui ablation eval gates drift freshness feedback precommit-check clean
+.PHONY: bdpm-download bdpm french-eval faers-download faers triage drift-triage ner-compare setup lint test ci ingest kb index lexicon ddi serve ui ablation eval gates drift freshness feedback precommit-check clean
 
 setup:
 	uv sync --all-extras
@@ -62,6 +62,15 @@ faers:
 
 triage:
 	uv run python scripts/train_triage.py
+
+bdpm-download:
+	uv run python -m medassist.ingest.bdpm
+
+bdpm:
+	uv run python scripts/build_bdpm.py
+
+french-eval:
+	uv run python scripts/eval_french.py
 
 ner-compare:
 	uv run python scripts/ner_compare.py

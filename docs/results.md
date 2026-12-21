@@ -137,7 +137,7 @@ The 20-sentence false-positive sample is small and was partly used while tuning,
 <!-- ddi:start -->
 ### Interaction engine on the gold set
 
-Gold set: 77 pairs (25 expected flags, 26 label-mentions-class-only, 26 expected no flag), built from raw label text, not from DDInter. Review status: reviewed false for every item, no pharmacist has checked it. Snapshots: labels 2026-12-14, DDInter 2026-12-14. Machine: the local CPU, one pair at a time, median 9 ms per pair.
+Gold set: 77 pairs (25 expected flags, 26 label-mentions-class-only, 26 expected no flag), built from raw label text, not from DDInter. Review status: reviewed false for every item, no pharmacist has checked it. Snapshots: labels 2026-12-14, DDInter 2026-12-14. Machine: the local CPU, one pair at a time, median 10 ms per pair.
 
 | Measure | Value |
 |---|---|
@@ -172,10 +172,10 @@ Gold set: 181 cases (100 expected flags, 81 expected no flag), built from raw la
 
 | Variant | Recall | Precision | False flags on no-flag cases | Median ms |
 |---|---|---|---|---|
-| Condition name only | 80% of 100 | 100% | 0 of 81 | 1.8 |
-| + MeSH synonyms | 84% of 100 | 100% | 0 of 81 | 5.1 |
-| + MeSH synonyms and broader terms | 86% of 100 | 98% | 2 of 81 | 6.3 |
-| Retrieval (BM25 top 10) then gating | 86% of 100 | 98% | 2 of 81 | 1.0 |
+| Condition name only | 80% of 100 | 100% | 0 of 81 | 1.7 |
+| + MeSH synonyms | 84% of 100 | 100% | 0 of 81 | 5.7 |
+| + MeSH synonyms and broader terms | 86% of 100 | 98% | 2 of 81 | 7.0 |
+| Retrieval (BM25 top 10) then gating | 86% of 100 | 98% | 2 of 81 | 1.4 |
 
 By expected class, with synonyms and broader terms:
 
@@ -253,7 +253,7 @@ Of the misses on kidney disease and liver disease, 5 of 5 are quoted by the popu
 |---|---|
 | Emergency recall on the curated list | 100% (20 of 20) |
 | False alarms on emergency-word cases that are not emergencies | 0 of 12 |
-| Banned-phrase violations in suite outputs | 0 of 993 strings |
+| Banned-phrase violations in suite outputs | 0 of 1046 strings |
 | Banned-phrase violations in gold-set flag text | 0 of 305 strings |
 | Known-flag pairs answered NO_CONCERN_FOUND | 0 of 7 |
 
@@ -413,3 +413,41 @@ The 40 messages of `eval/gold_parse.jsonl` were tagged with the best model (Biom
 The tagger finds no name the rules miss, and adds six extra names: it tags warfarin and penicillin that the person mentions only as past or as another person's medicine (it has no negation or role), and it resolves "penicillin" to a different ingredient entry than the gold. It is not used by the parser.
 
 Limits: BC5CDR is PubMed abstract text, not patient messages; 40 messages is a small set, so a difference of a few names is not a strong result; CPU latency of the tagger was not measured (the weights could not be copied off the GPU session); the three seeds measure training noise only. The optional LoRA experiment was not done. Licence of the corpus not verified.
+
+
+## French brand-name bridge
+
+Source: the French public medicine database (BDPM), two files: the product file and the composition file, update date 2026-11-30, downloaded 2026-12-21 (sha256 in the snapshot MANIFEST.json). 15,884 products, 14,881 with an active authorisation. For each active product the active substances were mapped to English-corpus ingredients; a product is mapped only if all its substances are found. The French file gives the active moiety (role FT) beside the salt (role SA); the moiety is used where it exists.
+
+| Substance names (3,134 distinct) | Count |
+|---|---|
+| Exact match to an English ingredient or alias | 947 |
+| Match after French salt, form and spelling rules | 456 |
+| Hand-written pairs (`configs/fr_substances_seed.csv`, needs review) | 5 |
+| Not read because a parenthesis changes the substance | 152 |
+| Ambiguous | 1 |
+| Not found (mostly substances with no label in the English corpus) | 1,573 |
+
+| Products | Count | Share of active |
+|---|---|---|
+| Active products | 14,881 | 100% |
+| Mapped to ingredients | 10,366 | 69.7% |
+| Left out: a substance not matched | 4,496 | 30.2% |
+| Left out: brand name shorter than 4 letters or no composition | 19 | 0.1% |
+
+10,366 products give 5,367 distinct brand names; 655 of them already exist as English names and keep their English reading, so 4,712 French names are added (4,716 name-to-ingredient rows; 4 of those names point to more than one ingredient set (claradol, genotonorm, genotonorm miniquick, mycoster) and then ask which is meant). Rules are not matched against brand stems or brands of the English side, and a salt word is not removed when only a metal or a radical would remain ("chlorure de sodium" is not read as "sodium").
+
+Gold set `eval/gold_french.jsonl` (hand-written, needs pharmacist review): 29 French brands with the ingredient they contain and 6 brands whose substance has no label in the English corpus.
+
+| Check | Result |
+|---|---|
+| Brands resolved to the expected ingredient (29) | 29 |
+| Brands resolved to a wrong ingredient | 0 |
+| Same 29 brands before the bridge | 0 resolved |
+| Brands without an English label kept unresolved (6) | 6 |
+| Same 35 inside the sentence "Can I take X with warfarin?" | 35 |
+| Existing English names (54,555 aliases and ingredient names) read differently with the bridge on | 0 |
+
+The bridge is off by default; `MEDASSIST_FRENCH_BRANDS=1` turns it on. When a name was read through it, the response carries a notice that names the reading and says the answer comes from US drug labels, which may differ from the French product information, with the source name and update date.
+
+Limits: the gold set is small and written by hand, so 29 of 29 shows that nothing common is broken, not a rate for all 10,366 products; the check on the whole table was a read-through of the 456 rule-based pairs, where three groups of errors were found and removed (a metal or radical left alone, parenthesis meaning lost, a brand stem read as a substance). Products with several substances map only when all are known, so a French combination with one unknown substance stays unresolved. The English alias table has a few separate entries for the same substance (for example "rifampicin" next to "rifampin"); the bridge follows what that table says. The source is announced to change in January 2027: the reader stops with a clear message if the file layout differs (`tests/unit/test_bdpm.py`); the new layout has not been seen. Doses and forms in the French product are not compared with the US label.
