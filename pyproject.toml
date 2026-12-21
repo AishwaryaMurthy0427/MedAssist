@@ -38,6 +38,9 @@ signals = [
     "scikit-learn>=1.9.1",
     "shap>=0.51.0",
 ]
+mcp = [
+    "mcp>=2.4",
+]
 
 [dependency-groups]
 dev = [
