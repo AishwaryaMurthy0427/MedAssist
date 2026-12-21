@@ -11,6 +11,7 @@ from medassist.engine.ddi import DdiEngine
 from medassist.engine.flags import renumber
 from medassist.engine.labels import snapshot_ids
 from medassist.engine.profile_check import ProfileEngine
+from medassist.kb.bdpm import source_updated
 from medassist.kb.ingredients import KB_DIR
 from medassist.llm.templates import explain
 from medassist.nlu.parser import rule_parser
@@ -56,6 +57,7 @@ class SafetyPipeline:
         self.parser, self.ddi, self.profile_engine = parser, ddi, profile_engine
         self.explainer, self.step_limit = explainer, step_limit
         self.region = region
+        self.french_updated = source_updated()
         self.versions = {"labels": (snapshots or {}).get("openfda_label"),
                          "ddinter": (snapshots or {}).get("ddinter"),
                          "index": index_name, "llm": llm_name}  # fmt: skip
@@ -127,6 +129,9 @@ class SafetyPipeline:
             for d in profile.current_meds
             if d.set_key not in {a.set_key for a in parsed.drugs_asked}
         ]
+        french = [d for d in drugs if d.source == "french"]
+        if french:
+            notes.append(french_notice(french, self.french_updated))
         base = dict(
             intent=str(parsed.intent), recognized_drugs=[recognized(d) for d in drugs],
             profile_used=profile_view(profile), unresolved=parsed.unresolved,
@@ -194,6 +199,19 @@ class SafetyPipeline:
             resp.message, _ = language.enforce(resp.message, GENERIC)
         resp.reported_events = [x for x in resp.reported_events if language.is_clean(x)]
         return resp
+
+
+def french_notice(drugs, updated=None):
+    """Said when a name was read through the French medicine database."""
+    names = ", ".join(f"{d.input} as {d.set_key}" for d in drugs)
+    source = "base de donnees publique des medicaments" + (
+        f", updated {updated}" if updated else ""
+    )
+    return (
+        f"Read through the French medicine database ({source}): {names}. The answer comes from "
+        "US drug labels, which may differ from the French product information for the same "
+        "medicine."
+    )
 
 
 def recognized(d):

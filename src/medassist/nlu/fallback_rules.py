@@ -24,7 +24,7 @@ MAX_CHARS = 2000
 WINDOW = 6  # words looked at before a mention
 AFTER = 5
 
-WORD = re.compile(r"[a-z0-9][a-z0-9'-]*|,")
+WORD = re.compile(r"[a-z0-9\u00e0-\u00ff][a-z0-9\u00e0-\u00ff'-]*|,")  # accents: French brands
 SPLIT = re.compile(r"(?<=[.?!;])\s+|\n+")
 BREAKERS = {"but", "however", "although", "though", "except", "whereas"}
 CONNECT = {",", "and", "or", "plus", "nor", "as", "well", "with", "along"}

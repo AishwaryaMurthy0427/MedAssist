@@ -22,6 +22,7 @@ class ResolvedDrug(BaseModel):
     match: Literal["exact", "alias", "normalized", "fuzzy"]
     confidence: float
     question: str | None = None  # set when the person has to confirm the reading
+    source: Literal["french"] | None = None  # name read through the French medicine database
 
 
 class ConditionRef(BaseModel):

@@ -60,7 +60,7 @@ class Normalizer:
             codes = [self.rxcui[i] for i in m.ingredients if i in self.rxcui]
             return ResolvedDrug(
                 input=text, ingredients=list(m.ingredients), set_key=m.set_key, rxcuis=codes,
-                match=m.match, confidence=m.confidence, question=m.question,
+                match=m.match, confidence=m.confidence, question=m.question, source=m.source,
             )  # fmt: skip
         return UnresolvedItem(input=text, kind="drug", candidates=list(m.candidates),
                               question=m.question)  # fmt: skip

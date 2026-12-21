@@ -1,3 +1,4 @@
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -11,7 +12,8 @@ FUZZY_ACCEPT = 92  # at or above: accepted, but flagged for confirmation
 FUZZY_SUGGEST = 80  # between this and FUZZY_ACCEPT: ask "did you mean"
 FUZZY_MARGIN = 4  # accepted only if the next different ingredient scores this much lower
 MIN_FUZZY_LEN = 6
-KIND_CONFIDENCE = {"generic": 0.98, "seed": 0.98, "brand": 0.97, "brand_stem": 0.9, "rxnorm": 0.95}
+KIND_CONFIDENCE = {"generic": 0.98, "seed": 0.98, "brand": 0.97, "brand_stem": 0.9, "rxnorm": 0.95,
+                   "fr_brand": 0.9}  # fmt: skip
 
 
 @dataclass
@@ -23,6 +25,7 @@ class Match:
     confidence: float = 0.0
     candidates: list = field(default_factory=list)
     question: str | None = None
+    source: str | None = None  # "french" when the name came from the French medicine database
 
     @property
     def set_key(self):
@@ -46,12 +49,16 @@ class NameIndex:
         self.fuzzy_keys = sorted(set(self.by_norm) | self.names)
 
     @classmethod
-    def load(cls, folder=KB_DIR):
+    def load(cls, folder=KB_DIR, french=None):
+        """french: add the French brand bridge if built (default: env MEDASSIST_FRENCH_BRANDS=1)."""
         folder = Path(folder)
-        return cls(
-            pd.read_parquet(folder / "ingredient_sets.parquet"),
-            pd.read_parquet(folder / "aliases.parquet"),
-        )
+        aliases = pd.read_parquet(folder / "aliases.parquet")
+        if french is None:
+            french = os.environ.get("MEDASSIST_FRENCH_BRANDS") == "1"
+        bridge = folder / "bdpm_brands.parquet"
+        if french and bridge.exists():
+            aliases = pd.concat([aliases, pd.read_parquet(bridge)], ignore_index=True)
+        return cls(pd.read_parquet(folder / "ingredient_sets.parquet"), aliases)
 
     @staticmethod
     def _index(aliases, column):
@@ -116,8 +123,9 @@ class NameIndex:
         order = ["exact", "alias", "normalized", "fuzzy"]
         weakest = max((m.match for m in found), key=order.index)
         needs = next((m.question for m in found if m.question), None)
+        source = "french" if any(m.source for m in found) else None
         return Match(query, "resolved", ingredients, weakest, min(m.confidence for m in found),
-                     question=needs)  # fmt: skip
+                     question=needs, source=source)  # fmt: skip
 
     def _done(self, query, key, how, confidence):
         return Match(query, "resolved", tuple(key.split(" + ")), how, confidence)
@@ -128,7 +136,9 @@ class NameIndex:
             conf = KIND_CONFIDENCE.get(kind, 0.9)
             if label == "normalized":
                 conf = min(conf, 0.95)
-            return self._done(query, key, label if label == "normalized" else "alias", conf)
+            done = self._done(query, key, label if label == "normalized" else "alias", conf)
+            done.source = "french" if kind == "fr_brand" else None
+            return done
         own = normalize(query)
         if (
             own in found
