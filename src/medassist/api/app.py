@@ -12,6 +12,7 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 
+from medassist.api.queries import drug_info, signal_info
 from medassist.api.schemas import (
     AskRequest,
     AskResponse,
@@ -30,7 +31,6 @@ from medassist.nlu.schemas import (
 )  # fmt: skip
 from medassist.safety import guards
 from medassist.safety.response import CheckResponse
-from medassist.signals.lookup import CAVEAT
 
 ROOT = Path(__file__).resolve().parents[3]
 VERSION = "0.8.0"
@@ -156,42 +156,16 @@ def create_app(pipeline=None, info=None, feedback_path=None, log_path=None, tria
 
     @app.get("/drug/{ingredient}")
     def drug(ingredient: str):
-        p = pipe()
-        got = p.normalizer.drug(ingredient[:200])
-        if isinstance(got, UnresolvedItem):
-            return {"query": ingredient, "status": "unresolved", "candidates": got.candidates,
-                    "question": got.question}  # fmt: skip
-        key = got.set_key
-        chunks = [c for k in p.ddi.label_keys(key) for c in p.ddi.labels.chunks(k)]
-        pairs = p.ddi.con.execute(
-            "select count(*) from pairs where ing_a = ? or ing_b = ?", [key, key]
-        ).fetchone()[0]
-        return {"query": ingredient, "status": "resolved", "ingredient": key, "match": got.match,
-                "confidence": got.confidence, "rxcui": got.rxcuis, "question": got.question,
-                "classes": [{"type": t, "name": n} for t, n in p.ddi.classes.classes_of(key)],
-                "label": ({"set_id": chunks[0]["set_id"], "url": chunks[0]["url"],
-                           "effective_time": chunks[0]["effective_time"]} if chunks else None),
-                "ddinter_pairs": pairs}  # fmt: skip
+        return drug_info(pipe(), ingredient)
 
     @app.get("/signal")
     def signal(ingredient: str, reaction: str | None = None, limit: int = 10,
                screened_only: bool = True):  # fmt: skip
         """Reported-event statistics for an ingredient (FAERS), not a safety verdict."""
-        p = pipe()
-        if p.signals is None:
+        out = signal_info(pipe(), ingredient, reaction, limit, screened_only)
+        if out is None:
             raise HTTPException(503, "the signal table has not been built")
-        got = p.normalizer.drug(ingredient[:200])
-        if isinstance(got, UnresolvedItem):
-            return {"query": ingredient, "status": "unresolved", "question": got.question}
-        limit = max(1, min(limit, 100))
-        if reaction:
-            row = p.signals.pair(got.set_key, reaction[:200])
-            rows = [row] if row else []
-        else:
-            rows = p.signals.top(got.set_key, limit, screened_only)
-        period = p.signals.meta.get("period")
-        return {"query": ingredient, "status": "resolved", "ingredient": got.set_key,
-                "period": period, "caveat": CAVEAT, "signals": rows}  # fmt: skip
+        return out
 
     @app.post("/triage")
     def triage_report(body: TriageRequest):
