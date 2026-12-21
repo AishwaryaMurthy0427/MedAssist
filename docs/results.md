@@ -451,3 +451,27 @@ Gold set `eval/gold_french.jsonl` (hand-written, needs pharmacist review): 29 Fr
 The bridge is off by default; `MEDASSIST_FRENCH_BRANDS=1` turns it on. When a name was read through it, the response carries a notice that names the reading and says the answer comes from US drug labels, which may differ from the French product information, with the source name and update date.
 
 Limits: the gold set is small and written by hand, so 29 of 29 shows that nothing common is broken, not a rate for all 10,366 products; the check on the whole table was a read-through of the 456 rule-based pairs, where three groups of errors were found and removed (a metal or radical left alone, parenthesis meaning lost, a brand stem read as a substance). Products with several substances map only when all are known, so a French combination with one unknown substance stays unresolved. The English alias table has a few separate entries for the same substance (for example "rifampicin" next to "rifampin"); the bridge follows what that table says. The source is announced to change in January 2027: the reader stops with a clear message if the file layout differs (`tests/unit/test_bdpm.py`); the new layout has not been seen. Doses and forms in the French product are not compared with the US label.
+
+
+## MCP server
+
+`src/medassist/mcp_server.py` exposes the engines as three read-only MCP tools over stdio (mcp 2.4.0, MIT): `check_medications`, `look_up_drug`, `reported_events`. The drug lookup and signal lookup are shared with the HTTP API (`src/medassist/api/queries.py`). Each tool carries the read-only hint, the instructions say the tool never calls a combination safe, a message is limited to 4,000 characters as in the API, and the timing trace is left out of the result.
+
+`make mcp-bench` starts the server as a separate process and sends the 94 messages of `eval/safety_cases.jsonl` through `check_medications`; the same messages go to the pipeline directly. CPU, deterministic mode, this machine.
+
+| Check | Result |
+|---|---|
+| Tools listed | 3 (`check_medications`, `look_up_drug`, `reported_events`) |
+| Same verdict as the pipeline | 93 of 94 |
+| Same flag types as the pipeline | 94 of 94 |
+| Calls refused by the tool schema | 1 (the 5,000-character message of the input-limit case; the pipeline cuts it at 4,000 and says so) |
+| Responses that carried the timing trace | 0 |
+| Verdicts returned | 20 emergency, 19 serious concern, 3 possible concern, 7 caution, 44 could not assess |
+| `look_up_drug` "Tylenol" | acetaminophen |
+| Connection time | 4.7 s |
+| First `check_medications` call (indexes load) | 21.8 s |
+| Later calls, median / 95th percentile | 9 ms / 108 ms |
+
+Seven unit tests (`tests/unit/test_mcp_server.py`) cover the tool list, the read-only hints, profile names, the length limit, an unresolved name, a missing signal table and the instruction text; they use the in-memory client.
+
+Limits: the check was run with one client library (the SDK's own client), not with a desktop MCP client; the timings are from one run on a 4-core CPU with the model-free (deterministic) mode; there is no authentication and the server is meant to be started by a local client over stdio, not exposed on a network; tool results quote label text, which a client should treat as data. An MCP client can call these tools in a loop; the server does not limit the call rate.

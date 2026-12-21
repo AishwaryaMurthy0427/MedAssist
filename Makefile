@@ -1,4 +1,4 @@
-.PHONY: bdpm-download bdpm french-eval faers-download faers triage drift-triage ner-compare setup lint test ci ingest kb index lexicon ddi serve ui ablation eval gates drift freshness feedback precommit-check clean
+.PHONY: mcp-serve mcp-bench bdpm-download bdpm french-eval faers-download faers triage drift-triage ner-compare setup lint test ci ingest kb index lexicon ddi serve ui ablation eval gates drift freshness feedback precommit-check clean
 
 setup:
 	uv sync --all-extras
@@ -62,6 +62,12 @@ faers:
 
 triage:
 	uv run python scripts/train_triage.py
+
+mcp-serve:
+	uv run python -m medassist.mcp_server
+
+mcp-bench:
+	uv run python scripts/mcp_bench.py
 
 bdpm-download:
 	uv run python -m medassist.ingest.bdpm
