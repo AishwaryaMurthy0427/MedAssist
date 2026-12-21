@@ -14,6 +14,10 @@ Sources and licences.
 | BAAI bge-small-en-v1.5 | general-purpose embedding model used only as the comparison in the retrieval ablation | MIT licence, as stated on the model card | downloaded 2026-12-16 from Hugging Face (BAAI/bge-small-en-v1.5) |
 | Meta Llama 3.2 3B Instruct (llama3.2:3b) | local explanation and name-extraction model through Ollama; the weights are not in this repository | Meta's Llama 3.2 licence terms apply; the exact licence name and the attribution wording it requires still have to be checked on Meta's page and recorded here before release | pulled through Ollama before 2026-12-19 |
 | Alibaba Qwen2.5 3B Instruct (qwen2.5:3b) | second model in the model comparison only | Hugging Face lists the licence as qwen-research and Ollama says the 3B model is under the Qwen licence, not Apache 2.0; the licence text has not been read yet, so commercial use is treated as not allowed | pulled through Ollama 2026-12-19 |
+| BC5CDR corpus, sentence files from Hugging Face tner/bc5cdr | training and scoring of the chemical and disease tagger experiment; not redistributed | The dataset card gives the licence as "other" with no wording and the official page could not be read; the licence has not been verified. Check before release | downloaded 2026-12-20 |
+| Microsoft BiomedBERT abstract (BiomedNLP-BiomedBERT-base-uncased-abstract) | fine-tuned for the tagger experiment; weights not in this repository | MIT licence, as stated on the model card | downloaded 2026-12-20 from Hugging Face |
+| AllenAI SciBERT uncased | fine-tuned for comparison in the tagger experiment only; weights not in this repository | The model card shows no licence; nothing derived from it is shipped | downloaded 2026-12-20 from Hugging Face |
+| DistilBERT base uncased | fine-tuned for comparison in the tagger experiment; weights not in this repository | Apache-2.0, as stated on the model card | downloaded 2026-12-20 from Hugging Face |
 
 RxNorm statement: "This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product."
 
@@ -24,6 +28,10 @@ Only the RxNorm API is used. The full RxNorm download needs a UMLS licence and i
 DDInter citation: the download and terms pages do not give a citation. The paper reference still has to be checked and added here before release.
 
 MedCPT citation requested on the model cards: Jin Q, Kim W, Chen Q, Comeau DC, Yeganova L, Wilbur WJ, Lu Z. MedCPT: Contrastive Pre-trained Transformers with large-scale PubMed search logs for zero-shot biomedical information retrieval. Bioinformatics 2023;39(11):btad651.
+
+BC5CDR citation requested by the corpus authors: Li J et al. BioCreative V CDR task corpus: a resource for chemical disease relation extraction. Database 2016, baw068, doi 10.1093/database/baw068.
+
+BiomedBERT citation requested on its model card: Gu Y et al. Domain-specific language model pretraining for biomedical natural language processing, arXiv:2007.15779. SciBERT citation requested on its card: Beltagy I, Lo K, Cohan A. SciBERT: A pretrained language model for scientific text. EMNLP 2019.
 
 Python dependencies are listed in `pyproject.toml`; all are open source. Evidently (used only by `make drift`, in a temporary environment) and MLflow (an optional extra) are not part of the serving images.
 

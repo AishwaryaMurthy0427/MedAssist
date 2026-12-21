@@ -388,3 +388,28 @@ Same LightGBM, test year 2025, PR-AUC: base features 0.653; base plus number of 
 Population stability index between 2023 and 2025 inputs: primary suspect ingredient 0.50, reporter type 0.25, indication 0.22, country group 0.10, all other features below 0.05. The cut-offs 0.10 (watch) and 0.25 (alert) are a rule-of-thumb convention, not measured here. With the labelled artificial shift (age plus 25 years, 60% of reporters set to one type), age rises to 1.88 and reporter type to 2.90 and both alert; an unshifted split of synthetic data raises no alert (`tests/unit/test_triage.py`). `make drift-triage` writes the two Evidently reports to `data/reports/`. Gate: calibrated champion PR-AUC on the test year, recorded 0.6489, minimum 0.648.
 
 Not done: the optional PyTorch network. Not verified: the licence wording of the quarterly files; the champion/challenger shadow log has been exercised only by tests, not by traffic.
+
+
+## Biomedical tagger fine-tuning
+
+Task: tag chemical and disease spans. Data: the BC5CDR corpus as sentence files (tner/bc5cdr): train 5,228, validation 5,330, test 5,865 sentences; labels Chemical and Disease. Three encoders were fine-tuned with the Hugging Face Trainer (5 epochs, learning rate 3e-5, batch 16, seeds 0, 1, 2) on a free Kaggle T4 GPU; no sentence was truncated. Scores are strict entity-level (span and type must match), computed by `src/medassist/nlp/bio.py`, which gave the same precision, recall and F1 as seqeval 1.2.2 on 2,000 perturbed validation sentences. Test set scored once per run; the model was chosen on validation F1.
+
+| Model (test, mean ± sd over 3 seeds) | Precision | Recall | F1 | Chemical F1 | Disease F1 | Validation F1 | Seconds per run |
+|---|---|---|---|---|---|---|---|
+| BiomedBERT abstract | 0.884 ± 0.005 | 0.913 ± 0.003 | 0.898 ± 0.001 | 0.938 ± 0.001 | 0.850 ± 0.003 | 0.908 | 376 |
+| SciBERT uncased | 0.870 ± 0.004 | 0.905 ± 0.001 | 0.887 ± 0.002 | 0.930 ± 0.002 | 0.837 ± 0.004 | 0.897 | 391 |
+| DistilBERT uncased | 0.829 ± 0.005 | 0.861 ± 0.003 | 0.844 ± 0.002 | 0.897 ± 0.001 | 0.782 ± 0.003 | 0.855 | 216 |
+
+### Comparison with the rule parser
+
+The 40 messages of `eval/gold_parse.jsonl` were tagged with the best model (BiomedBERT, seed 1) on the GPU session and the tags saved; `make ner-compare` reads them. The tagger finds spans, not roles, so the comparison is on the union of medicine names (asked, current, allergy; 70 names). Chemical spans were mapped to ingredients with the project's name resolver; spans that do not resolve are dropped.
+
+| Method | Found | Extra | Missed | Precision | Recall |
+|---|---|---|---|---|---|
+| Rule parser | 68 | 1 | 2 | 0.986 | 0.971 |
+| Tagger | 66 | 6 | 4 | 0.917 | 0.943 |
+| Rules plus tagger | 68 | 7 | 2 | 0.907 | 0.971 |
+
+The tagger finds no name the rules miss, and adds six extra names: it tags warfarin and penicillin that the person mentions only as past or as another person's medicine (it has no negation or role), and it resolves "penicillin" to a different ingredient entry than the gold. It is not used by the parser.
+
+Limits: BC5CDR is PubMed abstract text, not patient messages; 40 messages is a small set, so a difference of a few names is not a strong result; CPU latency of the tagger was not measured (the weights could not be copied off the GPU session); the three seeds measure training noise only. The optional LoRA experiment was not done. Licence of the corpus not verified.

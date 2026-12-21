@@ -1,4 +1,4 @@
-.PHONY: faers-download faers triage drift-triage setup lint test ci ingest kb index lexicon ddi serve ui ablation eval gates drift freshness feedback precommit-check clean
+.PHONY: faers-download faers triage drift-triage ner-compare setup lint test ci ingest kb index lexicon ddi serve ui ablation eval gates drift freshness feedback precommit-check clean
 
 setup:
 	uv sync --all-extras
@@ -62,6 +62,9 @@ faers:
 
 triage:
 	uv run python scripts/train_triage.py
+
+ner-compare:
+	uv run python scripts/ner_compare.py
 
 drift-triage:
 	uv run --no-project --isolated --with evidently --with "pandas<3" --with pyarrow python scripts/drift_triage.py
