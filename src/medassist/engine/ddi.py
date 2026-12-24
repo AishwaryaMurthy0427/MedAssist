@@ -207,6 +207,7 @@ class DdiEngine:
             ],  # fmt: skip
             not_checked=not_checked,
             no_label=no_label,
+            no_class=no_class,
         )
 
     def duplication(self, ka, kb, na, nb):

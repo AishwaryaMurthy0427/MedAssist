@@ -154,12 +154,12 @@ class SafetyPipeline:
         v = decide(VerdictInput(
             flags=flags, n_drugs=len(drugs), unresolved=len(parsed.unresolved),
             clarifications=len(parsed.clarifications) + sum(1 for d in drugs if d.question),
-            no_label=len(no_label),
+            no_label=len(no_label), no_class=list(ddi.no_class if ddi else []),
         ))  # fmt: skip
         checked = (ddi.checked if ddi else []) + prof.checked
-        not_checked = list(dict.fromkeys(
+        not_checked = [x for x in dict.fromkeys(
             (ddi.not_checked if ddi else []) + prof.not_checked + NOT_CHECKED_ALWAYS
-        ))  # fmt: skip
+        ) if x not in COVERED_BY_ALWAYS]  # fmt: skip
         if no_label:
             not_checked.append("no label text in the index for: " + ", ".join(no_label))
         message = parsed.message
@@ -199,6 +199,10 @@ class SafetyPipeline:
             resp.message, _ = language.enforce(resp.message, GENERIC)
         resp.reported_events = [x for x in resp.reported_events if language.is_clean(x)]
         return resp
+
+
+# engine items that say the same as an item of NOT_CHECKED_ALWAYS
+COVERED_BY_ALWAYS = {"dose", "interactions with food, alcohol or supplements"}
 
 
 def french_notice(drugs, updated=None):

@@ -45,6 +45,7 @@ class InteractionResult(BaseModel):
     checked: list[str] = Field(default_factory=list)
     not_checked: list[str] = Field(default_factory=list)
     no_label: list[str] = Field(default_factory=list)  # drugs without indexed label text
+    no_class: list[str] = Field(default_factory=list)  # drugs with no FDA class in the label data
 
 
 def renumber(flags):

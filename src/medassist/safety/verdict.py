@@ -14,6 +14,9 @@ class VerdictInput:
     unresolved: int = 0  # drugs, conditions or allergens that were not recognised or are ambiguous
     clarifications: int = 0  # open questions about the profile (for example an uncertain allergy)
     no_label: int = 0  # recognised drugs without label text in the index
+    no_class: list = field(
+        default_factory=list
+    )  # drugs whose class-named interactions were not checked
     checks_completed: bool = True  # every check ran to completion
     parser_failed: bool = False
     index_loaded: bool = True
@@ -35,6 +38,11 @@ def incomplete_reasons(v):
         reasons.append(f"{v.clarifications} question(s) about the profile are still open")
     if v.no_label:
         reasons.append(f"{v.no_label} medicine(s) have no label text in the index")
+    if v.no_class:
+        reasons.append(
+            "interactions that labels name only by drug class could not be checked "
+            "for " + ", ".join(v.no_class) + " (no FDA class in the label data)"
+        )
     if not v.checks_completed:
         reasons.append("a check did not run to completion")
     return reasons
