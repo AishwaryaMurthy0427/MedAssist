@@ -43,6 +43,8 @@ def wired(api, monkeypatch):
 
     monkeypatch.setattr(ApiClient, "check", check)
     monkeypatch.setattr(ApiClient, "version", lambda self: client.get("/version").json())
+    monkeypatch.setattr(ApiClient, "injury_questions",
+                        lambda self: client.get("/injury/questions").json())  # fmt: skip
     return tmp
 
 
@@ -74,6 +76,15 @@ def test_warfarin_ibuprofen_shows_a_quote_and_a_source(wired):
     text = text_of(at)
     assert "Serious concern" in text and "ma-quote" in text
     assert "What was not checked" in text
+
+
+def test_each_flag_keeps_its_quotes_in_a_closed_section_and_the_template_is_not_repeated(wired):
+    at = run(view.EXAMPLES[4])
+    sources = [e for e in at.expander if e.label.startswith("Sources: ")]
+    assert sources and not any(e.proto.expanded for e in sources)
+    assert sum("ma-quote" in m.value for e in sources for m in e.markdown) >= 1
+    explanation = [e for e in at.expander if e.label == "Explanation"]
+    assert len(explanation) == 1 and not explanation[0].proto.expanded
 
 
 def test_emergency_example_replaces_the_page(wired):

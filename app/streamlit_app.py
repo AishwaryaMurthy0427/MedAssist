@@ -3,6 +3,7 @@ session only and are gone when the tab closes or "Clear all" is pressed."""
 
 import streamlit as st
 
+from medassist.injury.photo import PhotoError
 from medassist.safety.disclaimers import DISCLAIMERS
 from medassist.ui import view
 from medassist.ui.client import ApiClient, UiError
@@ -39,6 +40,17 @@ def clear_chat():
     st.session_state["pending"] = None
 
 
+def photo_info():
+    """The service's photo settings ({} when photos are off or the service is down)."""
+    if "injury_questions" not in st.session_state:
+        try:
+            st.session_state["injury_questions"] = api().injury_questions()
+        except UiError:
+            return {}
+    info = st.session_state["injury_questions"].get("photo") or {}
+    return info if info.get("model") else {}
+
+
 def sidebar_state():
     s = st.session_state
     return {
@@ -66,35 +78,26 @@ def render_emergency(resp):
 
 
 def render_evidence(ev):
+    st.markdown(view.evidence_line_html(ev), unsafe_allow_html=True)
     e = view.evidence_view(ev)
-    head = f"**{e['source']}**" + (f", section: {e['section']}" if e["section"] else "")
-    st.markdown(head)
     if e["quote"]:
         st.markdown(view.quote_html(e["quote"]), unsafe_allow_html=True)
     elif e["record"]:
         st.markdown(view.text_html(e["record"]), unsafe_allow_html=True)
-    meta = []
-    if e["updated"]:
-        meta.append(f"source updated {e['updated']}")
-    if e["retrieved"]:
-        meta.append(f"retrieved {e['retrieved']}")
-    if meta:
-        st.caption(", ".join(meta))
-    if e["url"]:
-        st.markdown(f"[Open the source]({e['url']})")
 
 
 def render_flag(flag):
-    with st.expander(view.flag_title(flag), expanded=flag.get("severity") == "SERIOUS"):
+    with st.container(border=True):
+        st.markdown(f"**{view.esc(view.flag_title(flag))}**", unsafe_allow_html=True)
         st.markdown(view.text_html(flag.get("why_flagged", "")), unsafe_allow_html=True)
-        st.caption(f"Confidence: {flag.get('confidence', '')}. "
-                   f"Agreement of sources: {flag.get('agreement') or 'n/a'}")  # fmt: skip
-        for ev in flag.get("evidence") or []:
-            render_evidence(ev)
-        for note in flag.get("notes") or []:
-            st.caption(f"Note: {note}")
         st.markdown(f"**Suggested action:** {view.esc(flag.get('suggested_action', ''))}",
                     unsafe_allow_html=True)  # fmt: skip
+        if flag.get("notes"):
+            st.caption(" ".join(f"Note: {n}" for n in flag["notes"]))
+        with st.expander(view.evidence_label(flag)):
+            st.caption(view.confidence_text(flag))
+            for ev in flag.get("evidence") or []:
+                render_evidence(ev)
 
 
 def render_understood(resp):
@@ -116,56 +119,89 @@ def render_understood(resp):
             st.markdown("\n".join(f"- {x}" for x in lines), unsafe_allow_html=True)
 
 
-def render_injury_reply(resp, index, message):
-    """A message about a wound: the injury check on the message, and a way to answer more."""
-    st.markdown(view.esc(resp.get("headline", "")), unsafe_allow_html=True)
+def render_incomplete(resp):
+    reasons = resp.get("incomplete_reasons") or []
+    if not reasons:
+        return
+    if resp.get("verdict") == "UNABLE_TO_ASSESS":
+        st.markdown("**Why this is incomplete**")
+        st.markdown("\n".join(f"- {view.esc(x)}" for x in reasons), unsafe_allow_html=True)
+    else:
+        st.markdown(view.note_html("Not complete: " + "; ".join(reasons) + "."),
+                    unsafe_allow_html=True)  # fmt: skip
+
+
+def render_details(resp, mode):
+    """The parts that are read on demand, each in a closed section."""
+    if mode == "fold":
+        with st.expander("Explanation"):
+            st.markdown(view.text_html(resp["explanation"]), unsafe_allow_html=True)
+            st.caption(view.explanation_note(resp))
+    with st.expander(view.checked_title(resp), expanded=resp["verdict"] == "NO_CONCERN_FOUND"):
+        left, right = st.columns(2)
+        with left:
+            st.markdown("**What was checked**")
+            st.markdown("\n".join(f"- {view.esc(x)}" for x in resp.get("checked") or ["nothing"]),
+                        unsafe_allow_html=True)  # fmt: skip
+        with right:
+            st.markdown("**What was not checked**")
+            st.markdown("\n".join(f"- {view.esc(x)}" for x in resp.get("not_checked") or ["-"]),
+                        unsafe_allow_html=True)  # fmt: skip
+    if resp.get("reported_events"):
+        with st.expander("Reported events (FAERS, not part of the verdict)"):
+            for line in resp["reported_events"]:
+                st.markdown(view.text_html(line), unsafe_allow_html=True)
+    render_understood(resp)
+
+
+def to_injury_page(item):
+    """Open the injury page with this message and photo, and no earlier answers."""
+    for key in [k for k in st.session_state if k.startswith("sign_")]:
+        del st.session_state[key]
+    st.session_state["injury_text"] = item.get("message", "")
+    if item.get("photo"):
+        st.session_state["injury_photo"] = {"jpeg": item["photo"], "name": "photo from the chat"}
+    else:
+        st.session_state.pop("injury_photo", None)
+    st.session_state.pop("injury_result", None)
+    st.switch_page("pages/injury_check.py")
+
+
+def render_injury_reply(resp, index, item):
+    """A message or photo about a wound: the injury check, and the page to answer the questions."""
+    st.caption(resp.get("headline", ""))
     for note in resp.get("notices") or []:
         st.info(note)
-    render_injury(resp["injury"])
-    if st.button("Answer the questions or add a photo", key=f"to_injury_{index}"):
-        st.session_state["injury_message"] = message
-        st.session_state.pop("injury_result", None)
-        st.switch_page("pages/injury_check.py")
+
+    def button():
+        if st.button("Answer the warning-sign questions", key=f"to_injury_{index}"):
+            to_injury_page(item)
+
+    render_injury(resp["injury"], action=button)
 
 
-def render_response(resp, index, message=""):
+def render_response(resp, index, item):
     if resp.get("injury"):
-        render_injury_reply(resp, index, message)
+        render_injury_reply(resp, index, item)
         return
-    st.markdown(view.badge_html(resp["verdict"]), unsafe_allow_html=True)
-    st.markdown(f"**{view.esc(resp.get('headline', ''))}**", unsafe_allow_html=True)
+    st.markdown(view.head_html(resp["verdict"], resp.get("headline", "")), unsafe_allow_html=True)
+    mode = view.explanation_mode(resp)
+    if mode == "show":
+        st.markdown(view.text_html(resp["explanation"]), unsafe_allow_html=True)
+        if resp.get("explanation_source") == "llm":
+            st.caption(view.explanation_note(resp))
     for gap in view.gap_notes(resp):
         st.warning(f"Not checked: {gap}")
     for note in resp.get("notices") or []:
         st.info(note)
     for q in view.clarifications(resp):
         st.warning(f"Question: {q}")
-    if resp.get("incomplete_reasons"):
-        st.markdown("**Why this is incomplete**")
-        st.markdown("\n".join(f"- {view.esc(x)}" for x in resp["incomplete_reasons"]),
-                    unsafe_allow_html=True)  # fmt: skip
+    render_incomplete(resp)
     for sev, flags in view.group_flags(resp.get("flags") or []):
-        st.markdown(f"#### {view.SEVERITY_TITLE[sev]} ({len(flags)})")
+        st.markdown(view.group_html(sev, len(flags)), unsafe_allow_html=True)
         for flag in flags:
             render_flag(flag)
-    if resp.get("explanation"):
-        st.markdown("**Explanation**")
-        st.markdown(view.text_html(resp["explanation"]), unsafe_allow_html=True)
-        st.caption(view.explanation_note(resp))
-    left, right = st.columns(2)
-    with left:
-        st.markdown("**What was checked**")
-        st.markdown("\n".join(f"- {view.esc(x)}" for x in resp.get("checked") or ["nothing"]),
-                    unsafe_allow_html=True)  # fmt: skip
-    with right:
-        st.markdown("**What was not checked**")
-        st.markdown("\n".join(f"- {view.esc(x)}" for x in resp.get("not_checked") or ["-"]),
-                    unsafe_allow_html=True)  # fmt: skip
-    if resp.get("reported_events"):
-        with st.expander("Reported events (FAERS, not part of the verdict)"):
-            for line in resp["reported_events"]:
-                st.markdown(view.text_html(line), unsafe_allow_html=True)
-    render_understood(resp)
+    render_details(resp, mode)
     st.caption(DISCLAIMERS.get(resp.get("disclaimer_id"), DISCLAIMERS["standard_v1"]))
     rid = resp.get("request_id", "")
     if rid in st.session_state["feedback_sent"]:
@@ -182,20 +218,42 @@ def render_response(resp, index, message=""):
                     st.error(view.api_error_text(err))
 
 
-def ask(message):
+def ask(entry):
+    """entry is the text of a message, or {"text": ..., "photo": raw bytes or None}.
+
+    Only a resized copy of the photo is kept, for the chat and the injury page."""
+    entry = {"text": entry} if isinstance(entry, str) else entry
+    text = (entry.get("text") or "").strip()
+    item = {"message": text}
+    if entry.get("photo"):
+        try:
+            item["photo"] = view.prepare_photo(entry["photo"])
+        except PhotoError as err:
+            item["photo_error"] = f"The photo could not be used: {err}."
+    photo = item.get("photo")
+    if not text and not photo:
+        st.session_state["history"].append(item)
+        return
     try:
-        resp = api().check(message.strip(), view.profile_dict(sidebar_state()))
-        item = {"message": message, "resp": resp}
+        resp = api().check(text, view.profile_dict(sidebar_state())) if text else None
+        if photo and view.photo_for_injury(resp):
+            resp = view.with_injury(resp, api().injury(text, {}, photo))
+        elif photo and resp["verdict"] != "EMERGENCY":
+            item["photo_note"] = view.PHOTO_SKIPPED
+        item["resp"] = resp
     except UiError as err:
-        item = {"message": message, "error": view.api_error_text(err)}
+        refused = err.status and photo
+        item["error"] = f"The check was refused: {err}" if refused else view.api_error_text(err)
     st.session_state["history"].append(item)
 
 
 # ---------------------------------------------------------------------------------------
 if st.session_state["pending"]:
-    text, st.session_state["pending"] = st.session_state["pending"], None
-    with st.spinner("Checking the label and interaction data..."):
-        ask(text)
+    entry, st.session_state["pending"] = st.session_state["pending"], None
+    has_photo = isinstance(entry, dict) and entry.get("photo")
+    with st.spinner("Checking the message and the photo. The photo check can take a minute..."
+                    if has_photo else "Checking the label and interaction data..."):  # fmt: skip
+        ask(entry)
 
 last = next((h for h in reversed(st.session_state["history"]) if "resp" in h), None)
 if last and last["resp"]["verdict"] == "EMERGENCY" and st.session_state["history"][-1] is last:
@@ -222,11 +280,12 @@ with st.sidebar:
                        key="export")  # fmt: skip
     st.caption("The export holds the profile only, not your messages or the answers.")
 
+photos = photo_info()
 banner()
 st.title("MedAssist")
 st.write("Ask about a medicine, a combination, or a medicine with your health history. "
-         "Every flag shows the text it comes from. For a cut or graze, describe it or open the "
-         "Injury check page.")  # fmt: skip
+         "Every flag shows the text it comes from.")  # fmt: skip
+st.caption(view.PHOTO_HINT if photos else view.NO_PHOTO_HINT)
 
 with st.expander("Example questions"):
     for n, example in enumerate(view.EXAMPLES + view.INJURY_EXAMPLES):
@@ -236,17 +295,33 @@ with st.expander("Example questions"):
 
 for i, item in enumerate(st.session_state["history"]):
     with st.chat_message("user"):
-        st.markdown(view.text_html(item["message"]), unsafe_allow_html=True)
+        if item.get("message"):
+            st.markdown(view.text_html(item["message"]), unsafe_allow_html=True)
+        if item.get("photo"):
+            st.image(item["photo"], width=220, caption="Photo you attached")
     with st.chat_message("assistant"):
+        if item.get("photo_error"):
+            st.warning(item["photo_error"])
+        if item.get("photo_note"):
+            st.info(item["photo_note"])
         if "error" in item:
             st.error(item["error"])
-        else:
-            render_response(item["resp"], i, item["message"])
+        elif item.get("resp"):
+            render_response(item["resp"], i, item)
 
-message = st.chat_input("Type your question", max_chars=4000)
-if message and message.strip():
-    st.session_state["pending"] = message
-    st.rerun()
+if photos:
+    sent = st.chat_input(view.CHAT_PLACEHOLDER, max_chars=4000, accept_file=True,
+                         file_type=view.PHOTO_TYPES,
+                         max_upload_size=photos.get("max_mb"))  # fmt: skip
+    if sent and (sent.text.strip() or sent.files):
+        photo = sent.files[0].getvalue() if sent.files else None
+        st.session_state["pending"] = {"text": sent.text, "photo": photo}
+        st.rerun()
+else:
+    message = st.chat_input("Type your question", max_chars=4000)
+    if message and message.strip():
+        st.session_state["pending"] = message
+        st.rerun()
 
 st.divider()
 if "version" not in st.session_state:

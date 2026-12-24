@@ -1,11 +1,15 @@
 """The injury page and the chat's injury reply, run headless with a fake API."""
 
+import io
 from pathlib import Path
 
 import pytest
+from PIL import Image
 from streamlit.testing.v1 import AppTest
 
 from medassist.injury.check import check, questions
+from medassist.injury.photo import PhotoResult
+from medassist.nlu.messages import MESSAGES
 from medassist.ui import view
 from medassist.ui.client import ApiClient, UiError
 
@@ -14,14 +18,30 @@ PAGE = str(ROOT / "app" / "pages" / "injury_check.py")
 APP = str(ROOT / "app" / "streamlit_app.py")
 
 
-def injury_dict(message="", answers=None):
-    return check(message, answers, region="FR", dates={}).model_dump(mode="json")
+def injury_dict(message="", answers=None, photo=None):
+    found = PhotoResult("used", ("redness", "swelling"), "moondream:1.8b") if photo else None
+    return check(message, answers, found, region="FR", dates={}).model_dump(mode="json")
+
+
+def jpeg(size=(1200, 900)):
+    buf = io.BytesIO()
+    Image.new("RGB", size, (200, 120, 110)).save(buf, "JPEG")
+    return buf.getvalue()
+
+
+def medicine_answer(message, verdict="SERIOUS_CONCERN"):
+    return {"request_id": "r2", "intent": "CHECK_COMBINATION", "verdict": verdict,
+            "headline": "A serious concern was found.", "recognized_drugs": [
+                {"input": "warfarin", "ingredient": "warfarin", "match": "exact"}],
+            "profile_used": {}, "left_out": [], "questions": [], "notices": [],
+            "incomplete_reasons": [], "flags": [], "checked": [], "not_checked": [],
+            "message": message, "explanation": "", "disclaimer_id": "standard_v1"}  # fmt: skip
 
 
 @pytest.fixture
 def fake(monkeypatch):
     calls = {"injury": [], "check": []}
-    box = {"photo_model": "moondream:1.8b", "error": None}
+    box = {"photo_model": "moondream:1.8b", "error": None, "check": None}
 
     def injury_questions(self):
         if box["error"]:
@@ -30,10 +50,12 @@ def fake(monkeypatch):
 
     def injury(self, message, answers, photo=None):
         calls["injury"].append((message, answers, photo))
-        return injury_dict(message, answers)
+        return injury_dict(message, answers, photo)
 
     def check_(self, message, profile=None):
         calls["check"].append(message)
+        if box["check"]:
+            return box["check"](message)
         resp = injury_dict(message)
         return {"request_id": "r1", "intent": "INJURY", "verdict": "UNABLE_TO_ASSESS",
                 "headline": "This looks like a question about a wound.", "notices": [],
@@ -97,6 +119,126 @@ def test_no_photo_field_when_photos_are_off(fake):
     at = AppTest.from_file(PAGE, default_timeout=30)
     at.run()
     assert "Photos are turned off" in shown(at)
+    assert at.chat_input(key="injury_input").placeholder == "Describe the wound, then send"
+
+
+def test_message_box_sends_the_description_and_photo_with_the_answers(fake):
+    calls, _ = fake
+    at = AppTest.from_file(PAGE, default_timeout=30)
+    at.run()
+    at.radio(key="sign_bite").set_value("No")
+    box = at.chat_input(key="injury_input")
+    box.set_value("a cut on my finger from a knife")
+    box.upload("cut.jpg", jpeg(), "image/jpeg")
+    at.run()
+    assert not at.exception
+    message, answers, photo = calls["injury"][-1]
+    assert message == "a cut on my finger from a knife" and answers == {"bite": "no"}
+    with Image.open(io.BytesIO(photo)) as im:
+        assert im.format == "JPEG" and max(im.size) == 768
+    text = shown(at)
+    assert "Sent with your answers" in text and "a cut on my finger" in text
+    assert len(at.image) == 1
+
+
+def test_questions_the_photo_pointed_to_come_first_and_the_rest_stay_closed(fake):
+    at = AppTest.from_file(PAGE, default_timeout=30)
+    at.run()
+    at.chat_input(key="injury_input").upload("cut.jpg", jpeg(), "image/jpeg")
+    at.run()
+    infection = "Is the cut swollen, red and getting more painful, or is pus coming out of it?"
+    assert any(m.value == "**Questions the photo pointed to**" for m in at.markdown)
+    assert any(infection in m.value for m in at.main.markdown)
+    rest = next(e for e in at.expander if e.label.startswith("Other questions without"))
+    assert rest.label == "Other questions without an answer (12)" and not rest.proto.expanded
+    assert all(infection not in m.value for m in rest.markdown)
+
+
+def test_check_button_sends_the_kept_description_and_photo_again(fake):
+    calls, _ = fake
+    at = AppTest.from_file(PAGE, default_timeout=30)
+    at.run()
+    at.chat_input(key="injury_input").upload("cut.png", jpeg(), "image/png")
+    at.run()
+    first = calls["injury"][-1][2]
+    at.radio(key="sign_dirty").set_value("Yes")
+    submit(at)
+    message, answers, photo = calls["injury"][-1]
+    assert photo == first and answers == {"dirty": "yes"} and message == ""
+    at.button(key="injury_drop").click().run()
+    submit(at)
+    assert calls["injury"][-1][2] is None and "Sent with your answers" not in shown(at)
+
+
+def test_a_file_that_is_not_a_photo_is_refused_before_any_check(fake):
+    calls, _ = fake
+    at = AppTest.from_file(PAGE, default_timeout=30)
+    at.run()
+    at.chat_input(key="injury_input").upload("cut.jpg", b"not a photo", "image/jpeg")
+    at.run()
+    assert calls["injury"] == []
+    assert any("could not be read as a photo" in e.value for e in at.error)
+
+
+def chat_with_photo(text, photo):
+    at = AppTest.from_file(APP, default_timeout=30)
+    at.run()
+    box = at.chat_input[0]
+    if text:
+        box.set_value(text)
+    box.upload("wound.jpg", photo, "image/jpeg")
+    at.run()
+    return at
+
+
+def test_chat_photo_with_a_wound_message_goes_to_the_injury_check(fake):
+    calls, _ = fake
+    wound = view.INJURY_EXAMPLES[0]
+    at = chat_with_photo(wound, jpeg())
+    assert not at.exception
+    assert calls["check"] == [wound]
+    message, answers, photo = calls["injury"][-1]
+    assert message == wound and answers == {} and photo
+    assert len(at.image) == 1 and "Get medical help today" in shown(at)
+
+
+def test_chat_photo_alone_is_checked_as_a_wound(fake):
+    calls, _ = fake
+    at = chat_with_photo("", jpeg())
+    assert calls["check"] == [] and calls["injury"][-1][0] == ""
+    assert view.PHOTO_HEADLINE in shown(at)
+
+
+def test_chat_photo_with_a_message_naming_no_medicine_is_checked_as_a_wound(fake):
+    calls, box = fake
+    box["check"] = lambda m: medicine_answer(MESSAGES["no_drug"], "UNABLE_TO_ASSESS") | {
+        "recognized_drugs": []}  # fmt: skip
+    chat_with_photo("is this infected?", jpeg())
+    assert calls["injury"][-1][0] == "is this infected?"
+
+
+def test_chat_photo_with_a_medicine_question_is_not_sent(fake):
+    calls, box = fake
+    box["check"] = lambda m: medicine_answer(None)
+    at = chat_with_photo("Can I take warfarin with ibuprofen?", jpeg())
+    assert calls["injury"] == []
+    assert any(view.PHOTO_SKIPPED == i.value for i in at.info)
+
+
+def test_chat_photo_with_an_emergency_message_is_not_sent(fake):
+    calls, box = fake
+    box["check"] = lambda m: medicine_answer("Call 15 now.", "EMERGENCY")
+    at = chat_with_photo("I took too many pills", jpeg())
+    assert calls["injury"] == [] and "Call 15 now." in shown(at)
+
+
+def test_chat_answer_button_opens_the_page_with_the_message_and_photo(fake):
+    calls, _ = fake
+    at = chat_with_photo("I cut my finger", jpeg())
+    next(b for b in at.button if b.label == "Answer the warning-sign questions").click().run()
+    assert not at.exception
+    assert at.session_state["injury_text"] == "I cut my finger"
+    assert at.session_state["injury_photo"]["jpeg"] == calls["injury"][-1][2]
 
 
 def test_page_shows_a_plain_error_when_the_api_is_down(fake):
@@ -116,7 +258,7 @@ def test_chat_shows_the_injury_result_and_a_way_to_answer_more(fake):
     assert not at.exception
     text = shown(at)
     assert "Get medical help today" in text and "a wound" in text
-    assert any(b.label == "Answer the questions or add a photo" for b in at.button)
+    assert any(b.label == "Answer the warning-sign questions" for b in at.button)
     assert calls["check"] == [view.INJURY_EXAMPLES[0]]
 
 

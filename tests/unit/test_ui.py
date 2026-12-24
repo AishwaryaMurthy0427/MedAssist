@@ -4,6 +4,8 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from medassist.nlu.messages import MESSAGES
+from medassist.safety import language
 from medassist.safety.disclaimers import DISCLAIMERS
 from medassist.ui import view
 from medassist.ui.client import ApiClient, UiError
@@ -83,6 +85,99 @@ def test_no_badge_wording_says_safe():
         assert "safe" not in b[0].lower() and "ok" not in b[0].lower().split()
 
 
+def test_badge_symbols_are_not_emoji():
+    # U+2716 and the like have an emoji form; the shapes used here do not
+    for b in view.BADGES.values():
+        assert b[1] in {"■", "✕", "▲", "◆", "●", "?"}
+
+
+def test_fixed_sentences_of_the_interface_pass_the_language_rules():
+    texts = [view.BANNER, view.INJURY_INTRO, view.PHOTO_NOTE, view.PHOTO_HINT,
+             view.NO_PHOTO_NOTE, view.NO_PHOTO_HINT, view.CHAT_PLACEHOLDER,
+             view.INJURY_PLACEHOLDER, view.PHOTO_HEADLINE, view.PHOTO_SKIPPED,
+             *view.STATEMENTS, *(b[0] for b in view.BADGES.values())]  # fmt: skip
+    assert [t for t in texts if not language.is_clean(t)] == []
+
+
+def test_head_puts_the_headline_beside_the_badge_and_escapes_it():
+    out = view.head_html("CAUTION", "Ask <b>a</b> pharmacist.")
+    assert "ma-badge" in out and "Caution" in out and "&lt;b&gt;a&lt;/b&gt;" in out
+    assert "ma-headline" not in view.head_html("CAUTION")
+
+
+def test_section_codes_read_as_words():
+    assert view.section_title("WARNINGS_PRECAUTIONS") == "Warnings and precautions"
+    assert view.section_title("DRUG_INTERACTIONS") == "Drug interactions"
+    assert view.section_title(None) == ""
+
+
+def test_evidence_line_has_source_section_dates_and_only_a_web_link():
+    line = view.evidence_line_html(flag()["evidence"][0])
+    assert "FDA drug label" in line and "Drug interactions" in line
+    assert "source updated 2026-01-01" in line and "retrieved 2026-12-14" in line
+    assert 'href="https://example.org/label"' in line
+    odd = view.evidence_line_html({"source": "FDA_LABEL", "url": "javascript:alert(1)"})
+    assert "href" not in odd
+
+
+def test_evidence_label_names_the_sources_and_counts_quotes():
+    f = flag()
+    assert view.evidence_label(f) == "Sources: FDA drug label, 1 quote"
+    f["evidence"] = [{"source": "DDINTER", "record": "DDInter 2.0 lists A with B as Major"},
+                     f["evidence"][0], f["evidence"][0]]  # fmt: skip
+    assert view.evidence_label(f) == "Sources: DDInter 2.0 record and FDA drug label, 2 quotes"
+    assert view.evidence_label({"evidence": []}) == "Sources"
+
+
+def test_confidence_is_in_plain_words():
+    assert view.confidence_text(flag() | {"agreement": "ddinter_only"}) == (
+        "Confidence: high. Match: ddinter only.")  # fmt: skip
+
+
+def test_template_explanation_is_folded_when_it_repeats_the_flags():
+    assert view.explanation_mode(response()) == "fold"
+    assert view.explanation_mode(response(explanation_source="llm")) == "show"
+
+
+def test_explanation_that_only_repeats_the_headline_or_reasons_is_not_shown_twice():
+    r = response("UNABLE_TO_ASSESS", flags=[], headline="I cannot work out doses.",
+                 explanation="I cannot work out doses.")  # fmt: skip
+    assert view.explanation_mode(r) == ""
+    r = response("UNABLE_TO_ASSESS", flags=[], incomplete_reasons=["a", "b"],
+                 explanation="Not complete: a; b.")  # fmt: skip
+    assert view.explanation_mode(r) == ""
+    r = response("UNABLE_TO_ASSESS", flags=[], explanation="Label pages: x: https://example.org")
+    assert view.explanation_mode(r) == "show"
+
+
+def test_checked_title_counts_both_lists():
+    assert view.checked_title(response()) == "What was checked (1) and what was not (1)"
+
+
+def test_photo_goes_to_the_injury_check_only_for_a_wound_or_no_medicine():
+    assert view.photo_for_injury(None)
+    assert view.photo_for_injury(response("UNABLE_TO_ASSESS", flags=[], injury={"level": "x"}))
+    no_drug = response("UNABLE_TO_ASSESS", flags=[], message=MESSAGES["no_drug"])
+    assert view.photo_for_injury(no_drug)
+    assert not view.photo_for_injury(response())
+    dose = response("UNABLE_TO_ASSESS", flags=[], message=MESSAGES["dose"])
+    assert not view.photo_for_injury(dose)
+    assert not view.photo_for_injury(response("EMERGENCY", flags=[], injury={"level": "x"}))
+
+
+def test_with_injury_keeps_the_chat_answer_or_makes_one_for_a_photo_alone():
+    wound = response("UNABLE_TO_ASSESS", flags=[], injury={"level": "old"})
+    assert view.with_injury(wound, {"level": "new"})["injury"] == {"level": "new"}
+    alone = view.with_injury(None, {"level": "URGENT", "request_id": "i1"})
+    assert alone["headline"] == view.PHOTO_HEADLINE and alone["injury"]["level"] == "URGENT"
+
+
+def test_injury_headline_is_left_out_when_it_repeats_the_badge():
+    assert view.injury_headline({"level": "URGENT", "headline": "Get medical help today."}) == ""
+    head = "Arrange to see a doctor or nurse about this wound."
+    assert view.injury_headline({"level": "SEE_CLINICIAN", "headline": head}) == head
+
+
 def test_group_flags_orders_worst_first_and_skips_empty_groups():
     flags = [flag("MINOR", 3), flag("SERIOUS", 1), flag("UNKNOWN", 4)]
     assert [s for s, _ in view.group_flags(flags)] == ["SERIOUS", "MINOR", "UNKNOWN"]
@@ -133,6 +228,7 @@ def fake_api(monkeypatch):
     monkeypatch.setattr(ApiClient, "check", check)
     monkeypatch.setattr(ApiClient, "version", lambda self: {"model": None, "data_versions": {}})
     monkeypatch.setattr(ApiClient, "feedback", lambda self, *a, **k: calls["feedback"].append(a))
+    monkeypatch.setattr(ApiClient, "injury_questions", lambda self: {"photo": {"model": None}})
     return calls, box
 
 
@@ -165,9 +261,47 @@ def test_a_question_shows_badge_flags_quotes_and_lists(fake_api):
     assert not at.exception
     assert "Serious concern" in text and "ma-badge" in text
     assert "&lt;b&gt;" in text and "<b>& more" not in text
-    assert "drug_interactions".replace("_", " ") in text and "2026-12-14" in text
+    assert "Drug interactions" in text and "2026-12-14" in text
     assert "What was not checked" in text and DISCLAIMERS["standard_v1"] in text
     assert calls["check"][0][0].startswith("Can I take")
+
+
+def test_details_are_closed_and_the_template_explanation_is_not_shown_twice(fake_api):
+    at = run_app()
+    at.session_state["pending"] = "x?"
+    at.run()
+    labels = {e.label: e.proto.expanded for e in at.expander}
+    assert labels["Sources: FDA drug label, 1 quote"] is False
+    assert labels["Explanation"] is False
+    assert labels["What was checked (1) and what was not (1)"] is False
+    assert sum("[F1] See the label." in m.value for m in at.markdown) == 1
+
+
+def test_a_model_explanation_is_shown_under_the_headline(fake_api):
+    _, box = fake_api
+    box["resp"] = response(explanation_source="llm", explanation="Both labels name it [F1].")
+    at = run_app()
+    at.session_state["pending"] = "x?"
+    at.run()
+    assert "Explanation" not in {e.label for e in at.expander}
+    assert any("Both labels name it [F1]." in m.value for m in at.markdown)
+    assert any("checked against the flags" in c.value for c in at.caption)
+
+
+def test_no_concern_found_opens_the_checked_lists(fake_api):
+    _, box = fake_api
+    box["resp"] = response("NO_CONCERN_FOUND", flags=[], explanation="")
+    at = run_app()
+    at.session_state["pending"] = "x?"
+    at.run()
+    assert {e.label: e.proto.expanded for e in at.expander}[
+        "What was checked (1) and what was not (1)"] is True  # fmt: skip
+
+
+def test_no_attach_button_when_photos_are_off(fake_api):
+    at = run_app()
+    assert at.chat_input[0].placeholder == "Type your question"
+    assert view.NO_PHOTO_HINT in shown(at)
 
 
 def test_sidebar_profile_is_sent_with_the_question(fake_api):

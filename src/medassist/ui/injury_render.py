@@ -16,18 +16,29 @@ def _quote(q):
     st.caption(meta)
 
 
-def render_injury(resp):
+def _source_line(src):
+    """Attribution, licence statement, dates and links of one source page on one line."""
+    line = f"{src['attribution']}. {src['licence']}."
+    if src.get("reviewed"):
+        line += f" Page reviewed or updated {src['reviewed']}."
+    line += f" [{src['name']}]({src['url']})"
+    if src.get("licence_url"):
+        line += f" · [Open Government Licence v3.0]({src['licence_url']})"
+    return line
+
+
+def render_injury(resp, action=None):
+    """action, when given, draws the next step (the chat's button) right after the questions."""
     level = resp.get("level", "UNABLE_TO_ASSESS")
-    st.markdown(view.badge_html(level), unsafe_allow_html=True)
-    st.markdown(f"**{view.esc(resp.get('headline', ''))}**", unsafe_allow_html=True)
-    advice = "\n".join(resp.get("advice") or [])
+    st.markdown(view.head_html(level, view.injury_headline(resp)), unsafe_allow_html=True)
+    advice = " ".join(resp.get("advice") or [])
     if level == "EMERGENCY":
         st.markdown(f'<div class="ma-emergency">{view.text_html(advice)}</div>',
                     unsafe_allow_html=True)  # fmt: skip
     elif advice:
         st.markdown(view.text_html(advice), unsafe_allow_html=True)
-    for note in resp.get("notices") or []:
-        st.info(note)
+    if resp.get("notices"):
+        st.info("\n\n".join(resp["notices"]))
 
     reasons = view.injury_reasons(resp)
     if reasons:
@@ -42,19 +53,24 @@ def render_injury(resp):
 
     photo = resp.get("photo")
     if photo:
-        st.markdown("**Photo**")
-        st.caption(photo.get("note", ""))
+        st.markdown(view.note_html(f"Photo: {photo.get('note', '')}"), unsafe_allow_html=True)
     for question, note in view.injury_notes_on_no(resp):
         st.warning(f"{question} {note}")
 
     open_items = view.injury_open(resp)
-    if open_items:
-        with st.expander(f"Questions without an answer ({len(open_items)})",
-                         expanded=level == "UNABLE_TO_ASSESS"):  # fmt: skip
-            for question, note in open_items:
-                st.markdown(f"- {view.esc(question)}", unsafe_allow_html=True)
-                if note:
-                    st.caption(note)
+    pointed = [(q, note) for q, note in open_items if note]
+    if pointed:
+        st.markdown("**Questions the photo pointed to**")
+        for question, note in pointed:
+            st.markdown(f"- {view.esc(question)}", unsafe_allow_html=True)
+            st.caption(note)
+    rest = [q for q, note in open_items if not note]
+    if rest:
+        title = "Other questions without an answer" if pointed else "Questions without an answer"
+        with st.expander(f"{title} ({len(rest)})"):
+            st.markdown("\n".join(f"- {view.esc(q)}" for q in rest), unsafe_allow_html=True)
+    if action:
+        action()
 
     if resp.get("first_aid"):
         st.markdown(f"**{view.esc(resp.get('first_aid_heading') or '')}** (NHS website)",
@@ -64,17 +80,11 @@ def render_injury(resp):
     for q in resp.get("emergency_notes") or []:
         _quote(q)
 
-    st.markdown(f"**{view.esc(resp.get('crisis_line', ''))}**", unsafe_allow_html=True)
+    if resp.get("crisis_line"):
+        st.markdown(view.note_html(resp["crisis_line"]), unsafe_allow_html=True)
     with st.expander("What this check does not cover"):
         st.markdown("\n".join(f"- {view.esc(x)}" for x in resp.get("not_checked") or []),
                     unsafe_allow_html=True)  # fmt: skip
     for src in resp.get("sources") or []:
-        line = f"{src['attribution']}. {src['licence']}."
-        if src.get("reviewed"):
-            line += f" Page reviewed or updated {src['reviewed']}."
-        st.caption(line)
-        links = f"[{src['name']}]({src['url']})"
-        if src.get("licence_url"):
-            links += f" · [Open Government Licence v3.0]({src['licence_url']})"
-        st.caption(links)
+        st.caption(_source_line(src))
     st.caption(resp.get("disclaimer", ""))
