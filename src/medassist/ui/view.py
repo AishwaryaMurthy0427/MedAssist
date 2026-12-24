@@ -8,6 +8,23 @@ import html
 import json
 import re
 
+CSS = """
+<style>
+.ma-banner{border:2px solid #1f2937;background:#f3f5f8;color:#111827;padding:.6rem .9rem;
+  border-radius:6px;font-size:.95rem;margin-bottom:.8rem}
+.ma-badge{display:inline-block;font-size:1.25rem;font-weight:700;padding:.4rem .9rem;
+  border-radius:8px;margin:.2rem 0 .5rem 0}
+.ma-quote{border-left:5px solid #475569;background:#f8fafc;color:#111827;margin:.3rem 0;
+  padding:.5rem .8rem;white-space:pre-wrap;font-size:.95rem}
+.ma-text{white-space:pre-wrap;color:#111827}
+.ma-small{font-size:.85rem;color:#374151}
+.ma-emergency{border:4px solid #5c0a0a;background:#fff;color:#111827;padding:1rem;
+  border-radius:8px;font-size:1.1rem}
+a{text-decoration:underline}
+:focus-visible{outline:3px solid #1f4fa3;outline-offset:2px}
+</style>
+"""
+
 SEVERITY_ORDER = ["SERIOUS", "MODERATE", "MINOR", "UNKNOWN"]
 SEVERITY_TITLE = {
     "SERIOUS": "Serious",
@@ -38,6 +55,10 @@ BADGES = {
     "POSSIBLE_CONCERN": ("Possible concern", "◆", "#4a3d00", "#fff8d6", "#8a6d00"),
     "NO_CONCERN_FOUND": ("No specific concern found", "●", "#10294d", "#e8eef7", "#2b5da6"),
     "UNABLE_TO_ASSESS": ("Could not assess", "?", "#1f2a30", "#eceff1", "#546e7a"),
+    # injury check levels (EMERGENCY and UNABLE_TO_ASSESS are shared)
+    "URGENT": ("Get medical help today", "▲", "#4d2f00", "#fff0d1", "#b25e09"),
+    "SEE_CLINICIAN": ("See a doctor or nurse", "◆", "#4a3d00", "#fff8d6", "#8a6d00"),
+    "SELF_CARE": ("No warning sign reported", "●", "#10294d", "#e8eef7", "#2b5da6"),
 }
 
 EXAMPLES = [
@@ -51,11 +72,27 @@ EXAMPLES = [
     "Can I take ibuprophen with Tylenol and Doliprane?",
 ]
 
+INJURY_EXAMPLES = [
+    "I cut my finger while cooking. It is red, swollen and more painful today.",
+]
+
 BANNER = (
     "MedAssist is an information tool, not medical advice. It does not diagnose, prescribe or "
-    "change doses, and it is not a medical device. Talk to a pharmacist or prescriber before "
-    "starting, stopping or changing any medicine."
+    "change doses, it cannot examine a wound, and it is not a medical device. Talk to a "
+    "pharmacist or prescriber before starting, stopping or changing any medicine."
 )
+INJURY_INTRO = (
+    "For cuts, grazes and other small wounds. Answer the questions about warning signs; the "
+    "advice level comes from where the NHS and MedlinePlus list each sign. MedAssist cannot "
+    "see or examine the wound."
+)
+PHOTO_NOTE = (
+    "Optional. The photo goes to the MedAssist service on this computer, is checked by a local "
+    "model, and is not saved or logged. It can only point to questions; your answers decide the "
+    "result. It stays in this browser tab until you remove it or close the tab."
+)
+INJURY_CHOICES = {"Not answered": None, "Yes": "yes", "No": "no", "Not sure": "not_sure"}
+ANSWER_TEXT = {"yes": "yes", "no": "no", "not_sure": "not sure"}
 STATEMENTS = [
     "This product uses publicly available data courtesy of the U.S. National Library of "
     "Medicine (NLM), National Institutes of Health, Department of Health and Human Services; "
@@ -195,6 +232,47 @@ def footer_lines(version):
 def api_error_text(err):
     return (f"The MedAssist service did not answer ({err}). "
             "Start it with `make serve` in another terminal, then try again.")  # fmt: skip
+
+
+def injury_answers(choices):
+    """{sign id: yes|no|not_sure} from the radio labels, leaving out "Not answered"."""
+    return {k: INJURY_CHOICES[v] for k, v in choices.items() if INJURY_CHOICES.get(v)}
+
+
+def injury_reasons(resp):
+    """The signs that set the level, each with how it was answered and its quotes."""
+    by_id = {s["id"]: s for s in resp.get("signs") or []}
+    out = []
+    for sign_id in resp.get("reasons") or []:
+        s = by_id.get(sign_id)
+        if not s:
+            continue
+        if s.get("answered_from") == "message":
+            how = f'from your message: "{s.get("message_words") or ""}"'
+        else:
+            how = f"your answer: {ANSWER_TEXT.get(s.get('answer'), '')}"
+        out.append({"question": s["question"], "how": how, "quotes": s.get("quotes") or [],
+                    "photo_note": s.get("photo_note")})  # fmt: skip
+    return out
+
+
+def injury_open(resp):
+    """Unanswered questions, with any photo note, in table order."""
+    by_id = {s["id"]: s for s in resp.get("signs") or []}
+    return [(by_id[i]["question"], by_id[i].get("photo_note"))
+            for i in resp.get("open_questions") or [] if i in by_id]  # fmt: skip
+
+
+def injury_notes_on_no(resp):
+    """Photo notes on questions answered no (the photo pointed somewhere else)."""
+    return [(s["question"], s["photo_note"]) for s in resp.get("signs") or []
+            if s.get("answer") == "no" and s.get("photo_note")]  # fmt: skip
+
+
+def quote_source(q):
+    """'NHS website, under "heading"' for a quote shown in the injury result."""
+    head = f', under "{q["heading"]}"' if q.get("heading") else ""
+    return f"{q.get('source', '')}{head}"
 
 
 def gap_notes(resp):

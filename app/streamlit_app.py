@@ -6,26 +6,10 @@ import streamlit as st
 from medassist.safety.disclaimers import DISCLAIMERS
 from medassist.ui import view
 from medassist.ui.client import ApiClient, UiError
+from medassist.ui.injury_render import render_injury
 
 st.set_page_config(page_title="MedAssist", page_icon=None, layout="wide")
-
-CSS = """
-<style>
-.ma-banner{border:2px solid #1f2937;background:#f3f5f8;color:#111827;padding:.6rem .9rem;
-  border-radius:6px;font-size:.95rem;margin-bottom:.8rem}
-.ma-badge{display:inline-block;font-size:1.25rem;font-weight:700;padding:.4rem .9rem;
-  border-radius:8px;margin:.2rem 0 .5rem 0}
-.ma-quote{border-left:5px solid #475569;background:#f8fafc;color:#111827;margin:.3rem 0;
-  padding:.5rem .8rem;white-space:pre-wrap;font-size:.95rem}
-.ma-text{white-space:pre-wrap;color:#111827}
-.ma-small{font-size:.85rem;color:#374151}
-.ma-emergency{border:4px solid #5c0a0a;background:#fff;color:#111827;padding:1rem;
-  border-radius:8px;font-size:1.1rem}
-a{text-decoration:underline}
-:focus-visible{outline:3px solid #1f4fa3;outline-offset:2px}
-</style>
-"""
-st.markdown(CSS, unsafe_allow_html=True)
+st.markdown(view.CSS, unsafe_allow_html=True)
 
 PROFILE_KEYS = {
     "p_conditions": "", "p_allergies": "", "p_current_meds": "", "p_age": "Unknown",
@@ -132,7 +116,22 @@ def render_understood(resp):
             st.markdown("\n".join(f"- {x}" for x in lines), unsafe_allow_html=True)
 
 
-def render_response(resp, index):
+def render_injury_reply(resp, index, message):
+    """A message about a wound: the injury check on the message, and a way to answer more."""
+    st.markdown(view.esc(resp.get("headline", "")), unsafe_allow_html=True)
+    for note in resp.get("notices") or []:
+        st.info(note)
+    render_injury(resp["injury"])
+    if st.button("Answer the questions or add a photo", key=f"to_injury_{index}"):
+        st.session_state["injury_message"] = message
+        st.session_state.pop("injury_result", None)
+        st.switch_page("pages/injury_check.py")
+
+
+def render_response(resp, index, message=""):
+    if resp.get("injury"):
+        render_injury_reply(resp, index, message)
+        return
     st.markdown(view.badge_html(resp["verdict"]), unsafe_allow_html=True)
     st.markdown(f"**{view.esc(resp.get('headline', ''))}**", unsafe_allow_html=True)
     for gap in view.gap_notes(resp):
@@ -226,10 +225,11 @@ with st.sidebar:
 banner()
 st.title("MedAssist")
 st.write("Ask about a medicine, a combination, or a medicine with your health history. "
-         "Every flag shows the text it comes from.")  # fmt: skip
+         "Every flag shows the text it comes from. For a cut or graze, describe it or open the "
+         "Injury check page.")  # fmt: skip
 
 with st.expander("Example questions"):
-    for n, example in enumerate(view.EXAMPLES):
+    for n, example in enumerate(view.EXAMPLES + view.INJURY_EXAMPLES):
         if st.button(example, key=f"example_{n}"):
             st.session_state["pending"] = example
             st.rerun()
@@ -241,7 +241,7 @@ for i, item in enumerate(st.session_state["history"]):
         if "error" in item:
             st.error(item["error"])
         else:
-            render_response(item["resp"], i)
+            render_response(item["resp"], i, item["message"])
 
 message = st.chat_input("Type your question", max_chars=4000)
 if message and message.strip():

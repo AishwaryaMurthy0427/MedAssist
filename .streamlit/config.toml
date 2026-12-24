@@ -4,6 +4,7 @@ gatherUsageStats = false
 [server]
 address = "127.0.0.1"
 headless = true
+maxUploadSize = 8  # MB; the injury photo limit of the API
 
 [client]
 toolbarMode = "minimal"
