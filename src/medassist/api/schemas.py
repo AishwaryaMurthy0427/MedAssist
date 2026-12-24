@@ -38,6 +38,14 @@ class AskResponse(BaseModel):
     response: CheckResponse
 
 
+class InjuryRequest(BaseModel):
+    """A wound description, answers to the warning-sign questions and an optional photo."""
+
+    message: str = Field(default="", max_length=4000)
+    answers: dict[str, Literal["yes", "no", "not_sure"]] = Field(default_factory=dict)
+    photo_base64: str | None = Field(default=None, max_length=11_200_000)  # about 8 MB of bytes
+
+
 class FeedbackRequest(BaseModel):
     request_id: str = Field(max_length=64)
     rating: Literal["up", "down"]

@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from medassist.engine.flags import Flag
+from medassist.injury.response import InjuryResponse
 from medassist.nlu.schemas import UnresolvedItem
 from medassist.safety.disclaimers import DEFAULT_DISCLAIMER
 
@@ -46,3 +47,4 @@ class CheckResponse(BaseModel):
     trace: list[dict] = Field(default_factory=list)  # steps, timings and fallbacks
     disclaimer_id: str = DEFAULT_DISCLAIMER
     data_versions: dict = Field(default_factory=dict)
+    injury: InjuryResponse | None = None  # the injury check, when the message is about a wound

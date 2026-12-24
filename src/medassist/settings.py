@@ -16,6 +16,8 @@ class AppConfig(BaseModel):
     llm_parser: bool = True
     llm_explainer: bool = True
     freshness_max_age_days: int = 90  # a policy choice, not a measurement
+    vision_model: str | None = "moondream:1.8b"  # photo pointers in the injury check
+    vision_timeout: float = 180.0
 
 
 class ScopeConfig(BaseModel):

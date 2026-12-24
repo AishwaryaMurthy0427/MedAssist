@@ -32,9 +32,9 @@ def tools(server):
     return asyncio.run(go())
 
 
-def test_three_read_only_tools_are_listed(parser):  # noqa: F811
+def test_four_read_only_tools_are_listed(parser):  # noqa: F811
     listed = {t.name: t for t in tools(build_server(FakePipeline(parser.n)))}
-    assert set(listed) == {"check_medications", "look_up_drug", "reported_events"}
+    assert set(listed) == {"check_medications", "look_up_drug", "reported_events", "check_wound"}
     for t in listed.values():
         assert t.annotations.read_only_hint is True and t.annotations.open_world_hint is False
 
@@ -76,3 +76,12 @@ def test_reported_events_say_when_the_table_is_missing(parser):  # noqa: F811
 
 def test_instructions_never_call_anything_safe():
     assert "never says a combination is safe" in INSTRUCTIONS
+
+
+def test_check_wound_returns_a_level_and_refuses_unknown_signs(parser):  # noqa: F811
+    server = build_server(FakePipeline(parser.n))
+    out = data(call(server, "check_wound", {"message": "I grazed my knee",
+                                            "answers": {"bite": "yes"}}))  # fmt: skip
+    assert out["level"] == "URGENT" and out["crisis_line"] and "bite" in out["reasons"]
+    bad = data(call(server, "check_wound", {"answers": {"healing_well": "yes"}}))
+    assert bad["status"] == "invalid"

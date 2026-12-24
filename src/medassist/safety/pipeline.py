@@ -11,6 +11,8 @@ from medassist.engine.ddi import DdiEngine
 from medassist.engine.flags import renumber
 from medassist.engine.labels import snapshot_ids
 from medassist.engine.profile_check import ProfileEngine
+from medassist.injury.check import check as injury_check
+from medassist.injury.check import looks_like_injury
 from medassist.kb.bdpm import source_updated
 from medassist.kb.ingredients import KB_DIR
 from medassist.llm.templates import explain
@@ -139,6 +141,10 @@ class SafetyPipeline:
         )  # fmt: skip
         questions = [u.question for u in parsed.unresolved] + list(parsed.clarifications)
         questions += [d.question for d in drugs if d.question]
+        if looks_like_injury(parsed.free_text):
+            if not drugs:
+                return self._injury(parsed, base, notes)
+            notes.append(INJURY_NOTICE)
         if parsed.intent == Intent.UNSUPPORTED and not drugs:
             return CheckResponse(verdict="UNABLE_TO_ASSESS", headline=parsed.message or "",
                                  message=parsed.message, questions=questions, notices=notes,
@@ -176,6 +182,17 @@ class SafetyPipeline:
         resp.explanation = explain(resp)
         return resp
 
+    def _injury(self, parsed, base, notes):
+        """A message about a wound and no medicine: the injury check on the message alone."""
+        inj = injury_check(parsed.free_text, region=self.region)
+        if parsed.message and list(parsed.declined) != ["no_drug"]:
+            notes.append(parsed.message)
+        base["intent"] = "INJURY"
+        return CheckResponse(verdict="UNABLE_TO_ASSESS", headline=INJURY_HEADLINE,
+                             message=INJURY_HEADLINE, explanation=INJURY_HEADLINE, injury=inj,
+                             notices=notes, incomplete_reasons=[INJURY_REASON],
+                             not_checked=list(inj.not_checked), **base)  # fmt: skip
+
     def _label_pointer(self, parsed, drugs, questions, base, notes):
         links = []
         for d in drugs:
@@ -203,6 +220,15 @@ class SafetyPipeline:
 
 # engine items that say the same as an item of NOT_CHECKED_ALWAYS
 COVERED_BY_ALWAYS = {"dose", "interactions with food, alcohol or supplements"}
+INJURY_HEADLINE = (
+    "This looks like a question about a wound. The injury check below uses the warning signs "
+    "published by the NHS and MedlinePlus."
+)
+INJURY_REASON = "the message is about a wound, which the medicine check does not cover"
+INJURY_NOTICE = (
+    "Your message also mentions a wound. The medicine check does not cover wounds; the Injury "
+    "check page asks about the warning signs."
+)
 
 
 def french_notice(drugs, updated=None):

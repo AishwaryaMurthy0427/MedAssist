@@ -24,6 +24,12 @@ BANNED = {
         r"no problem|perfectly fine|no concern at all)\b"
     ),  # fmt: skip
     "diagnosis": r"\byou (?:probably |likely |may |might )?(?:have|are suffering from)\b",
+    "wound reassurance": (
+        r"\b(?:healing (?:well|nicely|fine|normally|properly)|"
+        r"(?:is|looks|seems|appears) (?:to be )?healing|not infected|"
+        r"no (?:signs? of )?infection|looks? (?:fine|good|normal|clean|healthy)|"
+        r"nothing serious|no need to (?:see|visit|call|go))\b"
+    ),  # fmt: skip
 }
 PATTERNS = {k: re.compile(v, re.I) for k, v in BANNED.items()}
 

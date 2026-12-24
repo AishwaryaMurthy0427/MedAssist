@@ -6,3 +6,5 @@ llm_timeout: 120.0
 llm_parser: false      # the model added nothing on eval/gold_parse.jsonl, so it is off
 llm_explainer: true
 freshness_max_age_days: 90   # policy choice: warn when the label snapshot is older than this
+vision_model: moondream:1.8b # photo pointers in the injury check. MEDASSIST_VISION_MODEL overrides; empty turns photos off
+vision_timeout: 180.0        # seconds per photo question on a CPU

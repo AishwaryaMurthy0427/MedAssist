@@ -18,8 +18,13 @@ from medassist.api.schemas import (
     AskResponse,
     CheckRequest,
     FeedbackRequest,
+    InjuryRequest,
     TriageRequest,
 )  # fmt: skip
+from medassist.injury import photo as injury_photo
+from medassist.injury.check import check as injury_check
+from medassist.injury.check import questions as injury_questions
+from medassist.injury.response import InjuryResponse
 from medassist.nlu.profile import SessionProfile
 from medassist.nlu.schemas import (
     ConditionRef,
@@ -74,10 +79,26 @@ class Sessions:
         return sid, session
 
 
-def create_app(pipeline=None, info=None, feedback_path=None, log_path=None, triage_dir=None):
-    """pipeline and info are given in tests; otherwise they are built on start-up."""
+def build_photo_checker():
+    """The photo checker from configs/app.yaml, or None when photos are turned off."""
+    from medassist.settings import load_settings
+
+    cfg = load_settings().app
+    name = os.environ.get("MEDASSIST_VISION_MODEL", cfg.vision_model or "")
+    if not name:
+        return None
+    host = os.environ.get("MEDASSIST_LLM_HOST") or cfg.llm_host
+    return injury_photo.PhotoChecker(injury_photo.OllamaVision(name, host, cfg.vision_timeout))
+
+
+def create_app(pipeline=None, info=None, feedback_path=None, log_path=None, triage_dir=None,
+               photo_checker=None):  # fmt: skip
+    """pipeline, info and photo_checker are given in tests; otherwise they are built on start-up
+    (the photo checker on the first photo)."""
     state = {"pipeline": pipeline, "info": info or {"mode": "deterministic", "model": None},
              "sessions": None}  # fmt: skip
+    if photo_checker is not None:
+        state["photo"] = photo_checker
     feedback_path = Path(feedback_path or ROOT / "data" / "feedback.jsonl")
     log_path = Path(log_path or ROOT / "data" / "logs" / "requests.jsonl")
 
@@ -115,6 +136,13 @@ def create_app(pipeline=None, info=None, feedback_path=None, log_path=None, tria
                  response.status_code, ms)  # fmt: skip
         return response
 
+    def append_log(request_id, rec):
+        rec["request_id"] = request_id
+        rec["date"] = datetime.date.today().isoformat()  # the day only, no time
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        with log_path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(rec) + "\n")
+
     def write_log(request_id, text, resp, ms):
         top = min((f.severity for f in resp.flags), key=SEVERITY_RANK.get, default=None)
         extra = {"n_drugs": len(resp.recognized_drugs), "n_unresolved": len(resp.unresolved),
@@ -123,11 +151,7 @@ def create_app(pipeline=None, info=None, feedback_path=None, log_path=None, tria
                  "mode": state["info"]["mode"]}  # fmt: skip
         rec = guards.log_record(text, resp.intent, resp.verdict, {f.type for f in resp.flags}, ms,
                                 extra=extra)  # fmt: skip
-        rec["request_id"] = request_id
-        rec["date"] = datetime.date.today().isoformat()  # the day only, no time
-        log_path.parent.mkdir(parents=True, exist_ok=True)
-        with log_path.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(rec) + "\n")
+        append_log(request_id, rec)
 
     def run(request, text, session, extra=None):
         start = time.perf_counter()
@@ -153,6 +177,54 @@ def create_app(pipeline=None, info=None, feedback_path=None, log_path=None, tria
         resp = run(request, body.message, session)
         return AskResponse(session_id=sid, needs_clarification=bool(resp.questions),
                            questions=resp.questions, response=resp)  # fmt: skip
+
+    @app.get("/injury/questions")
+    def injury_question_list():
+        """The warning-sign questions, the emergency numbers and whether photos are on."""
+        out = injury_questions(getattr(state["pipeline"], "region", None))
+        if "photo" in state:
+            model = getattr(state["photo"].model, "model", None) if state["photo"] else None
+        else:
+            from medassist.settings import load_settings
+
+            model = os.environ.get("MEDASSIST_VISION_MODEL", load_settings().app.vision_model)
+        out["photo"] = {"model": model or None, "max_mb": injury_photo.MAX_BYTES // 2**20,
+                        "formats": sorted(injury_photo.FORMATS)}  # fmt: skip
+        return out
+
+    @app.post("/injury", response_model=InjuryResponse)
+    def injury(body: InjuryRequest, request: Request):
+        """Warning signs for a cut, graze or other small wound, from the NHS and MedlinePlus.
+
+        Rules on the answers decide the level. A photo only points to questions: it never
+        answers one and never lowers the level. The photo is not stored and not logged.
+        """
+        start = time.perf_counter()
+        photo = None
+        if body.photo_base64:
+            try:
+                jpeg = injury_photo.prepare(injury_photo.decode(body.photo_base64))
+            except injury_photo.PhotoError as err:
+                raise HTTPException(422, str(err)) from None
+            if "photo" not in state:
+                state["photo"] = build_photo_checker()
+            checker = state["photo"]
+            photo = checker.check(jpeg) if checker else injury_photo.unavailable(None)
+            del jpeg
+        region = getattr(state["pipeline"], "region", None)
+        try:
+            resp = injury_check(body.message, body.answers, photo, region=region)
+        except ValueError as err:
+            raise HTTPException(422, str(err)) from None
+        resp.request_id = request.state.request_id
+        extra = {"n_signs_raised": len(resp.reasons), "n_open": len(resp.open_questions),
+                 "n_photos": int(photo is not None),
+                 "photo_status": photo.status if photo else None,
+                 "mode": state["info"]["mode"]}  # fmt: skip
+        ms = (time.perf_counter() - start) * 1000
+        append_log(resp.request_id, guards.log_record(body.message, "INJURY", resp.level, set(),
+                                                      ms, extra=extra))  # fmt: skip
+        return resp
 
     @app.get("/drug/{ingredient}")
     def drug(ingredient: str):

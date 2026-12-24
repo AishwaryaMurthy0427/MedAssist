@@ -81,8 +81,8 @@ def hash_query(text, salt=None):
     return hmac.new(salt or _salt(), clean.encode(), hashlib.sha256).hexdigest()[:16]
 
 
-COUNT_FIELDS = ("n_drugs", "n_unresolved", "n_flags")
-LABEL_FIELDS = ("top_severity", "explanation_source", "mode")
+COUNT_FIELDS = ("n_drugs", "n_unresolved", "n_flags", "n_signs_raised", "n_open", "n_photos")
+LABEL_FIELDS = ("top_severity", "explanation_source", "mode", "photo_status")
 
 
 def log_record(text, intent, verdict, flag_types, latency_ms, salt=None, extra=None):
@@ -98,4 +98,5 @@ def log_record(text, intent, verdict, flag_types, latency_ms, salt=None, extra=N
     return rec
 
 
-_LABEL_VALUES = {"SERIOUS", "MODERATE", "MINOR", "UNKNOWN", "llm", "template", "deterministic"}
+_LABEL_VALUES = {"SERIOUS", "MODERATE", "MINOR", "UNKNOWN", "llm", "template", "deterministic",
+                 "used", "not_wound", "unclear", "failed"}  # fmt: skip

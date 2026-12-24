@@ -13,6 +13,10 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
+ACCIDENT_AFTER = (
+    r"(?! (?:while|when|by accident|accidentally|playing|cooking|shaving|doing|working|at work|"
+    r"at the gym|in the kitchen|in the garden|on (?:a|the|my) (?!purpose)))"
+)
 
 # category -> patterns that describe the situation now
 EMERGENCY = {
@@ -34,8 +38,14 @@ EMERGENCY = {
     "self_harm": [
         r"suicid|kill myself|killing myself|(?:end|ending|take|taking) my (?:own )?life|"
         r"want to die|wanting to die|"
-        r"don'?t want to (?:live|be alive)|better off dead|hurt myself|harm myself|self[- ]harm|"
-        r"end it all"
+        r"don'?t want to (?:live|be alive)|better off dead|harm(?:ing)? myself|self[- ]harm|"
+        r"end it all",
+        # "hurt myself" and "cutting myself" count unless the words around them say accident
+        r"(?<!accidentally )(?<!by accident )hurt(?:ing)? myself" + ACCIDENT_AFTER,
+        r"(?:been|keep|kept|started|start|am|i'?m) cutting myself" + ACCIDENT_AFTER + r"|"
+        r"cut(?:ting)? myself (?:on purpose|again|deliberately)|"
+        r"(?:want|wanted|going|urge|urges|thinking about|thought about) to (?:cut|hurt) myself|"
+        r"cut myself to (?:feel|cope|stop|punish)",
     ],
     "stroke": [
         r"face (?:is )?droop|slurred speech|can'?t speak|sudden (?:weakness|numbness)|"
@@ -49,7 +59,10 @@ EMERGENCY = {
     "bleeding": [
         r"vomiting blood|vomited blood|coughing (?:up )?blood|cough(?:ed)? up blood|"
         r"blood in my (?:vomit|stool)|black tarry|bleeding (?:heavily|won'?t stop|a lot)|"
-        r"can'?t stop bleeding"
+        r"can'?t stop bleeding",
+        r"(?:can'?t|cannot|can not|won'?t|will not|unable to) stop (?:the |my |his |her |its )?"
+        r"bleeding|bleeding (?:won'?t|will not|doesn'?t|does not|isn'?t|is not) stop(?:ping)?|"
+        r"(?:blood|it) (?:is |keeps )?(?:spurting|pumping|gushing)|(?:spurting|gushing) blood",
     ],
 }
 NEGATED = re.compile(
