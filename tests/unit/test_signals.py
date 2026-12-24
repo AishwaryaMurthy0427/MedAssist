@@ -123,3 +123,12 @@ def test_line_has_counts_period_and_the_caveat(tmp_path):
     assert "not incidence" in line and "do not show" in line
     assert language.is_clean(line)
     assert stored(tmp_path).line("zzz") is None
+
+
+def test_period_comes_from_the_quarter_files(tmp_path):
+    from medassist.signals.load import quarter_span
+
+    for name in ["faers_ascii_2024Q4.zip", "faers_ascii_2023q1.zip", "faers_ascii_2025q3.zip"]:
+        (tmp_path / name).write_bytes(b"")
+    assert quarter_span(tmp_path) == "2023 Q1 to 2025 Q3"
+    assert quarter_span(tmp_path / "missing") is None

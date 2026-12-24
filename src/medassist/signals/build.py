@@ -6,7 +6,7 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-from medassist.signals import disproportionality, ingredients
+from medassist.signals import disproportionality, ingredients, load
 from medassist.signals.load import OUT
 
 SUSPECT_ROLES = ("PS", "SS", "I")  # primary suspect, secondary suspect, interacting
@@ -50,7 +50,8 @@ def build_signals(folder=OUT, normalizer=None, out=None, snapshot=None):
     info["reports"] = con.sql("select count(*) from reports").fetchall()[0][0]
     demo = (folder / "demo.parquet").as_posix()
     span = con.sql(f"select min(left(fda_dt, 4)), max(left(fda_dt, 4)) from '{demo}'").fetchall()[0]
-    meta = {"period": f"{span[0]} to {span[1]}", "reports": info["reports"],
-            "snapshot": str(snapshot) if snapshot else None}  # fmt: skip
+    quarters = load.quarter_span(snapshot) if snapshot else None
+    meta = {"period": quarters or f"{span[0]} to {span[1]}", "reports": info["reports"],
+            "snapshot": Path(snapshot).name if snapshot else None}  # fmt: skip
     (out / "signals_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     return info

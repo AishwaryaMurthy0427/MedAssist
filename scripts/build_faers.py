@@ -12,5 +12,5 @@ if "--skip-load" not in sys.argv:
     print("loaded", load.build())
 normalizer = rule_parser().n
 if "--skip-signals" not in sys.argv:
-    print("signals", build.build_signals(normalizer=normalizer))
+    print("signals", build.build_signals(normalizer=normalizer, snapshot=load.newest_snapshot()))
 print("features", features.build_features(normalizer=normalizer))

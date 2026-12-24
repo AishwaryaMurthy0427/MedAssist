@@ -5,6 +5,7 @@ the Deleted lists of the loaded quarters are dropped. Duplicate reports of the s
 different case ids cannot be found from these files and stay in.
 """
 
+import re
 import zipfile
 from pathlib import Path
 
@@ -20,6 +21,23 @@ SERIOUS_CODES = ("DE", "LT", "HO", "DS", "CA", "RI", "OT")  # every code in the 
 def newest_snapshot(root=RAW):
     days = sorted(p for p in Path(root).glob("*") if p.is_dir() and not p.name.startswith("_"))
     return days[-1]
+
+
+def quarter_span(snapshot=None):
+    """'2023 Q1 to 2025 Q4' from the quarter files in a snapshot, or None if there are none."""
+    try:
+        folder = Path(snapshot) if snapshot else newest_snapshot()
+    except IndexError:
+        return None
+    found = sorted(
+        (int(m.group(1)), int(m.group(2)))
+        for p in folder.glob("faers_ascii_*.zip")
+        if (m := re.search(r"(\d{4})q(\d)", p.name, re.IGNORECASE))
+    )
+    if not found:
+        return None
+    (y1, q1), (y2, q2) = found[0], found[-1]
+    return f"{y1} Q{q1} to {y2} Q{q2}"
 
 
 def extract(zip_path, folder):
