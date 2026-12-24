@@ -1,4 +1,4 @@
-.PHONY: mcp-serve mcp-bench bdpm-download bdpm french-eval faers-download faers triage drift-triage ner-compare setup lint test ci ingest kb index lexicon ddi serve ui ablation eval gates drift freshness feedback precommit-check clean
+.PHONY: injury-pages injury-photos injury-eval mcp-serve mcp-bench bdpm-download bdpm french-eval faers-download faers triage drift-triage ner-compare setup lint test ci ingest kb index lexicon ddi serve ui ablation eval gates drift freshness feedback precommit-check clean
 
 setup:
 	uv sync --all-extras
@@ -44,6 +44,7 @@ eval:
 	uv run python scripts/run_ddi_eval.py
 	uv run python scripts/run_ddc_eval.py
 	uv run python scripts/run_safety_eval.py
+	uv run python scripts/run_injury_eval.py
 	uv run python scripts/run_ablation.py $(shell ls -t data/index | head -1)
 	uv run python scripts/run_eval.py
 	uv run python scripts/check_gates.py
@@ -62,6 +63,15 @@ faers:
 
 triage:
 	uv run python scripts/train_triage.py
+
+injury-pages:
+	uv run python -m medassist.ingest.injury_pages
+
+injury-photos:
+	uv run python scripts/fetch_injury_photos.py
+
+injury-eval:
+	uv run python scripts/run_injury_eval.py --photos
 
 mcp-serve:
 	uv run python -m medassist.mcp_server

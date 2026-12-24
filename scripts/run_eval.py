@@ -21,7 +21,7 @@ from medassist.engine.ddc import ConditionTerms, DrugConditionEngine  # noqa: E4
 from medassist.engine.ddi import DdiEngine  # noqa: E402
 from medassist.engine.labels import LabelText, newest_index, snapshot_ids  # noqa: E402
 from medassist.engine.profile_check import SECTIONS  # noqa: E402
-from medassist.eval import ddc_eval, ddi_eval, safety_eval  # noqa: E402
+from medassist.eval import ddc_eval, ddi_eval, injury_eval, safety_eval  # noqa: E402
 from medassist.kb.conditions import ConditionIndex  # noqa: E402
 from medassist.kb.ingredients import KB_DIR  # noqa: E402
 from medassist.safety.pipeline import SafetyPipeline  # noqa: E402
@@ -75,6 +75,13 @@ def safety_metrics(pipe):
     }  # fmt: skip
 
 
+def injury_metrics():
+    """The injury cases through the injury check (rules only, no photo)."""
+    cases = injury_eval.load_cases(ROOT / "eval" / "injury_cases.jsonl")
+    s = injury_eval.summarise([(c, *injury_eval.check_case(c)) for c in cases])
+    return {k: v for k, v in s.items() if k != "injury_strings"}
+
+
 def latency_metrics(pipe):
     times = []
     for text in EXAMPLES * REPEATS:
@@ -112,7 +119,7 @@ def triage_metrics():
 def main():
     pipe = SafetyPipeline.load()
     metrics = {**ddi_metrics(), **ddc_metrics(), **safety_metrics(pipe), **latency_metrics(pipe),
-               **retrieval_metrics(), **triage_metrics()}  # fmt: skip
+               **retrieval_metrics(), **triage_metrics(), **injury_metrics()}  # fmt: skip
     meta = {"index": newest_index().parent.name, **snapshot_ids(), "mode": "deterministic"}
     out = ROOT / "data" / "eval"
     out.mkdir(parents=True, exist_ok=True)

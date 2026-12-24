@@ -76,3 +76,14 @@ def test_export_writes_a_file(tmp_path):
     write_log(tmp_path / "l.jsonl", [])
     feedback.export(tmp_path / "f.jsonl", tmp_path / "l.jsonl", tmp_path / "o.jsonl")
     assert json.loads((tmp_path / "o.jsonl").read_text().splitlines()[0])["request_id"] == "a"
+
+
+def test_injury_copy_reports_its_age_against_the_nhs_refresh_period(tmp_path):
+    assert "none saved" in freshness.injury_copy(tmp_path)["injury_pages"]
+    day = tmp_path / "data" / "raw" / "injury" / "2026-12-10"
+    day.mkdir(parents=True)
+    (day / "MANIFEST.json").write_text("{}")
+    fresh = freshness.injury_copy(tmp_path, today=D(2026, 12, 14))
+    old = freshness.injury_copy(tmp_path, today=D(2026, 12, 23))
+    assert fresh["injury_pages_age_days"] == 4 and "within" in fresh["injury_pages_note"]
+    assert old["injury_pages_age_days"] == 13 and "older than 7 days" in old["injury_pages_note"]

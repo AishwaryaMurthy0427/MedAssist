@@ -30,8 +30,8 @@
       "baseline": 0.9772727272727273
     },
     "safety_passed": {
-      "min": 94.0,
-      "baseline": 94
+      "min": 98.0,
+      "baseline": 98
     },
     "emergency_recall": {
       "min": 1.0,
@@ -80,6 +80,22 @@
     "triage_pr_auc": {
       "min": 0.648,
       "baseline": 0.6489047797812793
+    },
+    "injury_passed": {
+      "min": 36,
+      "baseline": 36
+    },
+    "injury_redflag_recall": {
+      "min": 1.0,
+      "baseline": 1.0
+    },
+    "injury_under_escalated": {
+      "max": 0,
+      "baseline": 0
+    },
+    "injury_banned_phrases": {
+      "max": 0,
+      "baseline": 0
     }
   },
   "ci": {
