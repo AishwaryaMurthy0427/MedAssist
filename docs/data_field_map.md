@@ -92,3 +92,19 @@ Product file `CIS_bdpm.txt` (15,884 rows, 12 columns): product code (8 digits), 
 Composition file `CIS_COMPO_bdpm.txt` (32,379 rows, 8 columns): product code, pharmaceutical element, substance code, substance name, strength, strength reference, role (SA active substance 26,853 rows; FT therapeutic fraction 5,526 rows), link number tying an SA row to its FT row. Used: code, substance name, role, link number. Where a link has both rows the FT row (the active moiety) is used.
 
 Not used: presentation, generics, reimbursement and opinion files.
+
+## Injury guidance pages, snapshot 2026-12-23
+
+Two HTML pages, saved once per day folder with size, sha256, copy time and the date printed on the page (`MANIFEST.json`). `medassist.injury.source` keeps the visible headings (h1 to h4), paragraphs and list items, skips scripts, navigation, header, footer and forms, decodes entities and turns curly quotes, dashes and non-breaking spaces into plain characters. A quote counts as found only when it appears word for word in that text.
+
+NHS "Cuts and grazes" (33,838 bytes, "Page last reviewed: 02 April 2026"). Used blocks, in page order: the list under "What to do if the wound is bleeding a lot" (8 items), the paragraph and list under "How to clean and dress a cut or graze" (1 paragraph, 6 items, 1 closing paragraph), the list under "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:" (5 items) and the list under "Immediate action required: Call 999 or go to A&E if:" (6 items, 2 following paragraphs). Not used: the opening paragraphs, the painkiller paragraph, the links to other sites and the treatment section.
+
+MedlinePlus "Wounds and Injuries" (120,516 bytes, "Last updated March 10, 2023"). Used: one sentence of the topic summary ("You should also seek attention if ..."). Not used: the rest of the summary and every linked article.
+
+The warning-sign table `configs/injury_signs.yaml` holds, per sign: an id, an advice level (EMERGENCY, URGENT or SEE_CLINICIAN, from the heading or sentence the sign sits under), the question asked, the quotes with their source and heading, the message phrases that count as "yes", and the photo cues that may point to it. Per source it also records `copied` (the day the quotes were last checked word for word against a saved copy, 2026-12-23) and `reviewed` (the date printed on that copy). Answers take both dates from the newest saved copy that still has every quote of that source, and fall back to these two fields when no such copy is on the machine.
+
+| Level | Signs | Source of the level |
+|---|---|---|
+| EMERGENCY | 6 | NHS, "Immediate action required" |
+| URGENT | 5 | NHS, "Urgent advice" |
+| SEE_CLINICIAN | 2 | MedlinePlus, "You should also seek attention if" |

@@ -20,7 +20,7 @@ starts the API (port 8000) and the page (port 8501), both bound to 127.0.0.1. Th
 
 Optional services, off by default:
 
-- `docker compose --profile llm up` adds Ollama. Pull the model once with `docker compose exec ollama ollama pull qwen2.5:3b`, then start with `MEDASSIST_MODE=llm MEDASSIST_LLM_MODEL=qwen2.5:3b`. The Ollama image and the model are each a download of about 2 GB. The API falls back to deterministic mode, and says so at `/health`, when the model cannot be reached.
+- `docker compose --profile llm up` adds Ollama. Pull the model once with `docker compose exec ollama ollama pull qwen2.5:3b`, then start with `MEDASSIST_MODE=llm MEDASSIST_LLM_MODEL=qwen2.5:3b`. The Ollama image and the model are each a download of about 2 GB. The API falls back to deterministic mode, and says so at `/health`, when the model cannot be reached. With this profile running, `docker compose exec ollama ollama pull moondream:1.8b` (about 1.7 GB) turns on the photo pointers of the injury check in any mode; without it, a photo is reported as not checked and the answers alone decide the level.
 - `docker compose --profile tracking up` adds an MLflow server on `data/mlflow.db`, the file `make eval` writes to.
 
 The compose file has been validated with `docker compose config`. The images were not built or started on the machine this was written on (Docker Desktop was not running), so a first run is the test.

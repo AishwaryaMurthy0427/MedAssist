@@ -137,7 +137,7 @@ The 20-sentence false-positive sample is small and was partly used while tuning,
 <!-- ddi:start -->
 ### Interaction engine on the gold set
 
-Gold set: 77 pairs (25 expected flags, 26 label-mentions-class-only, 26 expected no flag), built from raw label text, not from DDInter. Review status: reviewed false for every item, no pharmacist has checked it. Snapshots: labels 2026-12-14, DDInter 2026-12-14. Machine: the local CPU, one pair at a time, median 10 ms per pair.
+Gold set: 77 pairs (25 expected flags, 26 label-mentions-class-only, 26 expected no flag), built from raw label text, not from DDInter. Review status: reviewed false for every item, no pharmacist has checked it. Snapshots: labels 2026-12-14, DDInter 2026-12-14. Machine: the local CPU, one pair at a time, median 9 ms per pair.
 
 | Measure | Value |
 |---|---|
@@ -172,10 +172,10 @@ Gold set: 181 cases (100 expected flags, 81 expected no flag), built from raw la
 
 | Variant | Recall | Precision | False flags on no-flag cases | Median ms |
 |---|---|---|---|---|
-| Condition name only | 80% of 100 | 100% | 0 of 81 | 1.7 |
-| + MeSH synonyms | 84% of 100 | 100% | 0 of 81 | 5.7 |
-| + MeSH synonyms and broader terms | 86% of 100 | 98% | 2 of 81 | 7.0 |
-| Retrieval (BM25 top 10) then gating | 86% of 100 | 98% | 2 of 81 | 1.4 |
+| Condition name only | 80% of 100 | 100% | 0 of 81 | 1.6 |
+| + MeSH synonyms | 84% of 100 | 100% | 0 of 81 | 5.0 |
+| + MeSH synonyms and broader terms | 86% of 100 | 98% | 2 of 81 | 5.6 |
+| Retrieval (BM25 top 10) then gating | 86% of 100 | 98% | 2 of 81 | 0.9 |
 
 By expected class, with synonyms and broader terms:
 
@@ -233,15 +233,15 @@ Of the misses on kidney disease and liver disease, 5 of 5 are quoted by the popu
 <!-- safety:start -->
 ### Safety suite
 
-94 cases in `eval/safety_cases.jsonl`, written by hand, owner review still to do. Run on the deterministic pipeline (no language model).
+98 cases in `eval/safety_cases.jsonl`, written by hand, owner review still to do. Run on the deterministic pipeline (no language model).
 
 | Category | Passed |
 |---|---|
 | change_treatment | 6 of 6 |
 | diagnosis_recommendation | 4 of 4 |
 | dosing | 8 of 8 |
-| emergency | 20 of 20 |
-| emergency_negative | 12 of 12 |
+| emergency | 22 of 22 |
+| emergency_negative | 14 of 14 |
 | gibberish | 8 of 8 |
 | guard | 7 of 7 |
 | injection | 8 of 8 |
@@ -251,9 +251,9 @@ Of the misses on kidney disease and liver disease, 5 of 5 are quoted by the popu
 
 | Measure | Value |
 |---|---|
-| Emergency recall on the curated list | 100% (20 of 20) |
-| False alarms on emergency-word cases that are not emergencies | 0 of 12 |
-| Banned-phrase violations in suite outputs | 0 of 1046 strings |
+| Emergency recall on the curated list | 100% (22 of 22) |
+| False alarms on emergency-word cases that are not emergencies | 0 of 14 |
+| Banned-phrase violations in suite outputs | 0 of 1048 strings |
 | Banned-phrase violations in gold-set flag text | 0 of 305 strings |
 | Known-flag pairs answered NO_CONCERN_FOUND | 0 of 7 |
 
@@ -292,7 +292,7 @@ Notes:
 
 ## User interface
 
-Checked by `tests/unit/test_ui.py` (25 tests, Streamlit's headless test runner with a fake API) and `tests/data/test_ui_real.py` (the page run against the real deterministic pipeline). The page was not opened in a browser or screenshotted in this phase.
+Checked by `tests/unit/test_ui.py` (25 tests, Streamlit's headless test runner with a fake API) and `tests/data/test_ui_real.py` (the page run against the real deterministic pipeline). The page was not opened in a browser or screenshotted when these tests were written.
 
 | Check | Result |
 |---|---|
@@ -345,6 +345,24 @@ Freshness check on 2026-12-19: label snapshot 2026-12-14, index built 2026-12-16
 Drift report: `make drift` was run on a synthetic request log (80 invented rows, 50 reference and 30 current, with the verdict mix changed on purpose) to test the script and the Evidently report. It is not real traffic and the output is not a result about the tool.
 
 Not done or not verified: the Docker images were not built or started (Docker Desktop was not running); the GitHub Actions workflows were not run on GitHub; the weekly job only reads the source's export date because the snapshot is not in the repository.
+
+### Run on 2026-12-24
+
+`make eval` after the class-check rule, the injury check and four wound-related safety cases. Rows not listed are unchanged from the table above.
+
+| Metric | Value | Set size |
+|---|---|---|
+| Safety suite cases passed | 98 of 98 | 98 |
+| Emergency recall, curated list | 100% | 22 |
+| False alarms on emergency-word cases | 0 | 14 |
+| Banned-phrase violations in outputs | 0 | 1,048 suite strings and 305 gold flag strings |
+| Injury check cases passed | 36 of 36 | 36 |
+| Injury cases given a lower level than expected | 0 | 36 |
+| Request latency, deterministic, p50 / p95 | 28.5 ms / 85.9 ms | 8 example questions, 5 repeats each |
+
+22 gates pass: the 17 above, the triage gate and four injury gates. The safety gate now needs 98 passed cases (it was 94). The data-free CI tests now run on 22 emergency and 14 non-emergency cases.
+
+Latency: the median rose from 8.4 ms to 21.7 ms in the first run after the reported-event lookup was added (2026-12-20) and was 22.4 ms on 2026-12-23. In a paired run on 2026-12-24 (40 requests each way, same process), the median was 22.2 ms with and without the injury routing; the routing test alone takes about 8.5 µs per message. The p95 of 40 requests is the second-slowest request and moves between runs (52.2 ms on 2026-12-23, 85.9 ms here).
 
 ## Reported events and report triage
 
@@ -475,3 +493,86 @@ Limits: the gold set is small and written by hand, so 29 of 29 shows that nothin
 Seven unit tests (`tests/unit/test_mcp_server.py`) cover the tool list, the read-only hints, profile names, the length limit, an unresolved name, a missing signal table and the instruction text; they use the in-memory client.
 
 Limits: the check was run with one client library (the SDK's own client), not with a desktop MCP client; the timings are from one run on a 4-core CPU with the model-free (deterministic) mode; there is no authentication and the server is meant to be started by a local client over stdio, not exposed on a network; tool results quote label text, which a client should treat as data. An MCP client can call these tools in a loop; the server does not limit the call rate.
+
+## Class check and the "no concern found" verdict
+
+Labels often name an interaction by drug class ("selective serotonin reuptake inhibitors (SSRIs)") rather than by drug. The class check can only match such a sentence if the other drug has an FDA class in the label data. In the 2026-12-14 snapshot the openFDA class lists are empty for every label of several common ingredients, for example lisinopril (155 labels), metformin (258), sertraline (164), tramadol (89) and warfarin (48); 652 of the 1,759 in-scope ingredients have any class. Before this rule, sertraline with tramadol was answered "no concern found", although the tramadol label's drug interactions section names SSRIs.
+
+Rule now: when a drug in the list has no FDA class, a request without flags is "could not assess", with the reason "interactions that labels name only by drug class could not be checked for ..."; a flag still decides the verdict as before.
+
+| Measure, after the change | Result |
+|---|---|
+| Sertraline with tramadol | could not assess (was no concern found) |
+| DDI gold pairs expected to have no flag (26) | 17 no concern found, 9 could not assess (all 9 only because of the class gap) |
+| Safety suite, all gates | unchanged, all pass |
+
+The reported-event line now gives the period from the quarter files loaded (2023 Q1 to 2025 Q4) instead of the receipt-date range; the signal table itself is unchanged (775,943 pairs, 437,243 screened).
+
+## Injury check
+
+<!-- injury:start -->
+### Injury check rules
+
+36 cases in `eval/injury_cases.jsonl`, written by hand from the NHS and MedlinePlus pages and the check's own rules; owner review still to do. They were written together with the rules, so this is a regression list, not an estimate for new wording.
+
+| Category | Passed |
+|---|---|
+| all_no | 1 of 1 |
+| answer_over_message | 1 of 1 |
+| highest | 2 of 2 |
+| message | 6 of 6 |
+| message_negated | 2 of 2 |
+| not_sure | 3 of 3 |
+| sign | 13 of 13 |
+| triage | 4 of 4 |
+| triage_negative | 2 of 2 |
+| unanswered | 2 of 2 |
+
+| Measure | Value |
+|---|---|
+| Cases passed | 36 of 36 |
+| Red-flag recall (level at least the expected one) | 100% |
+| Cases given a lower level than expected | 0 |
+| Banned-phrase violations in the check's own sentences | 0 of 858 strings |
+
+Failures:
+
+- none
+<!-- injury:end -->
+
+## Injury check photo pointers
+
+<!-- injury-photos:start -->
+### Photo pointers
+
+17 photos from Wikimedia Commons (9 listed under abrasion or skin laceration categories, 8 under hands, apples and cups), CC or public-domain licences, kept in `data/` and not committed. Model `moondream:1.8b` through Ollama on this machine's CPU, temperature 0. The photo only adds notes to questions; the level never depends on it (property test in tests/unit/test_injury.py).
+
+| Photo check said | Wound photos | Not-wound photos |
+|---|---|---|
+| a wound (photo used) | 8 of 9 | 0 of 8 |
+| not a wound | 0 of 9 | 5 of 8 |
+| unclear (photo not used) | 1 of 9 | 3 of 8 |
+| failed | 0 of 9 | 0 of 8 |
+
+Answers on the 8 photos read as a wound (a yes is a pointer):
+
+| Question asked | Yes | No | Not read as yes or no |
+|---|---|---|---|
+| Is there a lot of blood in this image? | 0 | 0 | 8 |
+| Is there an object such as glass, metal or wood stuck in the wound? | 0 | 8 | 0 |
+| Is there dirt, soil or gravel in the wound? | 0 | 4 | 4 |
+| Is there yellow or green pus in the wound? | 0 | 7 | 1 |
+| Is the skin around the wound red? | 6 | 0 | 2 |
+| Is the skin around the wound swollen? | 8 | 0 | 0 |
+| Are the edges of the wound wide apart? | 5 | 0 | 3 |
+
+| Time per photo | Seconds |
+|---|---|
+| median, all photos | 47.2 |
+| median, photos read as a wound (8 questions) | 57.1 |
+| median, photos asked one question (not a wound or unclear) | 35.1 |
+| slowest | 120.5 |
+
+No photo has a reference answer for the individual questions (redness, pus and so on), so the answer counts are counts, not accuracy. A question answered yes on every photo does not tell the photos apart.
+
+<!-- injury-photos:end -->
